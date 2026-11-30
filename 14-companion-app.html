@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#14263d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="האולם">
+<title>המלווה שלכם</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --cream:#FAF7F2; --paper:#FFFFFF; --sand:#F0EAE0; --ink:#23262B; --muted:#7C8189; --line:#E6DFD2;
+  --accent:#5E88A3; --accent-deep:#46687F; --accent-soft:#E7EFF4;
+  --night:#14263d; --night2:#27466a; --glow:#FFF1D6;
+  --serif:'Frank Ruhl Libre',Georgia,serif; --sans:'Heebo',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#E9E3D7;color:var(--ink);font:300 16px/1.6 var(--sans);display:flex;justify-content:center}
+.app{position:relative;width:100%;max-width:430px;height:100dvh;max-height:900px;margin:auto;background:var(--cream);display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:520px){.app{border-radius:44px;height:880px;box-shadow:0 40px 100px rgba(40,35,20,.25);border:10px solid #1b1d21}}
+
+.bar{flex:none;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 22px 8px}
+.vn{font:400 1.1rem var(--serif);letter-spacing:.01em}
+.av{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--line);display:grid;place-items:center;font:400 1rem var(--serif);color:var(--accent-deep)}
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 22px 24px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.pg{animation:in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pyh{font:500 .78rem var(--sans);letter-spacing:.04em;color:var(--muted);margin:14px 0 8px}
+.tcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:2px 22px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tcar::-webkit-scrollbar{display:none}
+.tcar .next{flex:0 0 88%;scroll-snap-align:center;box-sizing:border-box;min-width:0}
+.hhd{position:sticky;top:-6px;z-index:4;background:var(--cream);margin:0 -22px;padding:10px 22px 8px;transition:box-shadow .2s}
+.hhd.sh{box-shadow:0 8px 14px -12px rgba(40,35,20,.35)}
+.hi{margin:0;font:300 2.7rem/1.1 var(--serif);color:var(--ink);transform-origin:right center}
+.hsub{margin:5px 0 0;font:400 .9rem/1.3 var(--sans);color:var(--muted);overflow:hidden;max-height:24px}
+.eyebrow{font:500 10.5px/1 var(--sans);letter-spacing:.16em;color:var(--accent);margin:0 0 8px}
+h1{font:300 2rem/1.12 var(--serif);margin:0}
+h2{font:400 1.3rem/1.2 var(--serif);margin:0}
+.sec{margin-top:22px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sec-h small{color:var(--muted);font-size:.8rem}
+
+/* כרטיס ספירה כהה */
+.night{position:relative;margin-top:16px;border-radius:30px;overflow:hidden;padding:22px 22px 20px;color:#fff;background:radial-gradient(120% 90% at 50% 0%,var(--night2) 0%,var(--night) 55%,#0b1626 100%);box-shadow:0 22px 50px rgba(20,38,61,.28)}
+.night .stars{position:absolute;inset:0;pointer-events:none}
+.night .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.15;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.8}}
+.night>*{position:relative}
+.cdrow{display:flex;align-items:center;gap:18px}
+.ring{flex:none;position:relative;width:104px;height:104px}
+.ring svg{width:104px;height:104px;transform:rotate(90deg) scaleX(-1)}
+.ring circle{fill:none;stroke-width:6}
+.ring .bg{stroke:rgba(255,255,255,.14)}
+.ring .fg{stroke:#8DB3CB;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289;filter:drop-shadow(0 0 5px rgba(141,179,203,.55));animation:rg 1.6s .3s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rg{to{stroke-dashoffset:var(--off)}}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font:300 2.2rem/1 var(--serif);font-variant-numeric:tabular-nums}
+.ring small{color:#9fb7cc;font-size:.74rem;margin-top:2px}
+.cdt span{display:block;color:#9fb7cc;font-size:.82rem}
+.cdt b{display:block;font:300 1.25rem/1.25 var(--serif);margin:2px 0 8px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills em{font:500 .72rem var(--sans);font-style:normal;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 11px;color:#dfe8f0}
+.prog{margin-top:18px}
+.prog .row{display:flex;justify-content:space-between;font-size:.84rem;color:#dfe8f0;margin-bottom:7px}
+.prog .row em{font-style:normal;color:#9fb7cc}
+.bb{height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bb b{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(270deg,#bcd4e4,#5E88A3);transform-origin:right;transform:scaleX(0);animation:grow .9s .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes grow{to{transform:none}}
+
+/* משימה הבאה */
+.next{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:18px 20px}
+.next .tag{display:inline-flex;align-items:center;gap:6px;font:500 .7rem var(--sans);letter-spacing:.08em;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:4px 11px}
+.next .tag i{width:6px;height:6px;border-radius:50%;background:var(--accent-deep)}
+.next h3{font:400 1.25rem/1.25 var(--serif);margin:12px 0 4px}
+.next p{margin:0;color:var(--muted);font-size:.9rem}
+.next .meta{display:flex;gap:16px;margin-top:12px;font-size:.82rem;color:var(--muted)}
+.next .meta b{color:var(--ink);font-weight:500}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;border-radius:999px;padding:15px;background:var(--accent);color:#fff;font:500 .98rem var(--sans);cursor:pointer;box-shadow:0 10px 26px rgba(94,136,163,.32);margin-top:16px;transition:.25s}
+.btn:hover{background:var(--accent-deep)}
+.btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* תקציב */
+.bud{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:18px 20px}
+.bud .big{font:300 2rem/1.05 var(--serif);font-variant-numeric:tabular-nums}
+.bud .row{display:flex;justify-content:space-between;align-items:baseline}
+.bud small{color:var(--muted);font-size:.8rem}
+.bud .bb{background:var(--sand);margin-top:12px}
+.bud .bb b{background:linear-gradient(270deg,#8DB3CB,#46687F)}
+
+/* מקומות שמורים */
+.ph{padding-top:30px}
+.ph .card{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:22px;color:var(--muted);font-size:.92rem}
+
+/* סרגל תחתון */
+.tabs{flex:none;display:flex;justify-content:space-around;padding:10px 6px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tb{flex:1;display:grid;gap:4px;justify-items:center;border:0;background:none;font:400 10.5px/1 var(--sans);color:var(--muted);cursor:pointer;padding:6px 0;transition:.25s}
+.tb svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:.25s}
+.tb.on{color:var(--accent-deep)}
+.tb.on svg{transform:translateY(-2px)}
+.tb.on::after{content:"";width:18px;height:3px;border-radius:99px;background:var(--accent);margin-top:2px}
+.tb.ai .ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--night);color:#fff;margin-top:-18px;box-shadow:0 8px 20px rgba(20,38,61,.35),0 0 0 4px var(--cream)}
+.tb.ai .ico svg{width:21px;height:21px}
+.tb.ai.on::after{display:none}
+.tb.ai.on .ico{background:var(--accent-deep)}
+.tb.ai.on svg{transform:none}
+.badge{position:absolute;top:-2px;left:-2px;width:9px;height:9px;border-radius:50%;background:var(--glow);box-shadow:0 0 8px var(--glow)}
+.tb.ai .ico{position:relative}
+/* צ'אט המלווה */
+main.chatmode{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.chat{flex:1;min-height:0;display:flex;flex-direction:column}
+.chead{flex:none;display:flex;align-items:center;gap:12px;padding:6px 22px 12px;border-bottom:1px solid var(--line)}
+.cav{flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 20%,var(--night2),var(--night));display:grid;place-items:center;box-shadow:0 6px 16px rgba(20,38,61,.3)}
+.cav svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.chead b{display:block;font:400 1.05rem/1.2 var(--serif)}
+.chead small{color:var(--muted);font-size:.78rem}
+.msgs{flex:1;min-height:0;overflow-y:auto;padding:16px 18px 6px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none}
+.msgs::-webkit-scrollbar{display:none}
+.m{max-width:86%;animation:in .35s cubic-bezier(.2,.8,.2,1) both;font-size:.93rem;line-height:1.5}
+.m.bot{align-self:flex-start;display:flex;gap:8px;max-width:94%}
+.m.bot .mav{flex:none;width:26px;height:26px;border-radius:50%;background:var(--night);display:grid;place-items:center;margin-top:2px}
+.m.bot .mav svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.m.bot .bd{background:var(--paper);border:1px solid var(--line);border-radius:6px 20px 20px 20px;padding:10px 14px;min-width:0}
+.m.me{align-self:flex-end;background:var(--accent);color:#fff;border-radius:20px 6px 20px 20px;padding:10px 14px}
+.m.me.q{background:var(--sand);color:var(--ink);border:1px solid var(--line)}
+.m .qt{display:block;margin-bottom:6px;padding-right:10px;border-right:3px solid var(--accent);color:var(--muted);font-size:.84rem}
+.dots{display:inline-flex;gap:4px;padding:4px 2px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dt 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.act{margin-top:10px;border:1px solid var(--accent);border-radius:18px;padding:12px 14px;background:linear-gradient(180deg,#fff,#F2F7FA)}
+.act small{display:block;font:500 .68rem var(--sans);letter-spacing:.1em;color:var(--accent-deep);margin-bottom:4px}
+.act b{display:block;font:400 .96rem/1.35 var(--sans)}
+.act p{margin:2px 0 0;font-size:.84rem;color:var(--muted)}
+.act .bt{display:flex;gap:8px;margin-top:10px}
+.act button{flex:1;border-radius:999px;padding:9px;font:500 .84rem var(--sans);cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--muted)}
+.act button.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.act.done{border-color:var(--line);background:var(--paper)}
+.act.done .bt{display:none}
+.act .st{display:none;margin-top:8px;font-size:.84rem;color:var(--accent-deep)}
+.act.done .st{display:block}
+.vcs{display:grid;gap:7px;margin-top:8px}
+.vcm{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--cream);font-size:.86rem}
+.vcm em{font-style:normal;font-size:.68rem;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:2px 8px;margin-right:6px}
+.vcm span{color:var(--muted);font-size:.82rem}
+.file{display:flex;align-items:center;gap:10px}
+.file i{width:34px;height:40px;border-radius:7px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.file i svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+.sco{display:flex;align-items:center;gap:12px}
+.sco .n{font:300 1.9rem var(--serif);color:var(--accent-deep)}
+.quick{flex:none;display:flex;gap:7px;overflow-x:auto;padding:8px 18px 4px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.quick button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font:400 .84rem var(--sans);color:var(--ink);cursor:pointer;transition:.2s;white-space:nowrap}
+.quick button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.inp{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px 12px;position:relative}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:12px 16px;font:300 .95rem var(--sans);color:var(--ink);outline:0;transition:.2s}
+.inp input:focus{border-color:var(--accent);box-shadow:0 8px 22px rgba(94,136,163,.14)}
+.ib2{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:.2s}
+.ib2:hover{border-color:var(--accent);background:var(--accent-soft)}
+.ib2 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ib2.send{background:var(--accent);border-color:var(--accent);color:#fff}
+.ib2.mic.rec{background:#C0504D;border-color:#C0504D;color:#fff;animation:recp 1s infinite}
+@keyframes recp{50%{box-shadow:0 0 0 9px rgba(192,80,77,.2)}}
+.pop{position:absolute;bottom:62px;right:14px;z-index:5;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(40,35,20,.18);padding:6px;display:none;min-width:230px}
+.pop.on{display:block;animation:in .25s both}
+.pop button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:11px 12px;border-radius:14px;font:400 .9rem var(--sans);color:var(--ink);cursor:pointer;text-align:right}
+.pop button:hover{background:var(--accent-soft)}
+.pop svg{width:19px;height:19px;fill:none;stroke:var(--accent-deep);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.recbar{display:none;flex:1;align-items:center;gap:10px;border:1px solid #C0504D;border-radius:999px;padding:9px 16px;background:#fff;color:#C0504D;font-size:.9rem}
+.recbar.on{display:flex}
+.wave{display:flex;gap:3px;align-items:center;height:22px;flex:1}
+.wave i{width:3px;border-radius:2px;background:#C0504D;animation:wv .8s ease-in-out infinite}
+@keyframes wv{0%,100%{height:5px}50%{height:20px}}
+.inp.recording input{display:none}
+/* משימות */
+.thd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.addb{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(94,136,163,.35);margin-top:4px;transition:.2s}
+.addb:hover{background:var(--accent-deep)}
+.addb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.tsum{margin-top:14px}
+.tsum .row{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted);margin-bottom:7px}
+.tsum .row b{color:var(--ink);font-weight:500}
+.tsum .bb{height:6px;border-radius:99px;background:var(--sand);overflow:hidden}
+.tsum .bb b{display:block;height:100%;border-radius:99px;background:linear-gradient(270deg,#8DB3CB,#46687F);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fl{display:flex;gap:7px;overflow-x:auto;margin:16px -22px 0;padding:0 22px;scrollbar-width:none}
+.fl::-webkit-scrollbar{display:none}
+.fl button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font:400 .84rem var(--sans);color:var(--muted);cursor:pointer;transition:.2s}
+.fl button.on{background:var(--night);border-color:var(--night);color:#fff}
+.tg2{margin-top:20px}
+.tg2 h3{display:flex;justify-content:space-between;align-items:baseline;font:400 1.1rem var(--serif);margin:0 0 9px}
+.tg2 h3 small{font:400 .78rem var(--sans);color:var(--muted)}
+.tk{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:11px 14px;margin-bottom:8px;cursor:pointer;transition:.25s;animation:in .4s both}
+.tk:hover{border-color:var(--accent)}
+.tk .cb{flex:none;width:28px;height:28px;border-radius:50%;border:1.6px solid #C9CED4;display:grid;place-items:center;background:var(--paper);cursor:pointer;transition:.25s}
+.tk .cb svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .05s}
+.tk.done .cb{background:var(--accent-deep);border-color:var(--accent-deep)}
+.tk.done .cb svg{stroke-dashoffset:0}
+.tk .tt{flex:1;min-width:0}
+.tk .tt b{display:block;font:400 .98rem/1.3 var(--sans)}
+.tk.done .tt b{color:var(--muted);text-decoration:line-through}
+.tk .tt small{color:var(--muted);font-size:.78rem}
+.tk .ct{flex:none;font:500 .66rem var(--sans);border-radius:999px;padding:3px 9px;background:var(--accent-soft);color:var(--accent-deep)}
+.tk .ur{flex:none;font:500 .66rem var(--sans);border-radius:999px;padding:3px 9px;background:var(--night);color:#fff}
+.tk.pulse{animation:tpulse .5s}
+@keyframes tpulse{50%{transform:scale(1.02);box-shadow:0 8px 24px rgba(94,136,163,.25)}}
+.empty2{color:var(--muted);font-size:.9rem;padding:8px 2px}
+/* חלון תחתון */
+.sheet{position:absolute;inset:0;z-index:30;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .bg{position:absolute;inset:0;background:rgba(35,38,43,.45);backdrop-filter:blur(3px);animation:fade .25s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet .box{position:relative;width:100%;background:var(--cream);border-radius:30px 30px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom,0px));animation:up .35s cubic-bezier(.2,.9,.3,1) both;max-height:86%;overflow-y:auto}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.box h3{font:400 1.5rem/1.2 var(--serif);margin:0 0 6px}
+.box .lead{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+.box .kv{display:grid;gap:0;margin-bottom:6px}
+.box .kv>div{display:flex;justify-content:space-between;padding:11px 0;font-size:.92rem}
+.box .kv>div+div{border-top:1px solid var(--line)}
+.box .kv span{color:var(--muted)}
+.fld{display:block;margin-bottom:12px}
+.fld span{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.12em;color:var(--muted);margin-bottom:7px}
+.fld input,.fld select{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:13px 16px;font:300 1rem var(--sans);color:var(--ink);outline:0}
+.fld input:focus,.fld select:focus{border-color:var(--accent)}
+.sbtn{display:block;width:100%;border:0;border-radius:999px;padding:15px;background:var(--accent);color:#fff;font:500 1rem var(--sans);cursor:pointer;box-shadow:0 10px 26px rgba(94,136,163,.32);margin-top:10px}
+.sbtn.s{background:transparent;color:var(--accent-deep);border:1px solid var(--accent);box-shadow:none}
+.sbtn:disabled{opacity:.4;box-shadow:none}
+/* שיפורי משימות */
+.tk .ai{flex:none;width:22px;height:22px;border-radius:50%;background:var(--night);display:grid;place-items:center}
+.tk .ai svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tk .ow{flex:none;width:22px;height:22px;border-radius:50%;background:var(--sand);color:var(--ink);display:grid;place-items:center;font:500 .72rem var(--serif)}
+.more{display:block;width:100%;border:0;background:none;color:var(--accent-deep);font:500 .84rem var(--sans);padding:6px 0 2px;cursor:pointer}
+.rem{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:16px 18px}
+.remh,.shr{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rem b{display:block;font:400 .98rem var(--sans)}
+.rem small{color:var(--muted);font-size:.78rem}
+.shr{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.pill{flex:none;border:1px solid var(--accent);background:none;color:var(--accent-deep);border-radius:999px;padding:7px 14px;font:500 .8rem var(--sans);cursor:pointer}
+.sw{flex:none;width:46px;height:28px;border-radius:99px;border:0;background:#D6D9DD;position:relative;cursor:pointer;transition:.3s}
+.sw i{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.3s}
+.sw.on{background:var(--accent)}
+.sw.on i{right:21px}
+.remb{margin-top:12px}
+.rb{background:var(--accent-soft);border-radius:18px 18px 18px 6px;padding:11px 14px;font-size:.88rem;line-height:1.5;color:#2f4a5b;margin-bottom:6px}
+.own{margin:6px 0 12px}
+.own>span{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+.own div{display:flex;gap:6px;flex-wrap:wrap}
+.own button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font:400 .84rem var(--sans);color:var(--muted);cursor:pointer}
+.own button.on{background:var(--night);border-color:var(--night);color:#fff}
+.aibox{display:flex;gap:12px;align-items:center;border-radius:20px;padding:12px 14px;background:linear-gradient(180deg,#fff,#F2F7FA);border:1px solid var(--accent);margin:4px 0 6px}
+.aibox .cav2{flex:none;width:36px;height:36px;border-radius:50%;background:var(--night);display:grid;place-items:center}
+.aibox .cav2 svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.aibox b{display:block;font:400 .95rem var(--sans)}
+.aibox small{color:var(--muted);font-size:.8rem;line-height:1.35}
+.cele{text-align:center;padding:8px 0 4px}
+.burst{position:relative;width:120px;height:120px;margin:0 auto 10px;display:grid;place-items:center}
+.burst span{width:64px;height:64px;border-radius:50%;background:var(--night);display:grid;place-items:center;box-shadow:0 0 30px rgba(94,136,163,.5);animation:pp .6s cubic-bezier(.2,.9,.3,1.3) both}
+.burst span svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.burst i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;opacity:0;animation:bs 1s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes bs{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
+@keyframes pp{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+#toast{position:absolute;bottom:96px;left:50%;transform:translate(-50%,10px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:40;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.vcm{cursor:pointer}
+.vcm .pk{flex:none;border:1px solid var(--accent);background:none;color:var(--accent-deep);border-radius:999px;padding:3px 11px;font:500 .74rem var(--sans);cursor:pointer;margin-right:6px}
+/* תקציב */
+.addb.ed svg{fill:none}
+.night.bn{margin-top:18px}
+.row2{display:flex;justify-content:space-between;font-size:.84rem;color:#9fb7cc}
+.bigb{font:300 2.9rem/1.1 var(--serif);margin:6px 0 14px;font-variant-numeric:tabular-nums}
+.seg{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:10px}
+.seg b{display:block;height:100%;border-radius:99px;background:linear-gradient(270deg,#bcd4e4,#5E88A3);transition:width .6s}
+.cats2{display:grid;gap:9px}
+.bcr{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:13px 16px;cursor:pointer;transition:.2s}
+.bcr:hover{border-color:var(--accent)}
+.bt2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.bt2 b{font:400 .98rem var(--sans)}
+.bt2 span{font-size:.82rem;color:var(--muted)}
+.bt2 i{font-style:normal;color:var(--ink);font-weight:500}
+.bb2{height:6px;border-radius:99px;background:var(--sand);overflow:hidden}
+.bb2 b{display:block;height:100%;border-radius:99px;background:linear-gradient(270deg,#8DB3CB,#46687F);transition:width .5s}
+.ov,.ck2{position:absolute;top:10px;left:14px;font:500 .64rem var(--sans);font-style:normal;border-radius:999px;padding:2px 8px}
+.ov{background:#F6EEDF;color:#8A6A3D;top:auto;bottom:8px}
+.ck2{display:none}
+.gcard{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:16px 18px}
+.gl2{display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem;color:var(--muted)}
+.gl2 b{font:300 1.3rem var(--serif);color:var(--ink)}
+#gift{width:100%;margin:12px 0 14px;accent-color:var(--accent-deep);direction:rtl}
+.gg{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:8px}
+.gg>div{background:var(--cream);border-radius:16px;padding:10px 12px}
+.gg small{display:block;font-size:.72rem;color:var(--muted);margin-bottom:2px}
+.gg b{font:400 .95rem/1.2 var(--serif)}
+.gg .neg b{color:#8A6A3D}
+.gg .pos b{color:var(--accent-deep)}
+.ins{margin-top:18px;display:flex;gap:12px;align-items:flex-start;border-radius:22px;padding:14px 16px;background:linear-gradient(180deg,#fff,#F2F7FA);border:1px solid var(--accent)}
+.ins .cav2{flex:none;width:36px;height:36px;border-radius:50%;background:var(--night);display:grid;place-items:center}
+.ins .cav2 svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ins b{display:block;font:400 .95rem var(--sans)}
+.ins p{margin:2px 0 10px;font-size:.88rem;line-height:1.5;color:var(--muted)}
+/* ספקים */
+.vfl{margin-top:14px}
+.vnote{margin:14px 2px 10px;font-size:.86rem;color:var(--muted)}
+.vnote.c{text-align:center;margin-top:8px}
+.vban{margin:14px 0 10px;background:var(--accent-soft);color:var(--accent-deep);border-radius:18px;padding:11px 16px;font-size:.88rem}
+.vlist{display:grid;gap:10px}
+.vk{position:relative;display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:14px;cursor:pointer;transition:.25s;animation:in .4s both}
+.vk:hover{border-color:var(--accent)}
+.vk.closed{border-color:var(--accent);background:linear-gradient(180deg,#fff,#F2F7FA)}
+.vki{flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(160deg,#EFE7DA,#F7F1E7);display:grid;place-items:center;color:#9a8f7b}
+.vki svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.vki.big{width:64px;height:64px}
+.vkt{flex:1;min-width:0}
+.vkt b{display:block;font:400 1.05rem/1.25 var(--sans)}
+.vkt small{color:var(--muted);font-size:.8rem}
+.vkp{font:300 1.15rem var(--serif);margin:3px 0 6px}
+.vkc{display:flex;flex-wrap:wrap;gap:5px}
+.g{font:500 .64rem var(--sans);border-radius:999px;padding:3px 9px;background:var(--sand);color:var(--muted)}
+.g.f1{background:var(--accent-soft);color:var(--accent-deep)}
+.g.f2{background:#F6EEDF;color:#8A6A3D}
+.g.f3{background:#EFE9E7;color:#8d5a52}
+.g.a.free{background:#E6F0EA;color:#3d6a52}
+.g.a.few{background:#F6EEDF;color:#8A6A3D}
+.g.a.busy{background:#EFE9E7;color:#8d5a52}
+.g.rc{background:var(--night);color:#fff}
+.g.ok{background:var(--accent-deep);color:#fff}
+.g.own{background:var(--accent-soft);color:var(--accent-deep)}
+.cmpb{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;color:var(--muted);transition:.2s}
+.cmpb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cmpb.on{background:var(--night);border-color:var(--night);color:#fff}
+.vown{margin-top:16px}
+.cmpbar{position:sticky;bottom:6px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:var(--night);color:#fff;border-radius:999px;padding:8px 10px 8px 16px;box-shadow:0 14px 34px rgba(20,38,61,.4);font-size:.88rem}
+.btn2{border:0;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff;font:500 .86rem var(--sans);cursor:pointer}
+.btn2:disabled{opacity:.5}
+.vsh{display:flex;gap:14px;align-items:center}
+.incl{margin:10px 0 6px}
+.incl span{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+.incl ul{margin:0;padding:0 18px 0 0;font-size:.9rem;line-height:1.7}
+.vrec{margin:10px 0;border-radius:18px;background:var(--accent-soft);padding:11px 15px}
+.vrec small{display:block;font:500 .66rem var(--sans);letter-spacing:.1em;color:var(--accent-deep);margin-bottom:2px}
+.vrec p{margin:0;font-size:.9rem;color:#2f4a5b}
+.cmpt{overflow-x:auto;margin-bottom:6px}
+.cmpt table{width:100%;border-collapse:collapse;font-size:.84rem}
+.cmpt th,.cmpt td{padding:9px 8px;vertical-align:top;border-top:1px solid var(--line);text-align:right}
+.cmpt th{font-weight:500;color:var(--muted);white-space:nowrap}
+.cmpt th.nm{color:var(--ink);font:400 .98rem var(--serif);border-top:0}
+.sbtn:disabled{cursor:default}
+/* כלים: חוזים, אורחים, הושבה */
+.back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--accent-deep);font:500 .88rem var(--sans);cursor:pointer;padding:2px 0;margin-bottom:10px}
+.back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tools{display:grid;gap:10px}
+.tl2{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:16px 18px;cursor:pointer;transition:.25s;text-align:right;width:100%;font-family:inherit;color:inherit}
+.tl2:hover{border-color:var(--accent)}
+.tl2 .ti2{flex:none;width:50px;height:50px;border-radius:16px;background:var(--night);display:grid;place-items:center}
+.tl2 .ti2 svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tl2 .tx{flex:1;min-width:0}
+.tl2 b{display:block;font:400 1.05rem/1.25 var(--serif)}
+.tl2 small{color:var(--muted);font-size:.82rem}
+.tl2>svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.drop{display:grid;justify-items:center;gap:6px;margin-top:18px;border:1.6px dashed var(--accent);border-radius:26px;padding:26px 18px;background:var(--accent-soft);cursor:pointer;text-align:center;transition:.2s}
+.drop:hover{background:#dde9f0}
+.drop svg{width:34px;height:34px;fill:none;stroke:var(--accent-deep);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.drop b{font:400 1.05rem var(--serif);color:var(--accent-deep)}
+.drop small{color:var(--muted);font-size:.8rem}
+.scanv{position:relative;width:54px;height:66px;border-radius:9px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.beam2{position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(180deg,rgba(94,136,163,0),rgba(94,136,163,.6));border-bottom:2px solid var(--accent);animation:scanb2 1.1s ease-in-out infinite alternate}
+@keyframes scanb2{from{transform:translateY(-16px)}to{transform:translateY(66px)}}
+.clist{display:grid;gap:9px}
+.cr{display:flex;align-items:center;gap:13px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:12px 15px;cursor:pointer}
+.cr:hover{border-color:var(--accent)}
+.cr>svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sc{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid;display:grid;place-items:center;font:400 1.15rem var(--serif)}
+.sc.big{width:60px;height:60px;font-size:1.5rem}
+.ct2{flex:1;min-width:0}
+.ct2 b{display:block;font:400 .98rem/1.3 var(--sans)}
+.ct2 small{color:var(--muted);font-size:.78rem}
+.csh{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.ccl{display:flex;gap:11px;align-items:flex-start;margin-bottom:10px;border-radius:18px;padding:12px 14px;background:#F6EEDF}
+.ccl i{flex:none;width:8px;height:8px;border-radius:50%;background:#8A6A3D;margin-top:8px}
+.ccl b{display:block;font:400 .96rem/1.3 var(--sans)}
+.ccl p{margin:3px 0 8px;font-size:.84rem;line-height:1.5;color:#5b4a2c}
+.ccl p span{font-weight:500}
+.ta{width:100%;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font:300 .95rem/1.5 var(--sans);color:var(--ink);background:var(--paper);resize:none;outline:0}
+.gact{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.gb{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:12px 8px;font:500 .84rem var(--sans);color:var(--accent-deep);cursor:pointer}
+.gb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gb:hover{border-color:var(--accent)}
+.bigb small{font:300 1rem var(--sans);color:#9fb7cc}
+.glist{display:grid;gap:8px;margin-top:4px}
+.gr{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:11px 15px;cursor:pointer}
+.gr:hover{border-color:var(--accent)}
+.gn b{display:block;font:400 .96rem/1.3 var(--sans)}
+.gn small{color:var(--muted);font-size:.78rem}
+.gs{flex:none;font:500 .7rem var(--sans);border-radius:999px;padding:4px 11px}
+.gs.yes{background:#E6F0EA;color:#3d6a52}
+.gs.no{background:#EFE9E7;color:#8d5a52}
+.gs.pending{background:var(--sand);color:var(--muted)}
+.fin{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:14px 16px}
+.fin b{display:block;font:400 .98rem var(--sans)}
+.fin small{color:var(--muted);font-size:.78rem}
+.btn2.dk{background:var(--night)}
+.icg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:6px}
+.ic{border:2px solid transparent;background:none;padding:0;cursor:pointer;border-radius:18px;font:400 .82rem var(--sans);color:var(--muted);display:grid;gap:6px;justify-items:center}
+.ic.on{border-color:var(--accent)}
+.ic .ip{width:100%;aspect-ratio:3/4;border-radius:14px;display:grid;place-content:center;text-align:center;gap:6px;padding:8px}
+.ic .ip i{font:300 1rem/1.2 var(--serif);font-style:normal}
+.ic .ip small{font-size:.6rem;opacity:.8}
+.ic.night .ip{background:radial-gradient(120% 90% at 50% 0%,#27466a,#0b1626);color:#fff}
+.ic.cream .ip{background:#F4EBDC;color:#3a3329;border:1px solid var(--line)}
+.ic.blue .ip{background:#DCE8F0;color:#2f4a5b}
+.slist{display:grid;gap:7px;margin-bottom:8px;max-height:46vh;overflow-y:auto}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:9px 14px}
+.sr b{font:400 .92rem var(--sans)}
+a.pill{text-decoration:none}
+.tray{margin-top:14px;border:1.5px dashed var(--line);border-radius:22px;padding:12px 14px;background:var(--paper);min-height:78px}
+.tray small{display:block;color:var(--muted);font-size:.78rem;margin-bottom:8px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.gc{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 8px 6px 12px;font-size:.82rem;background:var(--accent-soft);color:var(--accent-deep);cursor:grab;touch-action:none;user-select:none;border:1px solid transparent}
+.gc i{font:500 .7rem var(--sans);font-style:normal;min-width:20px;height:20px;border-radius:50%;background:var(--accent-deep);color:#fff;display:grid;place-items:center}
+.gc.g-fr{background:#EFE9F4;color:#5b4a73}.gc.g-fr i{background:#5b4a73}
+.gc.g-wk{background:#E6F0EA;color:#3d6a52}.gc.g-wk i{background:#3d6a52}
+.gc.sel{border-color:var(--night);box-shadow:0 0 0 3px rgba(20,38,61,.15)}
+.gc.sm{font-size:.74rem;padding:4px 6px 4px 9px}
+.gc.ghost{position:fixed;z-index:60;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 12px 28px rgba(20,38,61,.3);opacity:.95}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.tb2{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:12px;min-height:130px;transition:.2s}
+.tb2:hover{border-color:var(--accent)}
+.tb2.full{background:linear-gradient(180deg,#fff,#F2F7FA);border-color:var(--accent)}
+.tn{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.tn b{font:300 1.5rem var(--serif)}
+.tn span{font-size:.76rem;color:var(--muted)}
+.seats{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px}
+.seats i{width:9px;height:9px;border-radius:50%;background:var(--sand)}
+.seats i.o{background:var(--accent-deep)}
+.tch{display:flex;flex-wrap:wrap;gap:4px}
+/* צדדים, הזמנה משלכם, סקיצת אולם */
+:root{--ga:#5E88A3;--gb:#C68B9B}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sd{display:flex;align-items:center;gap:8px;border-radius:16px;padding:9px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:.82rem;color:#dfe8f0}
+.sd i{width:10px;height:10px;border-radius:50%}
+.sd.a i{background:var(--ga);box-shadow:0 0 8px var(--ga)}
+.sd.b i{background:var(--gb);box-shadow:0 0 8px var(--gb)}
+.sd b{margin-right:auto;font:300 1.2rem var(--serif);color:#fff}
+.gr.s-a{border-right:4px solid var(--ga)}
+.gr.s-b{border-right:4px solid var(--gb)}
+.gc.sd-a{background:#E3EDF3;color:#2f5873}.gc.sd-a i{background:var(--ga)}
+.gc.sd-b{background:#F6E6EA;color:#8a4a5c}.gc.sd-b i{background:var(--gb)}
+.upl{display:flex;align-items:center;gap:12px;border:1.6px dashed var(--accent);border-radius:20px;padding:13px 15px;margin:10px 0 8px;cursor:pointer;background:var(--accent-soft)}
+.upl.on{border-style:solid;background:#fff}
+.upl svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--accent-deep);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.upl b{display:block;font:400 .95rem var(--sans);color:var(--accent-deep)}
+.upl small{color:var(--muted);font-size:.78rem}
+.invp{display:block;max-width:100%;max-height:150px;margin:0 auto 8px;border-radius:12px;border:1px solid var(--line)}
+.hall{position:relative;margin-top:12px;border:1px solid var(--line);border-radius:24px;background:#FBF8F2;overflow:hidden;touch-action:none;height:min(58vh,430px)}
+#hallsvg{width:100%;height:100%;display:block;cursor:grab;user-select:none}
+.floor{fill:#fff;stroke:var(--line);stroke-width:.6}
+.el rect{fill:var(--accent-soft);stroke:#b9cfdc;stroke-width:.4}
+.el text{font:400 3.2px 'Heebo',sans-serif;fill:#46687F;text-anchor:middle}
+.el.dance rect{fill:#F3EDE0;stroke:#dccfae}
+.el.dance text{fill:#8a7a52}
+.el.stage rect{fill:#23262B;stroke:none}
+.el.stage text{fill:#fff}
+.el.bar rect{fill:#E9E3D7;stroke:#cfc6b1}
+.el.bar text{fill:#7a705c;writing-mode:horizontal-tb}
+.el.door rect{fill:#fff;stroke:var(--accent);stroke-dasharray:1.2 1}
+.tbg{cursor:pointer}
+.tbg .tc{fill:#fff;stroke:#d8d1c3;stroke-width:.5}
+.tbg:hover .tc{stroke:var(--accent)}
+.tbg.full .tc{fill:#F2F7FA}
+.ring0,.ra,.rb{fill:none;stroke-width:1.8}
+.ring0{stroke:var(--sand)}
+.ra{stroke:var(--ga)}
+.rb{stroke:var(--gb)}
+.tnum{font:500 4.2px 'Frank Ruhl Libre',serif;text-anchor:middle;fill:#23262B}
+.tcnt{font:400 2.4px 'Heebo',sans-serif;text-anchor:middle;fill:#7C8189}
+.zb{position:absolute;bottom:10px;left:10px;display:flex;flex-direction:column;gap:6px}
+.zb button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.95);font:400 1.1rem var(--sans);color:var(--ink);cursor:pointer;box-shadow:0 4px 12px rgba(40,35,20,.1)}
+.leg{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 2px 0;font-size:.8rem;color:var(--muted)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:6px}
+.leg i.a{background:var(--ga)}.leg i.b{background:var(--gb)}.leg i.e{background:var(--sand)}
+.leg small{margin-right:auto}
+.tray .chips2{max-height:86px;overflow-y:auto}
+/* סרגל, משימות וספקים, בוט */
+.pseg{display:flex;background:var(--sand);border-radius:999px;padding:4px;margin:2px 0 14px}
+.pseg button{flex:1;border:0;background:none;border-radius:999px;padding:9px 6px;font:500 .88rem var(--sans);color:var(--muted);cursor:pointer;transition:.25s}
+.pseg button.on{background:var(--paper);color:var(--ink);box-shadow:0 2px 10px rgba(60,50,30,.1)}
+.tb{font-size:10px}
+.payb{display:block;width:100%;margin-top:14px;border:0;border-radius:999px;padding:13px;background:var(--accent);color:#fff;font:500 .95rem var(--sans);cursor:pointer;box-shadow:0 10px 26px rgba(94,136,163,.35)}
+.paid{margin-top:14px;font-size:.9rem;color:#bcd4e4;text-align:center}
+.lk{font:500 .7rem var(--sans);background:var(--sand);color:var(--muted);border-radius:999px;padding:3px 10px}
+.stps{display:grid;gap:9px}
+.stp{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:13px 15px;transition:.25s}
+.stp.off{opacity:.55}
+.stp .sn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font:400 .95rem var(--serif)}
+.stp .sx{flex:1;min-width:0}
+.stp b{display:block;font:400 .96rem/1.3 var(--sans)}
+.stp small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
+.dst{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.8rem;color:var(--muted)}
+.dst button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--ink);font:400 1rem var(--sans)}
+.dst b{display:inline;font:400 .95rem var(--sans);color:var(--ink);min-width:20px;text-align:center}
+.bst{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bst>div{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
+.bst b{display:block;font:300 1.7rem/1.1 var(--serif)}
+.bst small{color:var(--muted);font-size:.8rem}
+.bact{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.gb:disabled,.sbtn:disabled{opacity:.45;cursor:default}
+.blog{display:grid;gap:6px}
+.blog>div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:9px 13px;font-size:.84rem;line-height:1.45}
+.blog span{color:var(--muted);margin-left:8px;font-size:.76rem}
+.msgs2{display:grid;gap:8px}
+.inf{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
+.inf i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);display:grid;place-items:center;font:500 .76rem var(--sans);font-style:normal}
+.inf b{display:block;font:400 .95rem/1.3 var(--sans)}
+.inf b em{font:500 .62rem var(--sans);font-style:normal;background:var(--night);color:#fff;border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:middle}
+.inf small{display:block;color:var(--muted);font-size:.8rem;line-height:1.45}
+.infl{display:grid;gap:8px}
+.note2{margin-top:16px;border-radius:20px;padding:13px 16px;background:var(--accent-soft)}
+.note2 b{font:500 .8rem var(--sans);color:var(--accent-deep)}
+.note2 p{margin:3px 0 0;font-size:.84rem;line-height:1.5;color:#2f4a5b}
+/* אנימציית הסבר: אישורי הגעה */
+.when{font:500 .66rem var(--sans);font-style:normal;background:var(--accent-soft);color:var(--accent-deep);border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:middle}
+.ivs{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding:2px 14px 12px}
+.ivp{display:flex;gap:5px;padding:6px 8px 0}
+.ivp i{flex:1;height:3px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+.ivp i b{position:absolute;inset:0;background:var(--accent-deep);transform-origin:right;transform:scaleX(0)}
+.ivp i.done b{transform:scaleX(1)}
+.ivp i.run b{animation:ivfill var(--d) linear forwards}
+@keyframes ivfill{to{transform:scaleX(1)}}
+.ivskip{position:absolute;left:18px;top:16px;z-index:5;border:0;background:none;font:500 .82rem var(--sans);color:#9fb7cc}
+.ivbody{position:relative;flex:1;min-height:0;margin-top:10px;border-radius:30px;overflow:hidden;color:#fff;background:radial-gradient(120% 70% at 50% 0%,#27466a 0%,#14263d 55%,#0b1626 100%);display:flex;flex-direction:column;animation:in .5s both}
+.ivbody .stars{position:absolute;inset:0;pointer-events:none}
+.ivbody .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.15;animation:tw 3s ease-in-out infinite}
+.ivin{position:relative;flex:1;padding:22px 22px 0;display:flex;flex-direction:column;min-height:0}
+.ivl{margin:0 0 4px;color:#9fb7cc;font-size:.92rem;line-height:1.45;animation:in .5s .25s both}
+.ivd{position:relative;flex:1;min-height:0;margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.ivf{position:relative;padding:12px 22px 20px;display:grid;gap:6px;justify-items:stretch}
+.ivlink{border:0;background:none;color:#9fb7cc;font:400 .86rem var(--sans);cursor:pointer;padding:6px}
+.ivin .h2w{animation:in .5s .1s both}
+.iv-inv{border-radius:22px;padding:20px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18);animation:ivin .7s .3s both}
+.iv-inv small{display:block;font:500 .68rem var(--sans);letter-spacing:.16em;color:#9fb7cc}
+.iv-inv b{display:block;font:300 1.9rem/1.2 var(--serif);margin:4px 0}
+.iv-inv span{font-size:.84rem;color:#c9d6e2}
+@keyframes ivin{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.iv-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;animation:in .5s 1.4s both}
+.iv-btns span{text-align:center;border-radius:999px;padding:11px;border:1px solid rgba(255,255,255,.25);font:500 .9rem var(--sans);color:#c9d6e2}
+.iv-btns .yes{animation:ivsel .4s 2.4s forwards}
+@keyframes ivsel{to{background:#5E88A3;border-color:#8DB3CB;color:#fff;box-shadow:0 0 0 8px rgba(141,179,203,.2)}}
+.iv-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.iv-chips em{font:500 .76rem var(--sans);font-style:normal;background:rgba(255,255,255,.1);border-radius:999px;padding:5px 12px;opacity:0;animation:in .4s both}
+.iv-chips em:nth-child(1){animation-delay:3.1s}.iv-chips em:nth-child(2){animation-delay:3.4s}.iv-chips em:nth-child(3){animation-delay:3.7s}
+.iv-list{position:relative;display:grid;gap:8px}
+.iv-row{display:flex;justify-content:space-between;align-items:center;border-radius:16px;padding:11px 14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:.92rem;opacity:0;animation:in .45s both}
+.iv-row i{width:16px;height:16px;border-radius:50%;border:2px solid #c9a15b;transition:.4s}
+.iv-row.r0{animation-delay:.3s}.iv-row.r1{animation-delay:.45s}.iv-row.r2{animation-delay:.6s}.iv-row.r3{animation-delay:.75s}.iv-row.r4{animation-delay:.9s}
+.iv-row.r0 i{animation:ivok .3s 1.5s forwards}.iv-row.r1 i{animation:ivok .3s 2.1s forwards}.iv-row.r3 i{animation:ivok .3s 2.9s forwards}
+@keyframes ivok{to{background:#7FB69A;border-color:#7FB69A}}
+.iv-scan{position:absolute;left:0;right:0;top:0;height:30px;background:linear-gradient(180deg,rgba(141,179,203,0),rgba(141,179,203,.35));border-bottom:2px solid #8DB3CB;animation:ivsc 3s 1s ease-in-out both}
+@keyframes ivsc{from{transform:translateY(-10px);opacity:1}to{transform:translateY(190px);opacity:0}}
+.iv-count{text-align:center;font-size:.92rem;color:#c9d6e2;animation:in .5s 1.2s both}
+.iv-count b{font:300 1.4rem var(--serif);color:#fff}
+.iv-bub{border-radius:20px 20px 20px 6px;padding:13px 16px;background:rgba(141,179,203,.22);border:1px solid rgba(141,179,203,.4);font-size:.92rem;line-height:1.5;animation:ivfly .8s .3s both}
+@keyframes ivfly{from{opacity:0;transform:translateY(-40px) scale(.9)}to{opacity:1;transform:none}}
+.iv-row.single{opacity:1;animation:none}
+.iv-row em{font:500 .8rem var(--sans);font-style:normal;color:#e5c88f;transition:.4s}
+.iv-row em.ok{color:#9fd3b6}
+.iv-call{position:relative;width:130px;height:130px;margin:6px auto 0;display:grid;place-items:center}
+.iv-call .ph{width:70px;height:70px;border-radius:50%;background:#5E88A3;display:grid;place-items:center;z-index:2;animation:ivring .5s ease-in-out infinite alternate}
+.iv-call .ph svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.iv-call .rg{position:absolute;inset:20px;border-radius:50%;border:2px solid rgba(141,179,203,.6);animation:ivrg 1.6s ease-out infinite}
+.iv-call .r2{animation-delay:.8s}
+@keyframes ivrg{from{transform:scale(.7);opacity:.9}to{transform:scale(1.5);opacity:0}}
+@keyframes ivring{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.iv-time{text-align:center;font:300 1.9rem var(--serif);font-variant-numeric:tabular-nums}
+.iv-wave{display:flex;justify-content:center;gap:4px;align-items:center;height:30px}
+.iv-wave i{width:4px;border-radius:3px;background:#8DB3CB;animation:wv2 .9s ease-in-out infinite}
+@keyframes wv2{0%,100%{height:6px}50%{height:26px}}
+.iv-hall{width:100%;max-height:200px;animation:in .5s .2s both}
+.iv-hall .fl{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.25);stroke-width:.5}
+.iv-hall circle{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.3);stroke-width:.5}
+.iv-hall text{font:400 5px 'Heebo',sans-serif;fill:#fff;text-anchor:middle}
+.iv-hall .door{fill:none;stroke:#8DB3CB;stroke-width:.5;stroke-dasharray:1.5 1}
+.iv-hall .hl circle{animation:ivhl .8s 3.2s forwards}
+@keyframes ivhl{to{fill:#5E88A3;stroke:#bcd4e4;stroke-width:1}}
+.iv-hall .dot{fill:#FFF1D6;cx:50;cy:66;animation:ivwalk 2.6s .8s ease-in-out forwards}
+@keyframes ivwalk{0%{cx:50;cy:66}40%{cx:50;cy:56}100%{cx:50;cy:49}}
+.iv-bub2{border-radius:20px 20px 20px 6px;padding:13px 16px;background:rgba(141,179,203,.22);border:1px solid rgba(141,179,203,.4);font-size:.95rem;line-height:1.5;animation:ivfly .7s 3.4s both}
+.iv-price{text-align:center;animation:in .6s .1s both}
+.iv-price b{display:block;font:300 3rem/1.1 var(--serif)}
+.iv-price span{color:#9fb7cc;font-size:.9rem}
+.iv-ck{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.iv-ck li{display:flex;gap:10px;align-items:center;font-size:.92rem;opacity:0;animation:in .4s both}
+.iv-ck li::before{content:'✓';flex:none;width:22px;height:22px;border-radius:50%;background:#5E88A3;display:grid;place-items:center;font-size:.8rem}
+.iv-sum{margin:0;text-align:center;color:#c9d6e2;font-size:.9rem;animation:in .5s 1.7s both}
+.iv-sum b{color:#fff}
+.ivtap{position:absolute;top:0;bottom:0;width:36%;z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ivtap.r{right:0}.ivtap.l{left:0}
+.ivtap.ivlast{bottom:130px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<script src="venue.config.js"></script>
+<script src="offer.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="bar"><span class="vn" id="vn"></span><span class="av" id="av"></span></header>
+  <main id="view"></main>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="toast"></div>
+  <div class="sheet" id="sheet"><div class="bg" data-close></div><div class="box" id="sbox"></div></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => '₪ ' + Math.round(n).toLocaleString('he-IL');
+const fd = d => d.toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'});
+const C = Offer.calc(), S0 = Offer.state();
+const EVENT = C.d, days = Math.max(0,Math.ceil((EVENT-new Date())/864e5));
+const NAMES = S0.couple.names || 'הזוג';
+const VN = Offer.V.name || 'האולם';
+$('vn').textContent = VN; $('av').textContent = NAMES[0];
+
+/* הדגמה: המספרים הבאים הם דוגמה */
+let BUDGET = Math.round(C.total*1.9/1000)*1000; const SPENT = C.total;
+/* משימות: ראו TASKS למטה */
+const STARS = Array.from({length:16},(_,i)=>{ const r=n=>{const x=Math.sin(i*97.13+n)*43758.5453; return x-Math.floor(x)}; return `<i style="left:${(r(1)*100).toFixed(1)}%;top:${(r(2)*100).toFixed(1)}%;animation-delay:${(r(3)*3).toFixed(2)}s"></i>` }).join('');
+const IC = {
+  home:'<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/>',
+  budget:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',
+  tasks:'<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+  vendors:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c2 .7 3 2.6 3 5.5"/>',
+  ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/>'
+};
+IC.plan = IC.tasks; IC.rsvp = '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 8 9 6 9-6"/>';
+const TABS = [['home','בית'],['budget','תקציב'],['ai','המלווה'],['plan','משימות וספקים'],['rsvp','אישורי הגעה']];
+const PLAN = ['tasks','vendors']; let lastPlan='tasks';
+const isOn = k => k===tab || (k==='plan'&&PLAN.includes(tab)) || (k==='home'&&SUBS.includes(tab)) || (k==='rsvp'&&tab==='seating');
+const planSeg = k => `<div class="pseg"><button class="${k==='tasks'?'on':''}" data-tab="tasks">משימות</button><button class="${k==='vendors'?'on':''}" data-tab="vendors">ספקים</button></div>`;
+const TITLE = {contracts:'סורק חוזים',rsvp:'אישורי הגעה',seating:'הושבה',budget:'התקציב שלכם',tasks:'המשימות שלכם',vendors:'הספקים',ai:'המלווה של '+VN};
+let tab='home';
+
+function home(){
+  const wk=Math.floor(days/7), mo=Math.floor(days/30.44);
+  const off=(289*(1-Math.min(1,days/365))).toFixed(1);
+  const nextDue=new Date(); nextDue.setDate(nextDue.getDate()+Math.round(days*.25));
+  const pct=Math.round(spentNow()/BUDGET*100);
+  let nts=TASKS.filter(x=>!x.done).sort((a,b)=>(b.urgent?1:0)-(a.urgent?1:0)||a.due-b.due).slice(0,5); if(!nts.length) nts=[{n:'הכול הושלם',d:'אין משימות פתוחות כרגע.',due:EVENT}];
+  return `<div class="pg">
+    <div class="hhd" id="hhd"><p class="hi" id="hi">היי ${NAMES}</p><p class="hsub" id="hsub">הכול בדרך לחתונה שלכם</p></div>
+    <div class="night" style="margin-top:12px"><div class="stars">${STARS}</div>
+      <div class="cdrow"><div class="ring"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="46"/><circle class="fg" cx="52" cy="52" r="46" style="--off:${off}"/></svg><div><b id="dn">0</b><small>ימים</small></div></div>
+        <div class="cdt"><span>עד החתונה</span><b>${fd(EVENT)}</b><div class="pills"><em>${wk} שבועות</em><em>${mo} חודשים</em></div></div></div>
+      <div class="prog"><div class="row"><span>הושלמו ${tDone()} מתוך ${TASKS.length} משימות</span><em>${TASKS.length-tDone()} נשארו</em></div><div class="bb"><b style="--w:${Math.round(tDone()/TASKS.length*100)}%"></b></div></div>
+    </div>
+    <div class="sec"><div class="sec-h"><h2>המשימות הבאות</h2><small>${nts.length>1?'החליקו לעוד':''}</small></div>
+      <div class="tcar">${nts.map((n,i)=>`<div class="next"><span class="tag"><i></i>${n.urgent?'דחוף עכשיו':i===0?'המשימה הבאה':'אחר כך'}</span><h3>${esc(n.n)}</h3><p>${esc(n.d||'')}</p>
+        <div class="meta"><span>מומלץ עד <b>${n.due.toLocaleDateString('he-IL',{day:'numeric',month:'long'})}</b></span>${n.cost?`<span>טווח מחירים <b><bdi dir="ltr">${n.cost}</bdi></b></span>`:''}</div>
+        <button class="btn" data-go="ai"><svg viewBox="0 0 24 24">${IC.ai}</svg>שאלו את המלווה</button></div>`).join('')}</div></div>
+    ${(()=>{ const n=paySum().next; if(!n) return ''; const d=daysTo(n.due); if(d>30) return ''; return `<div class="sec"><div class="sec-h"><h2>תשלום קרוב</h2></div><button class="tl2" data-go="budget"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg></span><span class="tx"><b>${esc(n.name)} · ${esc(n.n)}: ${fmt(n.amt)}</b><small>${payWhen(n)}</small></span>${CHEV}</button></div>` })()}
+    <div class="sec"><div class="sec-h"><h2>התקציב בקצרה</h2><small>${pct}% נוצל</small></div>
+      <div class="bud"><div class="row"><small>נשאר</small><small>מתוך ${fmt(BUDGET)}</small></div><div class="big" id="bl">0</div><div class="bb"><b style="--w:${pct}%"></b></div></div></div>
+    <div class="sec"><div class="sec-h"><h2>כלים לתכנון</h2></div><div class="tools">
+      <button class="tl2" data-go="contracts"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg></span><span class="tx"><b>סורק חוזים</b><small>${CONT.length} חוזים נסרקו · בדקו לפני שחותמים</small></span>${CHEV}</button>
+      <button class="tl2" data-go="seating"><span class="ti2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="4" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/></svg></span><span class="tx"><b>הושבה</b><small>הושבו ${seated()} מתוך ${yesPeople()} אורחים</small></span>${CHEV}</button>
+    </div></div>
+  </div>`;
+}
+function homeScroll(){ const v=$('view'), h=$('hhd'), a=$('hi'), b=$('hsub'); if(!h||!a||!b) return; const k=Math.max(0,Math.min(1,v.scrollTop/90));
+  a.style.fontSize=(2.7-k*1.35)+'rem'; b.style.opacity=1-k; b.style.maxHeight=(24*(1-k))+'px'; b.style.marginTop=(5*(1-k))+'px'; h.classList.toggle('sh',k>=1) }
+function stub(k){ return `<div class="pg ph"><p class="eyebrow">בקרוב</p><h1>${TITLE[k]}</h1><div class="card">המסך הזה ייבנה בשלב הבא.</div></div>` }
+function count(el,to,f,dur,delay){ if(!el) return; const t0=performance.now()+delay; (function s(){ const k=Math.max(0,Math.min(1,(performance.now()-t0)/dur)),e=1-Math.pow(1-k,3); el.textContent=f(to*e); if(k<1) requestAnimationFrame(s) })() }
+
+/* ===== המלווה (הדגמה: תשובות מתוסרטות, בלי AI אמיתי) ===== */
+const CI = {
+  spark:IC.ai,
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  send:'<path d="M5 12 20 4l-4 16-4-6Z"/>',
+  doc:'<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>',
+  wa:'<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19Z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2Z"/>'
+};
+const nextDue = (()=>{ const d=new Date(); d.setDate(d.getDate()+Math.round(days*.25)); return d.toLocaleDateString('he-IL',{day:'numeric',month:'long'}) })();
+const chatState = { busy:false, started:false };
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function scrollEnd(){ const m=$('msgs'); if(m) m.scrollTop=m.scrollHeight }
+function me(t,cls){ const m=$('msgs'); if(!m) return; const d=document.createElement('div'); d.className='m me '+(cls||''); d.innerHTML=t; m.appendChild(d); scrollEnd() }
+function bot(html){ const m=$('msgs'); if(!m) return null; const d=document.createElement('div'); d.className='m bot'; d.innerHTML=`<span class="mav"><svg viewBox="0 0 24 24">${CI.spark}</svg></span><div class="bd">${html}</div>`; m.appendChild(d); scrollEnd(); return d }
+function actCard(title,body,ok,done,go,doit){ return `<div class="act"><small>הצעה לפעולה · ממתין לאישור שלכם</small><b>${title}</b>${body?`<p>${body}</p>`:''}<div class="bt"><button class="ok" data-ok="${esc(done)}" ${go?`data-goto="${go}"`:''} ${doit?`data-do="${doit}"`:''}>${ok}</button><button data-cancel>ביטול</button></div><div class="st"></div></div>` }
+function later(fn,ms){ setTimeout(()=>{ if($('msgs')) fn() },ms) }
+function reply(html,ms,after){ chatState.busy=true; const t=bot('<span class="dots"><i></i><i></i><i></i></span>'); later(()=>{ if(t) t.remove(); const b=bot(html); chatState.busy=false; if(after) after(b) },ms||1100) }
+
+const S = {
+  urgent:()=>{ me('מה דחוף עכשיו?'); reply(`הדבר הבא הוא <b>לסגור צלם</b>. התאריכים הטובים נתפסים כמה חודשים מראש, ובינתיים גם נשאר לכם מספיק תקציב לזה.${actCard('לסגור צלם',`מומלץ עד ${nextDue}`,'פתיחת המשימה','',3)}`) },
+  budget:()=>{ me('כמה נשאר בתקציב?'); reply(`סגרתם את האולם ב-<b>${fmt(SPENT)}</b>, ונשארו <b>${fmt(leftNow())}</b> מתוך ${fmt(BUDGET)} (${Math.round(spentNow()/BUDGET*100)}% נוצל). עוד לא נסגרו צילום, DJ והפקה, וכדאי לשמור להם בערך ₪ 20,000 עד ₪ 30,000.`) },
+  vendors:()=>S.vend('cam','צלם'),
+  vend:(cat,lbl)=>{ me('מצאו לי '+lbl); const cc=((Offer.V.vendors||{}).categories||[]).find(c=>c.id===cat); const L=(cc&&cc.list)||[]; const allow=leftNow()*.15;
+    if(!L.length){ reply(`${esc(VN)} עוד לא מציע ${esc(lbl)} באפליקציה. אפשר לשאול את ${esc((Offer.V.contact||{}).name||'איש הקשר')} באולם, או להוסיף ספק משלכם.${actCard('להוסיף ספק משלכם','כתבו לי את השם והטלפון. האולם לא צריך לאשר את זה.','הוספה','הספק נוסף לרשימה שלכם ✓')}`,1200); return }
+    reply(`הנה הספקים של ${esc(VN)} בתחום ${esc(lbl)}:<div class="vcs">${L.map((v,i)=>{ const mid=(v.lo+v.hi)/2, fit=mid>allow*1.1?'חורג':mid>allow*.85?'על הגבול':''; return `<div class="vcm"><div>${esc(v.name)}${fit?`<em style="background:var(--sand);color:var(--muted)">${fit}</em>`:''}</div><span><bdi dir="ltr">₪ ${v.lo/1000}–${v.hi/1000}K</bdi><button class="pk" data-pickv="${cat}|${i}">בחירה</button></span></div>` }).join('')}</div><small style="color:var(--muted)">יש לכם ספק משלכם? אפשר להוסיף אותו לרשימה.</small>${actCard('להוסיף ספק משלכם','כתבו לי את השם והטלפון. האולם לא צריך לאשר את זה.','הוספה','הספק נוסף לרשימה שלכם ✓')}`,1300) },
+  contract:()=>{ me(`<div class="file"><i><svg viewBox="0 0 24 24">${CI.doc}</svg></i><div><b>חוזה_צלם.pdf</b><br><small>הועלה עכשיו</small></div></div>`); reply(`סרקתי את החוזה:<div class="sco" style="margin:8px 0"><span class="n">75</span><span>ציון כללי, ונמצאו <b>2 סעיפים לבדיקה</b>: קנס ביטול של 100%, ומקדמה שלא מוחזרת.</span></div><small style="color:var(--muted)">הבדיקה אינה ייעוץ משפטי.</small>${actCard('להכין הודעה לצלם על סעיף הביטול?','אנסח אותה, ותאשרו לפני שהיא נשלחת.','כן, הכינו','')}`,1700) },
+  whats:()=>{ me('<span class="qt">הודעה מהצלם בוואטסאפ</span>היי, בגלל התאריך המחיר עלה ל-10,000 ש"ח.','q'); reply(`המחיר עלה בכ-25% בלי פירוט. כדאי לבקש הסבר ולהזכיר את ההצעה הקודמת. הנה ניסוח:<div class="m" style="margin-top:8px"><span class="qt" style="border-color:var(--muted)">היי, תודה על העדכון. אפשר פירוט מה השתנה מההצעה הקודמת? נשמח להישאר באותו מחיר.</span></div>${actCard('לפתוח בוואטסאפ עם ההודעה?','אתם שולחים בעצמכם, אחרי שתעברו עליה.','פתיחה בוואטסאפ','נפתח בוואטסאפ ✓')}`,1500) },
+  voice:()=>{ me('"הצלם עולה בערך שמונה אלף, תעדכן בתקציב".'); reply(`הבנתי. אעדכן את התקציב לפי זה:${actCard('צילום: ₪ 8,000',`נשאר בתקציב ${fmt(leftNow()-8000)}`,'עדכון','התקציב עודכן ✓',null,'spend|8000')}`) },
+  about:id=>{ const v=vFind(id); if(!v) return; me('ספרו לי על '+esc(v.name)); const f=vFit(v); reply(`<b>${esc(v.name)}</b>, ${esc(v.type||'ספק')}. ${v.lo?'טווח מחיר: <bdi dir="ltr">₪ '+(v.lo/1000)+'–'+(v.hi/1000)+'K</bdi>'+(f?', '+VFIT[f]:'')+'.':''} ${v.avail?AVT[v.avail]+'.':''}${v.incl&&v.incl.length?'<br>כולל: '+v.incl.map(esc).join(', ')+'.':''}${v.rec?'<br>'+esc(VN)+' ממליצים: '+esc(v.rec):''}${(v.avail!=='busy'&&v.lo)?actCard('לסגור את '+esc(v.name)+'?','בערך '+fmt(vMid(v))+' · יישאר בתקציב '+fmt(BUDGET-spentNow()-vMid(v)+(vcat[v.cat]||0)),'כן, לסגור','נסגר. סימנתי את המשימה והתקציב עודכן ✓',null,'vend|'+v.cat+'|'+vMid(v)+'|'+encodeURIComponent(v.name)):''}`,1200) },
+  free:t=>{ me(esc(t)); reply('בגרסה המלאה אענה על כל שאלה. בדמו אפשר לנסות את הכפתורים שלמעלה, ההקלטה, או הצירוף.',900) }
+};
+const QUICK = [['מה דחוף עכשיו?','urgent'],['כמה נשאר בתקציב?','budget'],['מצאו לי צלם','vendors'],['בדקו לי חוזה','contract']];
+
+function chatView(){
+  return `<div class="chat">
+    <div class="chead"><span class="cav"><svg viewBox="0 0 24 24">${CI.spark}</svg></span><div><b>המלווה של ${esc(VN)}</b><small>שום דבר לא נשלח בלי האישור שלכם</small></div></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="quick" id="quick">${QUICK.map(q=>`<button data-q="${q[1]}">${q[0]}</button>`).join('')}</div>
+    <div class="inp" id="inp">
+      <div class="pop" id="pop"><button data-pop="contract"><svg viewBox="0 0 24 24">${CI.doc}</svg>העלאת חוזה או הצעה</button><button data-pop="whats"><svg viewBox="0 0 24 24">${CI.wa}</svg>הדבקת הודעה מוואטסאפ</button></div>
+      <button class="ib2" id="plus" aria-label="צירוף"><svg viewBox="0 0 24 24">${CI.plus}</svg></button>
+      <input id="txt" placeholder="כתבו למלווה…" autocomplete="off">
+      <div class="recbar" id="recbar"><span>מקליט</span><div class="wave">${Array.from({length:22},(_,i)=>`<i style="animation-delay:${(i*.07).toFixed(2)}s"></i>`).join('')}</div></div>
+      <button class="ib2 mic" id="mic" aria-label="הקלטה"><svg viewBox="0 0 24 24">${CI.mic}</svg></button>
+      <button class="ib2 send" id="send" aria-label="שליחה"><svg viewBox="0 0 24 24">${CI.send}</svg></button>
+    </div></div>`;
+}
+function initChat(){
+  if(!chatState.started){ chatState.started=true;
+    bot(`היי ${esc(NAMES)}, אני המלווה של ${esc(VN)}. אני כאן לעזור לכם עם התקציב, המשימות, הספקים והחוזים, עד ${fd(EVENT)}.<br>במה נתחיל?`) }
+  else restoreChat();
+}
+const keep=[];
+function restoreChat(){ const m=$('msgs'); if(!m) return; keep.forEach(n=>m.appendChild(n)); scrollEnd() }
+function stashChat(){ keep.length=0; const m=$('msgs'); if(!m) return; [...m.children].forEach(n=>keep.push(n)) }
+function applyDo(s){ const p=s.split('|'); if(p[0]==='spend'){ const prev=vcat.cam||0; vendorSpent+=+p[1]-prev; vcat.cam=+p[1]; saveState() } else if(p[0]==='vend'){ closeVendor(p[1],decodeURIComponent(p[3]||''),+p[2]) } }
+function sendText(){ const i=$('txt'); const t=i.value.trim(); if(!t||chatState.busy) return; i.value=''; S.free(t) }
+let recT=null;
+function toggleRec(){
+  const inp=$('inp'), mic=$('mic'); const on=!inp.classList.contains('recording');
+  if(on){ if(chatState.busy) return; inp.classList.add('recording'); $('recbar').classList.add('on'); mic.classList.add('rec'); recT=setTimeout(()=>toggleRec(),3500) }
+  else { clearTimeout(recT); inp.classList.remove('recording'); $('recbar').classList.remove('on'); mic.classList.remove('rec'); S.voice() }
+}
+document.addEventListener('click',e=>{
+  if(!$('msgs')) return;
+  const q=e.target.closest('[data-q]'); if(q){ if(!chatState.busy) S[q.dataset.q](); return }
+  const p=e.target.closest('[data-pop]'); if(p){ $('pop').classList.remove('on'); if(!chatState.busy) S[p.dataset.pop](); return }
+  if(e.target.closest('#plus')){ $('pop').classList.toggle('on'); return }
+  if(!e.target.closest('#pop')) $('pop')&&$('pop').classList.remove('on');
+  if(e.target.closest('#send')){ sendText(); return }
+  if(e.target.closest('#mic')){ toggleRec(); return }
+  const ok=e.target.closest('.act .ok'); if(ok&&ok.dataset.goto){ tab='tasks'; render(); taskSheet(+ok.dataset.goto); return }
+  const pv=e.target.closest('[data-pickv]'); if(pv){ if(chatState.busy) return; const [cat,ix]=pv.dataset.pickv.split('|'); const cc=((Offer.V.vendors||{}).categories||[]).find(c=>c.id===cat); const v=cc.list[+ix], mid=(v.lo+v.hi)/2; me('אני בוחר את '+esc(v.name)); reply(`מעולה.${actCard('לסגור את '+esc(v.name)+'?',`בערך ${fmt(mid)} · יישאר בתקציב ${fmt(leftNow()-mid)}`,'כן, לסגור','נסגר. סימנתי את המשימה והתקציב עודכן ✓',null,'vend|'+cat+'|'+mid+'|'+encodeURIComponent(v.name))}`,900); return }
+  if(ok){ if(ok.dataset.do) applyDo(ok.dataset.do); const c=ok.closest('.act'); c.classList.add('done'); const msg=ok.dataset.ok; c.querySelector('.st').textContent=msg||'מכינים…';
+    if(!msg){ c.querySelector('.st').textContent='אושר, מכינים את ההודעה…'; reply(`הנה הניסוח:<div class="m" style="margin-top:8px"><span class="qt" style="border-color:var(--muted)">היי, עברנו על החוזה ונשמח להתאים את סעיף הביטול לסולם הדרגתי. אפשר לדבר על זה?</span></div>${actCard('לפתוח בוואטסאפ עם ההודעה?','אתם שולחים בעצמכם, אחרי שתעברו עליה.','פתיחה בוואטסאפ','נפתח בוואטסאפ ✓')}`,1200) } return }
+  const cx=e.target.closest('.act [data-cancel]'); if(cx){ const c=cx.closest('.act'); c.classList.add('done'); c.querySelector('.st').textContent='בוטל, לא בוצע שום שינוי.'; return }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='txt') sendText() });
+
+
+/* ===== כלים: סורק חוזים, אישורי הגעה והזמנות, הושבה (הדגמה: הכול נשמר בדפדפן, והסריקה מוצגת בדוגמה) ===== */
+const SUBS = ['contracts'];
+const BACK = '<button class="back" data-go="home"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>חזרה</button>';
+const CHEV = '<svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>';
+/* --- חוזים --- */
+const CL_SETS = [
+  { score:75, cl:[
+    {t:'קנס ביטול של 100%', why:'גם אם מבטלים חצי שנה מראש משלמים את כל הסכום.', ask:'לבקש סולם הדרגתי לפי הזמן שנשאר'},
+    {t:'מקדמה שלא מוחזרת', why:'אם הספק מבטל או לא מגיע, המקדמה נשארת אצלו.', ask:'לבקש החזר מלא אם הספק הוא שמבטל'} ]},
+  { score:62, cl:[
+    {t:'תוספת על שעות נוספות', why:'לא כתוב מחיר מוגדר, ולכן הוא יכול להשתנות ביום האירוע.', ask:'לקבוע מחיר קבוע לשעה נוספת'},
+    {t:'סעיף בלעדיות', why:'הספק מגביל אתכם ממקור צילום או תוספות אחרות.', ask:'להסיר או לצמצם את הבלעדיות'},
+    {t:'תשלום סופי לפני האירוע', why:'כל הסכום משולם לפני שקיבלתם את השירות.', ask:'לשלם חלק אחרי האירוע'} ]}
+];
+const CONT = [{id:1,name:'חוזה צלם · פריים',vendor:'פריים',score:75,date:Date.now()-5*864e5,cl:CL_SETS[0].cl}];
+let scanning=false;
+function scoreColor(s){ return s>=80?'#3d6a52':s>=65?'#8A6A3D':'#8d5a52' }
+function contractsView(){
+  return `<div class="pg">${BACK}<p class="eyebrow">סורק חוזים</p><h1>בודקים לפני<br>שחותמים</h1>
+    <label class="drop ${scanning?'busy':''}"><input type="file" id="cfile" accept="image/*,application/pdf" hidden>
+      ${scanning?`<div class="scanv"><div class="beam2"></div></div><b>סורקים את החוזה...</b><small>בדרך כלל זה לוקח כמה שניות</small>`:`<svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg><b>העלאת חוזה או הצעה</b><small>צילום או PDF. בדמו הציון והסעיפים הם דוגמה.</small>`}</label>
+    <p class="vnote c">הבדיקה אינה ייעוץ משפטי. שום דבר לא נשלח בלי האישור שלכם.</p>
+    <div class="sec"><div class="sec-h"><h2>חוזים שנסרקו</h2><small>${CONT.length}</small></div>
+      <div class="clist">${CONT.map(c=>`<div class="cr" data-copen="${c.id}"><div class="sc" style="color:${scoreColor(c.score)};border-color:${scoreColor(c.score)}">${c.score}</div><div class="ct2"><b>${esc(c.name)}</b><small>${c.cl.length} סעיפים לבדיקה · ${new Date(c.date).toLocaleDateString('he-IL',{day:'numeric',month:'short'})}</small></div>${CHEV}</div>`).join('')||'<div class="empty2">עוד לא סרקתם חוזים.</div>'}</div></div></div>`;
+}
+function contractSheet(id){ const c=CONT.find(x=>x.id===id); if(!c) return;
+  openSheet(`<div class="csh"><div class="sc big" style="color:${scoreColor(c.score)};border-color:${scoreColor(c.score)}">${c.score}</div><div><h3 style="margin:0">${esc(c.name)}</h3><p class="lead" style="margin:0">נמצאו ${c.cl.length} סעיפים לבדיקה</p></div></div>
+    ${c.cl.map((k,i)=>`<div class="ccl"><i></i><div><b>${esc(k.t)}</b><p><span>למה זה חשוב:</span> ${esc(k.why)}</p><button class="pill" data-cmsg="${c.id}|${i}">הכנת הודעה לספק</button></div></div>`).join('')}
+    <p class="vnote">הבדיקה אינה ייעוץ משפטי.</p><button class="sbtn s" data-close>סגירה</button>`) }
+function msgSheet(cid,i){ const c=CONT.find(x=>x.id===cid), k=c.cl[i]; const m=`היי ${c.vendor}, עברנו על החוזה ונשמח לדבר על הסעיף "${k.t}": ${k.ask}. אפשר?`;
+  openSheet(`<h3>הודעה ל${esc(c.vendor)}</h3><p class="lead">עברו עליה ותשנו אם צריך. אתם שולחים בעצמכם.</p><label class="fld"><textarea id="cm" rows="4" class="ta">${esc(m)}</textarea></label>
+    <a class="sbtn" id="cwa" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(m)}">פתיחה בוואטסאפ</a><button class="sbtn s" data-ccopy>העתקה</button><button class="sbtn s" data-close>ביטול</button>`) }
+/* --- אורחים --- */
+const GROUPS = {fam:'משפחה', fr:'חברים', wk:'עבודה'};
+const SIDES = {a:'צד החתן', b:'צד הכלה'};
+const MEALS = {reg:'רגילה', veg:'צמחונית', vgn:'טבעונית', glu:'ללא גלוטן'};
+const STAT = {yes:'מגיעים', no:'לא מגיעים', pending:'לא ענו'};
+const _nm = ['משפחת כהן','משפחת לוי','סבא וסבתא','דנה ורון','יובל ומיכל','אור ושיר','משפחת פרץ','נועם','תומר ועדי','רוני','שחר ואיילת','משפחת ביטון','גל ומאיה','עמית','לירון ודור','משפחת אברהם','קרן ויואב','אסף','הילה ואיתי','משפחת דהן','מיכל','ליאור ונוי','ניר','שירה ואלון','משפחת שמש','רותם','אביב ותמר','מור'];
+const _gr = ['fam','fam','fam','fr','fr','fr','fam','fr','fr','wk','fr','fam','fr','wk','fr','fam','fr','wk','fr','fam','wk','fr','wk','fr','fam','wk','fr','wk'];
+const _sd = ['a','b','a','a','b','b','a','a','b','a','b','b','a','b','a','b','a','b','b','a','a','b','b','a','b','a','b','a'];
+const _n  = [5,4,2,2,2,2,4,1,2,1,2,4,2,1,2,3,2,1,2,4,1,2,1,2,3,1,2,1];
+const _st = ['yes','yes','yes','yes','yes','no','yes','yes','pending','yes','yes','yes','pending','yes','no','yes','yes','pending','yes','yes','pending','yes','yes','pending','yes','no','yes','yes'];
+const GUESTS = _nm.map((n,i)=>({id:i+1,name:n,phone:'05'+String(40000000+i*137).slice(0,8),group:_gr[i],side:_sd[i],n:_n[i],status:_st[i],meal:(i%9===3?'veg':i%13===5?'glu':'reg'),invited:1,table:null}));
+const INV = {style:'night',fileName:''}; const FINAL = {sent:0,when:0,people:0};
+let invFile=null, invUrl='';
+const sideOf = g => g.side || (g.id%2?'a':'b');
+const yesPeople = () => GUESTS.filter(g=>g.status==='yes').reduce((a,g)=>a+g.n,0);
+const yesSide = s => GUESTS.filter(g=>g.status==='yes'&&sideOf(g)===s).reduce((a,g)=>a+g.n,0);
+let gfilt='all';
+function guestsView(){
+  const yes=yesPeople(), no=GUESTS.filter(g=>g.status==='no').reduce((a,g)=>a+g.n,0), pend=GUESTS.filter(g=>g.status==='pending').length, tot=GUESTS.reduce((a,g)=>a+g.n,0);
+  const answered=GUESTS.filter(g=>g.status!=='pending').length, pct=GUESTS.length?Math.round(answered/GUESTS.length*100):0;
+  const list=GUESTS.filter(g=>gfilt==='all'||g.group===gfilt||g.status===gfilt||('side'+sideOf(g))===gfilt);
+  return `<div class="pg"><div class="thd"><div><p class="eyebrow">אישורי הגעה והזמנות</p><h1>מי מגיע<br>לחתונה</h1></div><button class="addb" data-gadd aria-label="הוספת מוזמן"><svg viewBox="0 0 24 24">${CI.plus}</svg></button></div>
+    <div class="night bn"><div class="stars">${STARS}</div><div class="row2"><span>אישרו הגעה</span><span>${GUESTS.length} מוזמנים · ${tot} אנשים</span></div><div class="bigb">${yes} <small>אנשים</small></div><div class="seg"><b style="width:${pct}%"></b></div><div class="row2"><span>לא מגיעים ${no} · לא ענו ${pend}</span><span>${pct}% ענו</span></div>
+      <div class="sides"><div class="sd a"><i></i><span>צד החתן</span><b>${yesSide('a')}</b></div><div class="sd b"><i></i><span>צד הכלה</span><b>${yesSide('b')}</b></div></div></div>
+    <div class="gact"><button class="gb" data-gimport><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>ייבוא מאנשי קשר</button><button class="gb" data-ginv><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 8 9 6 9-6"/></svg>הזמנה ושליחה</button></div>
+    <div class="fl vfl">${[['all','הכול'],['sidea','צד החתן'],['sideb','צד הכלה'],['fam','משפחה'],['fr','חברים'],['wk','עבודה'],['pending','לא ענו']].map(k=>`<button class="${gfilt===k[0]?'on':''}" data-gflt="${k[0]}">${k[1]}</button>`).join('')}</div>
+    <div class="glist">${list.map(g=>`<div class="gr s-${sideOf(g)}" data-gopen="${g.id}"><div class="gn"><b>${esc(g.name)}</b><small>${SIDES[sideOf(g)]} · ${GROUPS[g.group]} · ${g.n} ${g.n===1?'אדם':'אנשים'}${g.meal!=='reg'?' · '+MEALS[g.meal]:''}</small></div><span class="gs ${g.status}">${STAT[g.status]}</span></div>`).join('')||'<div class="empty2">אין מוזמנים בקבוצה הזו.</div>'}</div>
+    <div class="fin"><div><b>מספר סופי לאולם</b><small>${FINAL.sent?'נשלח ב-'+new Date(FINAL.when).toLocaleDateString('he-IL',{day:'numeric',month:'short'})+': '+FINAL.people+' אנשים':'כמות מוזמנים וארוחות, מעדכנים את האולם בזמן'}</small></div><button class="btn2 dk" data-gfinal>${FINAL.sent?'עדכון':'העברה לאולם'}</button></div>
+    ${yes>0?`<button class="sbtn" data-go="seating" style="margin-top:12px">להושבה (${yes} אנשים)</button>`:''}</div>`;
+}
+function gSheet(id){ const g=GUESTS.find(x=>x.id===id); if(!g) return;
+  openSheet(`<h3>${esc(g.name)}</h3><p class="lead">${SIDES[sideOf(g)]} · ${GROUPS[g.group]} · ${g.phone}. בדמו אפשר לעדכן ידנית, ובגרסה אמיתית האורח עונה בקישור.</p>
+    <div class="own"><span>צד</span><div>${Object.keys(SIDES).map(k=>`<button class="${sideOf(g)===k?'on':''}" data-gsd="${g.id}|${k}">${SIDES[k]}</button>`).join('')}</div></div>
+    <div class="own"><span>סטטוס</span><div>${Object.keys(STAT).map(k=>`<button class="${g.status===k?'on':''}" data-gst="${g.id}|${k}">${STAT[k]}</button>`).join('')}</div></div>
+    <div class="own"><span>כמה אנשים</span><div>${[1,2,3,4,5,6].map(k=>`<button class="${g.n===k?'on':''}" data-gn="${g.id}|${k}">${k}</button>`).join('')}</div></div>
+    <div class="own"><span>סוג ארוחה</span><div>${Object.keys(MEALS).map(k=>`<button class="${g.meal===k?'on':''}" data-gm="${g.id}|${k}">${MEALS[k]}</button>`).join('')}</div></div>
+    <button class="sbtn s" data-gdel="${g.id}">הסרת מוזמן</button><button class="sbtn" data-close>סגירה</button>`) }
+function gAddSheet(){ openSheet(`<h3>מוזמן חדש</h3><label class="fld"><span>שם</span><input id="gn1" placeholder="למשל: משפחת כהן"></label><label class="fld"><span>טלפון (לא חובה)</span><input id="gp1" inputmode="tel"></label>
+  <label class="fld"><span>צד</span><select id="gs1">${Object.keys(SIDES).map(k=>`<option value="${k}">${SIDES[k]}</option>`).join('')}</select></label>
+  <label class="fld"><span>קבוצה</span><select id="gg1">${Object.keys(GROUPS).map(k=>`<option value="${k}">${GROUPS[k]}</option>`).join('')}</select></label><label class="fld"><span>כמה אנשים</span><input id="gc1" type="number" min="1" value="2"></label><button class="sbtn" id="gsave">הוספה</button>`) }
+function invSheet(){ const st=INV.style, nm=NAMES, hasF=!!INV.fileName;
+  const card=(k,l)=>`<button class="ic ${k} ${st===k?'on':''}" data-isty="${k}"><div class="ip"><i>${esc(nm)}</i><small>${fd(EVENT)}</small></div><span>${l}</span></button>`;
+  openSheet(`<h3>עיצוב ההזמנה</h3><p class="lead">בחרו סגנון, או העלו הזמנה שכבר יש לכם. ההזמנה נשלחת בוואטסאפ עם קישור לאישור הגעה.</p><div class="icg">${card('night','לילה')}${card('cream','קרם')}${card('blue','כחול בהיר')}</div>
+    <label class="upl ${st==='file'?'on':''}"><input type="file" id="invf" accept="application/pdf,image/*" hidden><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg><span><b>${hasF?'ההזמנה שלכם: '+esc(INV.fileName):'העלאת הזמנה משלכם'}</b><small>${hasF?(invFile?'לחיצה להחלפה':'הקובץ לא נשמר בין סשנים, העלו שוב לפני שליחה'):'PDF או תמונה'}</small></span></label>
+    ${hasF&&invUrl&&/^image/.test((invFile||{}).type||'')?`<img class="invp" src="${invUrl}" alt="">`:''}
+    <button class="sbtn" data-isend>המשך לשליחה</button><button class="sbtn s" data-close>סגירה</button>`) }
+function sendSheet(){ const msg=g=>`היי ${g.name}, אנחנו ${nameA} ו${nameB} ומתחתנים ב-${fd(EVENT)} ב${VN}! ${INV.style==='file'?'ההזמנה מצורפת. ':''}נשמח שתאשרו הגעה כאן: [קישור לאישור הגעה]`;
+  const canShare = INV.style==='file' && invFile && navigator.canShare && navigator.canShare({files:[invFile]});
+  openSheet(`<h3>שליחה בוואטסאפ</h3><p class="lead">${INV.style==='file'?(canShare?'לחיצה על "שליחה" פותחת את חלון השיתוף, ושם בוחרים וואטסאפ ואת איש הקשר. הקובץ מצורף.':'וואטסאפ לא מצרף קובץ בעצמו. אחרי פתיחת ההודעה, צרפו את הקובץ ידנית.'):'לחצו על "שליחה" ליד כל אורח, ועברו על ההודעה לפני.'}</p><div class="slist">${GUESTS.filter(g=>g.status==='pending').map(g=>canShare?`<div class="sr"><b>${esc(g.name)}</b><button class="pill" data-ishare="${g.id}">שליחה</button></div>`:`<div class="sr"><b>${esc(g.name)}</b><a class="pill" target="_blank" rel="noopener" href="https://wa.me/${'972'+String(g.phone).replace(/^0/,'')}?text=${encodeURIComponent(msg(g))}">שליחה</a></div>`).join('')||'<div class="empty2">כולם כבר ענו.</div>'}</div>
+    <p class="vnote">דמו: הקישור לאישור הגעה הוא מקום שמור, ודף האישור לאורחים טרם נבנה.</p><button class="sbtn s" data-close>סגירה</button>`) }
+function finalSheet(){ const yes=GUESTS.filter(g=>g.status==='yes'), by={}; yes.forEach(g=>by[g.meal]=(by[g.meal]||0)+g.n);
+  openSheet(`<h3>מספר סופי לאולם</h3><p class="lead">זה מה שיישלח ל${esc(VN)}. תוכלו לעדכן שוב אחרי כל שינוי.</p><div class="kv"><div><span>מגיעים</span><b>${yesPeople()} אנשים</b></div><div><span>צד החתן</span><b>${yesSide('a')}</b></div><div><span>צד הכלה</span><b>${yesSide('b')}</b></div>${Object.keys(by).map(k=>`<div><span>ארוחה ${MEALS[k]}</span><b>${by[k]}</b></div>`).join('')}</div>
+    <button class="sbtn" data-fdo>שליחה לאולם</button><button class="sbtn s" data-close>ביטול</button>`) }
+/* --- הושבה: סקיצת האולם ב-2D (המיקומים מוגדרים ב-venue.config.js) --- */
+const DEF_LAYOUT = (()=>{ const tb=[]; for(let r=0;r<4;r++) for(let c=0;c<3;c++) tb.push([28+c*24,62+r*20]); return {w:100,h:140,stage:{x:25,y:4,w:50,h:10,label:'במה'},dance:{x:28,y:20,w:44,h:30,label:'רחבת ריקודים'},bar:{x:4,y:58,w:12,h:42,label:'בר'},entrance:{x:38,y:133,w:24,h:5,label:'כניסה'},tables:tb} })();
+const SEATCFG = Object.assign({tables:12,seats:10}, Offer.V.seating||{});
+const LAY = Object.assign({}, DEF_LAYOUT, (Offer.V.seating||{}).layout||{});
+const SEAT = {tables:(LAY.tables||[]).length||SEATCFG.tables, seats:SEATCFG.seats};
+const TR = 7.2;
+let selG=null, drag=null; const Z={k:1,x:0,y:0};
+const tAt = i => GUESTS.filter(g=>g.status==='yes'&&g.table===i);
+const used = i => tAt(i).reduce((a,g)=>a+g.n,0);
+const usedSide = (i,s) => tAt(i).filter(g=>sideOf(g)===s).reduce((a,g)=>a+g.n,0);
+const seated = () => GUESTS.filter(g=>g.status==='yes'&&g.table!=null).reduce((a,g)=>a+g.n,0);
+function chip(g,cls){ return `<div class="gc ${cls||''} ${selG===g.id?'sel':''} sd-${sideOf(g)}" data-gc="${g.id}"><b>${esc(g.name)}</b><i>${g.n}</i></div>` }
+function tableSvg(i){ const [x,y]=LAY.tables[i]; const u=used(i), ua=usedSide(i,'a'), ub=usedSide(i,'b'), S=SEAT.seats, R=TR+2.4, C=2*Math.PI*R, la=Math.min(1,ua/S)*C, lb=Math.min(1-ua/S,ub/S)*C;
+  const full=u>=S;
+  return `<g class="tbg ${full?'full':''}" data-tbl="${i}" transform="translate(${x} ${y})"><circle r="${R}" class="ring0"/><circle r="${R}" class="ra" stroke-dasharray="${la.toFixed(2)} ${(C-la).toFixed(2)}" transform="rotate(-90)"/><circle r="${R}" class="rb" stroke-dasharray="${lb.toFixed(2)} ${(C-lb).toFixed(2)}" stroke-dashoffset="${(-la).toFixed(2)}" transform="rotate(-90)"/><circle r="${TR}" class="tc"/><text y="-.6" class="tnum">${i+1}</text><text y="3.4" class="tcnt">${u}/${S}</text></g>` }
+function hallSvg(){ const L=LAY, r=(e,c)=>e?`<g class="el ${c}"><rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="1.5"/><text x="${e.x+e.w/2}" y="${e.y+e.h/2+1.2}">${esc(e.label||'')}</text></g>`:'';
+  return `<svg id="hallsvg" viewBox="0 0 ${L.w} ${L.h}" preserveAspectRatio="xMidYMid meet"><g id="pz" transform="translate(${Z.x} ${Z.y}) scale(${Z.k})"><rect x="1" y="1" width="${L.w-2}" height="${L.h-2}" rx="4" class="floor"/>${r(L.stage,'stage')}${r(L.dance,'dance')}${r(L.bar,'bar')}${r(L.entrance,'door')}${L.tables.map((_,i)=>tableSvg(i)).join('')}</g></svg>` }
+function seatingView(){
+  const un=GUESTS.filter(g=>g.status==='yes'&&g.table==null), yes=yesPeople();
+  return `<div class="pg">${BACKR}<div class="thd"><div><p class="eyebrow">הושבה</p><h1>סקיצת<br>האולם</h1></div><button class="addb" data-gauto aria-label="הושבה אוטומטית"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/></svg></button></div>
+    <div class="tsum"><div class="row"><span>הושבו <b>${seated()}</b> מתוך ${yes}</span><span>${yes-seated()} ממתינים</span></div><div class="bb"><b style="width:${yes?Math.round(seated()/yes*100):0}%"></b></div></div>
+    <div class="tray" data-tray><small>${un.length?'גררו אורח לשולחן בסקיצה, או הקישו עליו ואז על שולחן':'כולם הושבו'}</small><div class="chips2">${un.map(g=>chip(g)).join('')}</div></div>
+    <div class="hall" id="hall">${hallSvg()}<div class="zb"><button data-zoom="in" aria-label="הגדלה">+</button><button data-zoom="out" aria-label="הקטנה">−</button><button data-zoom="reset" aria-label="איפוס">⟲</button></div></div>
+    <div class="leg"><span><i class="a"></i>צד החתן</span><span><i class="b"></i>צד הכלה</span><span><i class="e"></i>מקום פנוי</span><small>הקישו על שולחן לפרטים</small></div></div>`;
+}
+function tableSheet(i){ const ps=tAt(i);
+  openSheet(`<h3>שולחן ${i+1}</h3><p class="lead">${used(i)} מתוך ${SEAT.seats} מקומות</p>${ps.length?ps.map(g=>`<div class="sr"><span class="gc ${'sd-'+sideOf(g)}" style="cursor:default"><b>${esc(g.name)}</b><i>${g.n}</i></span><button class="pill" data-gout="${g.id}">הסרה</button></div>`).join(''):'<div class="empty2">אין עדיין אורחים בשולחן הזה. גררו אורח אליו או הקישו עליו ואז על השולחן.</div>'}<button class="sbtn s" data-close style="margin-top:10px">סגירה</button>`) }
+function assign(id,i){ const g=GUESTS.find(x=>x.id===id); if(!g) return; if(i!=null){ const rest=used(i)-(g.table===i?g.n:0); if(rest+g.n>SEAT.seats){ toast('אין מספיק מקום בשולחן '+(i+1)); return } } g.table=i; selG=null; saveState(); refreshSeating() }
+function autoSeat(){ GUESTS.forEach(g=>{ if(g.status==='yes') g.table=null });
+  const og=['fam','fr','wk']; const list=GUESTS.filter(g=>g.status==='yes').sort((a,b)=>(sideOf(a)>sideOf(b)?1:-1)||og.indexOf(a.group)-og.indexOf(b.group)||b.n-a.n);
+  let t=0; list.forEach(g=>{ let tries=0; while(used(t)+g.n>SEAT.seats && tries<SEAT.tables){ t=(t+1)%SEAT.tables; tries++ } if(used(t)+g.n<=SEAT.seats) g.table=t; });
+  saveState(); refreshSeating(); toast('ההושבה האוטומטית מוכנה. אפשר לגרור כדי לשנות') }
+function applyZ(){ const p=$('pz'); if(p) p.setAttribute('transform',`translate(${Z.x} ${Z.y}) scale(${Z.k})`) }
+function zoomAt(k2,cx,cy){ k2=Math.max(1,Math.min(3.2,k2)); const r=k2/Z.k; Z.x=cx-(cx-Z.x)*r; Z.y=cy-(cy-Z.y)*r; Z.k=k2; clampZ(); applyZ() }
+function clampZ(){ const w=LAY.w,h=LAY.h; Z.x=Math.min(0,Math.max(w-w*Z.k,Z.x)); Z.y=Math.min(0,Math.max(h-h*Z.k,Z.y)) }
+function refreshSeating(){ if(tab==='seating'){ const y=$('view').scrollTop; $('view').innerHTML=seatingView(); $('view').scrollTop=y } }
+function refreshTool(){ if(tab==='rsvp'){ const y=$('view').scrollTop; $('view').innerHTML=rsvpView(); $('view').scrollTop=y } else if(tab==='contracts'){ const y=$('view').scrollTop; $('view').innerHTML=contractsView(); $('view').scrollTop=y } else refreshSeating() }
+/* גרירת אורחים לשולחן, ותנועה וזום בסקיצה (עכבר ומגע) */
+const ptrs=new Map(); let pan=null, pinch=null;
+function svgPt(e){ const s=$('hallsvg').getBoundingClientRect(); const sc=Math.min(s.width/LAY.w,s.height/LAY.h); const ox=(s.width-LAY.w*sc)/2, oy=(s.height-LAY.h*sc)/2; return {x:(e.clientX-s.left-ox)/sc, y:(e.clientY-s.top-oy)/sc, sc} }
+document.addEventListener('pointerdown',e=>{
+  const c=e.target.closest('[data-gc]'); if(c&&tab==='seating'&&!e.target.closest('.sr')){ drag={id:+c.dataset.gc,x:e.clientX,y:e.clientY,moved:false,el:c,ghost:null}; return }
+  const sv=e.target.closest('#hallsvg'); if(sv&&tab==='seating'){ ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y),k:Z.k}; pan=null } else if(!e.target.closest('[data-tbl]')){ pan={x:e.clientX,y:e.clientY,zx:Z.x,zy:Z.y,moved:false} } }
+});
+document.addEventListener('pointermove',e=>{
+  if(drag){ if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){ drag.moved=true; const gh=drag.el.cloneNode(true); gh.classList.add('ghost'); document.body.appendChild(gh); drag.ghost=gh } if(drag.ghost){ drag.ghost.style.left=e.clientX+'px'; drag.ghost.style.top=e.clientY+'px'; e.preventDefault() } return }
+  if(ptrs.has(e.pointerId)){ ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch&&ptrs.size===2){ const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y); const m={clientX:(a.x+b.x)/2,clientY:(a.y+b.y)/2}; const p=svgPt(m); zoomAt(pinch.k*d/pinch.d,p.x,p.y); return }
+    if(pan&&ptrs.size===1){ const s=svgPt({clientX:e.clientX,clientY:e.clientY}).sc; const dx=(e.clientX-pan.x)/s, dy=(e.clientY-pan.y)/s; if(Math.hypot(dx,dy)>.5) pan.moved=true; Z.x=pan.zx+dx; Z.y=pan.zy+dy; clampZ(); applyZ() } }
+},{passive:false});
+function endPtr(e){ ptrs.delete(e.pointerId); if(ptrs.size<2) pinch=null; if(ptrs.size===0) pan=null }
+document.addEventListener('pointerup',e=>{ endPtr(e); if(!drag) return; const d=drag; drag=null; if(d.ghost){ d.ghost.remove(); const el=document.elementFromPoint(e.clientX,e.clientY); const tb=el&&el.closest('[data-tbl]'), tr=el&&el.closest('[data-tray]'); window._sw=Date.now(); if(tb) assign(d.id,+tb.dataset.tbl); else if(tr) assign(d.id,null) } });
+document.addEventListener('pointercancel',endPtr);
+document.addEventListener('wheel',e=>{ if(tab==='seating'&&e.target.closest('#hallsvg')){ e.preventDefault(); const p=svgPt(e); zoomAt(Z.k*(e.deltaY<0?1.15:1/1.15),p.x,p.y) } },{passive:false});
+document.addEventListener('click',e=>{
+  if(!$('view')) return;
+  if(window._sw&&Date.now()-window._sw<250){ return }
+  const zb=e.target.closest('[data-zoom]'); if(zb){ const a=zb.dataset.zoom; if(a==='reset'){ Z.k=1;Z.x=0;Z.y=0;applyZ() } else zoomAt(Z.k*(a==='in'?1.4:1/1.4),LAY.w/2,LAY.h/2); return }
+  const co=e.target.closest('[data-copen]'); if(co){ contractSheet(+co.dataset.copen); return }
+  const cm=e.target.closest('[data-cmsg]'); if(cm){ const [a,b]=cm.dataset.cmsg.split('|'); msgSheet(+a,+b); return }
+  if(e.target.closest('[data-ccopy]')){ try{ navigator.clipboard.writeText($('cm').value) }catch(_){} toast('ההודעה הועתקה'); return }
+  const gf=e.target.closest('[data-gflt]'); if(gf){ gfilt=gf.dataset.gflt; refreshTool(); return }
+  const go=e.target.closest('[data-gopen]'); if(go){ gSheet(+go.dataset.gopen); return }
+  const gs=e.target.closest('[data-gst]'); if(gs){ const [i,k]=gs.dataset.gst.split('|'); const g=GUESTS.find(x=>x.id===+i); g.status=k; if(k!=='yes') g.table=null; saveState(); gSheet(g.id); refreshTool(); return }
+  const gsd=e.target.closest('[data-gsd]'); if(gsd){ const [i,k]=gsd.dataset.gsd.split('|'); const g=GUESTS.find(x=>x.id===+i); g.side=k; saveState(); gSheet(g.id); refreshTool(); return }
+  const gn=e.target.closest('[data-gn]'); if(gn){ const [i,k]=gn.dataset.gn.split('|'); const g=GUESTS.find(x=>x.id===+i); g.n=+k; g.table=null; saveState(); gSheet(g.id); refreshTool(); return }
+  const gm=e.target.closest('[data-gm]'); if(gm){ const [i,k]=gm.dataset.gm.split('|'); const g=GUESTS.find(x=>x.id===+i); g.meal=k; saveState(); gSheet(g.id); refreshTool(); return }
+  const gd=e.target.closest('[data-gdel]'); if(gd){ const i=GUESTS.findIndex(x=>x.id===+gd.dataset.gdel); if(i>=0) GUESTS.splice(i,1); saveState(); closeSheet(); refreshTool(); return }
+  if(e.target.closest('[data-gadd]')){ gAddSheet(); return }
+  if(e.target.closest('#gsave')){ const n=$('gn1').value.trim(); if(!n){ $('gn1').focus(); return } GUESTS.push({id:Date.now()%1e8,name:n,phone:$('gp1').value.trim()||'0500000000',group:$('gg1').value,side:$('gs1').value,n:Math.max(1,+$('gc1').value||1),status:'pending',meal:'reg',invited:0,table:null}); saveState(); closeSheet(); refreshTool(); return }
+  if(e.target.closest('[data-gimport]')){ const add=(n,t,i)=>GUESTS.push({id:Date.now()%1e8+i,name:n,phone:t,group:'fr',side:'a',n:1,status:'pending',meal:'reg',invited:0,table:null});
+    if(navigator.contacts&&navigator.contacts.select){ navigator.contacts.select(['name','tel'],{multiple:true}).then(r=>{ r.forEach((c,i)=>add((c.name||[''])[0]||'ללא שם',(c.tel||['0500000000'])[0],i)); saveState(); refreshTool() }).catch(()=>{}) } else { [['אורי כהן','0501234560'],['מאיה לוי','0501234561'],['דור ביטון','0501234562']].forEach((x,i)=>add(x[0],x[1],i)); saveState(); refreshTool(); toast('בדמו נוספו שלושה שמות לדוגמה. בטלפון אנדרואיד אפשר לבחור מאנשי הקשר') } return }
+  if(e.target.closest('[data-ginv]')){ invSheet(); return }
+  const is=e.target.closest('[data-isty]'); if(is){ INV.style=is.dataset.isty; saveState(); invSheet(); return }
+  if(e.target.closest('[data-isend]')){ sendSheet(); return }
+  const ish=e.target.closest('[data-ishare]'); if(ish){ const g=GUESTS.find(x=>x.id===+ish.dataset.ishare); const t=`היי ${g.name}, אנחנו ${nameA} ו${nameB} ומתחתנים ב-${fd(EVENT)} ב${VN}! נשמח שתאשרו הגעה כאן: [קישור לאישור הגעה]`; try{ navigator.share({files:[invFile],text:t}).catch(()=>{}) }catch(_){ } return }
+  if(e.target.closest('[data-gfinal]')){ finalSheet(); return }
+  if(e.target.closest('[data-fdo]')){ FINAL.sent=1; FINAL.when=Date.now(); FINAL.people=yesPeople(); saveState(); closeSheet(); refreshTool(); toast('✓ נשלח ל'+VN+': '+FINAL.people+' אנשים'); return }
+  if(e.target.closest('[data-gauto]')){ autoSeat(); return }
+  const go2=e.target.closest('[data-gout]'); if(go2){ const g=GUESTS.find(x=>x.id===+go2.dataset.gout); g.table=null; saveState(); closeSheet(); refreshSeating(); return }
+  const gc=e.target.closest('[data-gc]'); if(gc){ const id=+gc.dataset.gc; selG=selG===id?null:id; refreshSeating(); return }
+  const tb=e.target.closest('[data-tbl]'); if(tb){ if(selG) assign(selG,+tb.dataset.tbl); else if(!(pan&&pan.moved)) tableSheet(+tb.dataset.tbl); return }
+  if(e.target.closest('[data-tray]')&&selG){ assign(selG,null); return }
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='cfile'&&e.target.files&&e.target.files[0]){ const nm=e.target.files[0].name.replace(/\.[^.]+$/,''); scanning=true; refreshTool(); setTimeout(()=>{ scanning=false; const set=CL_SETS[CONT.length%CL_SETS.length]; const id=Date.now()%1e8; CONT.unshift({id,name:'חוזה · '+nm,vendor:'הספק',score:set.score-(CONT.length%3)*3,date:Date.now(),cl:set.cl}); saveState(); if(tab==='contracts'){ refreshTool(); contractSheet(id) } },2400) }
+  if(e.target.id==='invf'&&e.target.files&&e.target.files[0]){ const f=e.target.files[0]; invFile=f; if(invUrl) URL.revokeObjectURL(invUrl); invUrl=URL.createObjectURL(f); INV.fileName=f.name; INV.style='file'; saveState(); invSheet() }
+});
+
+/* ===== הבוט של אישורי ההגעה: חבילה אחת קבועה (הדגמה: אין שליחה אמיתית, אין שיחות אמיתיות, אין תשלום אמיתי) ===== */
+const PRICE = 1.5;   /* ₪ לכל מוזמן ברשימה. כולל הזמנה, תזכורות, שיחה ומספר שולחן. התשלום לחברה ולא לאולם */
+const BOT = {sub:'guests', paid:0, paidN:0, introSeen:0, log:[]};
+const INTRO = {on:false,i:0,t:null,auto:false};
+const BACKR = '<button class="back" data-go="rsvp"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>חזרה לאישורי הגעה</button>';
+const price = n => '₪ '+(Math.round(n*100)/100).toLocaleString('he-IL',{minimumFractionDigits:n%1?2:0});
+function botLog(t){ BOT.log.unshift({t,at:Date.now()}); BOT.log=BOT.log.slice(0,8); saveState() }
+function rsvpView(){
+  if(INTRO.on) return introShell();
+  const seg=[['guests','אורחים'],['auto','הבוט']];
+  return `<div class="pseg">${seg.map(s=>`<button class="${BOT.sub===s[0]?'on':''}" data-rsub="${s[0]}">${s[1]}</button>`).join('')}</div>`+(BOT.sub==='auto'?autoView():guestsView());
+}
+/* --- סדר הפעולות הקבוע של הבוט --- */
+const STEPS = [
+  ['שליחת ההזמנה','ביום ההפעלה','כל מוזמן מקבל הזמנה בוואטסאפ עם קישור אישי לאישור הגעה.'],
+  ['סבב תזכורת ראשון','אחרי 7 ימים','הבוט בודק מי ענה, ומי שלא ענה מקבל הודעה בוואטסאפ.'],
+  ['סבב תזכורת שני','אחרי 14 ימים','אותה בדיקה שוב, רק למי שעדיין לא ענה.'],
+  ['בוט שמתקשר','אחרי 21 ימים','שיחה של כ-20 שניות למי שעדיין לא ענה: תזכורת קצרה, וקישור בהודעה.'],
+  ['תזכורת אחרונה','שבוע לפני החתונה','הודעה אחרונה למי שעדיין לא ענה.'],
+  ['מספר שולחן','ברגע שמגיעים לאולם','כל אורח מקבל הודעה עם מספר השולחן שלו.']
+];
+function autoView(){
+  const n=GUESTS.length, pend=GUESTS.filter(g=>g.status==='pending').length, add=Math.max(0,n-BOT.paidN), seatedYes=GUESTS.filter(g=>g.status==='yes'&&g.table!=null).length, yesN=GUESTS.filter(g=>g.status==='yes').length;
+  const lock=!BOT.paid?'<span class="lk">נעול עד התשלום</span>':'';
+  return `<div class="pg"><div class="thd"><div><p class="eyebrow">אישורי הגעה אוטומטיים</p><h1>הבוט עושה<br>את העבודה</h1></div></div>
+    <div class="night bn"><div class="stars">${STARS}</div>
+      <div class="row2"><span>${BOT.paid?'הבוט פעיל':'עלות'}</span><span>${BOT.paid?BOT.paidN:n} מוזמנים × ${price(PRICE)}</span></div>
+      <div class="bigb">${price(BOT.paid?BOT.paidN*PRICE:n*PRICE)}</div>
+      <div class="row2"><span>כולל הכול, ללא תשלום נוסף</span><span>התשלום ל${esc((Offer.V.operator&&Offer.V.operator.name)||'חברה')}, לא ל${esc(VN)}</span></div>
+      ${BOT.paid?(add?`<button class="payb" data-pay>תוספת ל-${add} מוזמנים חדשים: ${price(add*PRICE)}</button>`:'<div class="paid">✓ שולם. הבוט פעיל לכל המוזמנים.</div>'):'<button class="payb" data-pay>להפעלה</button>'}</div>
+    <button class="sbtn s" data-ireplay style="margin-top:12px">איך זה עובד</button>
+    <div class="sec"><div class="sec-h"><h2>סדר הפעולות</h2>${lock}</div>
+      <div class="stps">${STEPS.map((s,i)=>`<div class="stp"><div class="sn">${i+1}</div><div class="sx"><b>${s[0]}<em class="when">${s[1]}</em></b><small>${s[2]}</small></div></div>`).join('')}</div></div>
+    <div class="sec"><div class="sec-h"><h2>מצב עכשיו</h2></div>
+      <div class="bst"><div><b>${pend}</b><small>עדיין לא ענו</small></div><div><b>${seatedYes}/${yesN}</b><small>מאשרים שהושבו</small></div></div>
+      <div class="bact"><button class="gb" data-bround ${BOT.paid?'':'disabled'}>הרצת סבב עכשיו (דמו)</button><button class="gb" data-bcall ${BOT.paid?'':'disabled'}>שיחות תזכורת (דמו)</button></div>
+      <button class="sbtn s" data-barrive ${BOT.paid?'':'disabled'} style="margin-top:10px">האורחים הגיעו: שליחת מספרי שולחן (דמו)</button>
+      ${BOT.paid?'':'<p class="vnote c">הפעולות נפתחות אחרי התשלום.</p>'}</div>
+    <div class="sec"><div class="sec-h"><h2>יומן הבוט</h2></div>${BOT.log.length?`<div class="blog">${BOT.log.map(l=>`<div><span>${new Date(l.at).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}</span>${esc(l.t)}</div>`).join('')}</div>`:'<div class="empty2">עוד לא נשלחו הודעות.</div>'}</div>
+    <div class="sec"><div class="sec-h"><h2>איך ההודעות נראות</h2></div>
+      <div class="msgs2"><div class="rb">היי ${esc(GUESTS[0]?GUESTS[0].name:'דנה')}, תזכורת קטנה מ${esc(nameA)} ו${esc(nameB)}: עוד לא אישרתם הגעה לחתונה ב-${fd(EVENT)}. אפשר לענות כאן: [קישור]</div>
+        <div class="rb">שיחת הבוט (כ-20 שניות): "שלום, מתקשר בשם ${esc(nameA)} ו${esc(nameB)}. רצינו להזכיר לאשר הגעה לחתונה. שלחנו לכם קישור בוואטסאפ. תודה!"</div>
+        <div class="rb">היי ${esc(GUESTS[0]?GUESTS[0].name:'דנה')}, ברוכים הבאים ל${esc(VN)}! אתם יושבים בשולחן 4. מזל טוב!</div></div></div></div>`;
+}
+function paySheet(){ const n=GUESTS.length, add=BOT.paid?Math.max(0,n-BOT.paidN):n;
+  openSheet(`<h3>הפעלת הבוט</h3><p class="lead">תשלום חד־פעמי לחברה על כל אישורי ההגעה.</p><div class="kv"><div><span>מוזמנים לתשלום</span><b>${add}</b></div><div><span>מחיר למוזמן</span><b>${price(PRICE)}</b></div><div><span>סה"כ</span><b>${price(add*PRICE)}</b></div></div>
+  <div class="note2" style="margin:10px 0"><p>כולל: הזמנה, סבבי תזכורת, שיחת בוט ומספר שולחן. בלי תשלום נוסף.</p></div>
+  <button class="sbtn" data-pdo>אישור ותשלום (דמו)</button><button class="sbtn s" data-close>ביטול</button><p class="vnote c">בדמו אין תשלום אמיתי. בגרסה אמיתית יחובר ספק סליקה.</p>`) }
+/* --- אנימציה מסבירה: מה מקבלים --- */
+const IVN = ['משפחת כהן','דנה ורון','יובל ומיכל','נועם','משפחת לוי'];
+const IV = [
+  {ms:6500,t:'מזמינים בוואטסאפ,<br>והאורח עונה בלחיצה',s:'אישור הגעה, כמה אנשים וסוג ארוחה, בלי להוריד כלום.',
+   html:()=>`<div class="iv-inv"><small>מזמינים אתכם</small><b>${esc(NAMES)}</b><span>${fd(EVENT)} · ${esc(VN)}</span></div><div class="iv-btns"><span class="yes">מגיעים</span><span>לא מגיעים</span></div><div class="iv-chips"><em>2 אנשים</em><em>ארוחה רגילה</em><em>צד החתן</em></div>`},
+  {ms:6500,t:'הבוט בודק<br>מי כבר ענה',s:'מעקב אחרי כל מוזמן, בלי שתצטרכו לרדוף אחרי אף אחד.',
+   html:()=>`<div class="iv-list">${IVN.map((n,i)=>`<div class="iv-row r${i}"><span>${n}</span><i></i></div>`).join('')}<div class="iv-scan"></div></div><div class="iv-count">ענו <b id="ivc">0</b> מתוך 5</div>`,
+   run(){ [1500,2100,2900].forEach((ms,k)=>IT(()=>{ const e=$('ivc'); if(e) e.textContent=k+1 },ms)) }},
+  {ms:6500,t:'מי שלא ענה<br>מקבל תזכורת',s:'הודעה חוזרת בוואטסאפ, בימים שנקבעו מראש.',
+   html:()=>`<div class="iv-bub">היי יובל ומיכל, תזכורת קטנה: עוד לא אישרתם הגעה לחתונה. אפשר לענות כאן בלחיצה.</div><div class="iv-row single"><span>יובל ומיכל</span><em id="ivs">ממתין</em></div>`,
+   run(){ IT(()=>{ const e=$('ivs'); if(e){ e.textContent='נשלחה תזכורת' } },1800); IT(()=>{ const e=$('ivs'); if(e){ e.textContent='✓ אישרו הגעה'; e.classList.add('ok') } },4200) }},
+  {ms:6500,t:'ואם עדיין לא,<br>הבוט מתקשר',s:'שיחה קצרה של כ-20 שניות: תזכורת וקישור בהודעה.',
+   html:()=>`<div class="iv-call"><div class="rg r1"></div><div class="rg r2"></div><div class="ph"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></div></div><div class="iv-time" id="ivt">0:00</div><div class="iv-wave">${Array.from({length:18},(_,i)=>`<i style="animation-delay:${(i*.06).toFixed(2)}s"></i>`).join('')}</div>`,
+   run(){ const t0=performance.now()+1200; (function s(){ const k=Math.max(0,Math.min(1,(performance.now()-t0)/3800)); const sec=Math.round(20*k); const e=$('ivt'); if(e) e.textContent='0:'+String(sec).padStart(2,'0'); if(k<1&&e) requestAnimationFrame(s) })() }},
+  {ms:6500,t:'ביום החתונה:<br>מספר שולחן לכל אורח',s:'ברגע שמגיעים לאולם, ההודעה מחכה לאורח בטלפון.',
+   html:()=>`<svg class="iv-hall" viewBox="0 0 100 70"><rect x="2" y="2" width="96" height="66" rx="4" class="fl"/>${[[24,20],[50,20],[76,20],[24,44],[50,44],[76,44]].map((p,i)=>`<g class="${i===3?'hl':''}"><circle cx="${p[0]}" cy="${p[1]}" r="8"/><text x="${p[0]}" y="${p[1]+2.4}">${i+1}</text></g>`).join('')}<rect x="40" y="62" width="20" height="5" rx="1" class="door"/><circle class="dot" r="2.4"/></svg><div class="iv-bub2">ברוכים הבאים ל${esc(VN)}! אתם יושבים בשולחן 4. מזל טוב!</div>`},
+  {ms:0,t:'הכול כלול,<br>במחיר אחד',s:'',final:true,
+   html:()=>`<div class="iv-price"><b>${price(PRICE)}</b><span>למוזמן, בלי תשלום נוסף</span></div><ul class="iv-ck">${['הזמנה דיגיטלית בוואטסאפ','סבבי תזכורת אוטומטיים','בוט שמתקשר לתזכורת','מספר שולחן כשמגיעים','מעקב בזמן אמת, צד חתן וצד כלה','מספר סופי לאולם','הושבה על סקיצת האולם'].map((x,i)=>`<li style="animation-delay:${.3+i*.18}s">${x}</li>`).join('')}</ul>
+     <p class="iv-sum">${GUESTS.length} מוזמנים ברשימה: <b>${price(GUESTS.length*PRICE)}</b></p>`}
+];
+function IT(f,ms){ INTRO.timers=INTRO.timers||[]; INTRO.timers.push(setTimeout(()=>{ if($('ivb')) f() },ms)) }
+function introShell(){ return `<div class="ivs"><div class="ivp" id="ivp">${IV.map(()=>'<i><b></b></i>').join('')}</div><button class="ivskip" data-iskip>דלגו</button><div class="ivbody" id="ivb"></div></div>` }
+function introShow(i){ clearTimeout(INTRO.t); (INTRO.timers||[]).forEach(clearTimeout); INTRO.timers=[];
+  const s=IV[i]; if(!s||!$('ivb')) return; INTRO.i=i;
+  [...$('ivp').children].forEach((p,k)=>{ p.className=k<i?'done':''; p.style.removeProperty('--d') });
+  const p=$('ivp').children[i]; if(s.ms){ p.style.setProperty('--d',s.ms+'ms'); void p.offsetWidth; p.classList.add('run') } else p.classList.add('done');
+  $('ivb').innerHTML=`<div class="stars">${STARS}</div><div class="ivtap r ${s.final?'ivlast':''}" data-iprev></div><div class="ivtap l ${s.final?'ivlast':''}" data-inext></div><div class="ivin"><p class="eyebrow" style="color:#9fb7cc">אישורי הגעה · ${i+1} מתוך ${IV.length}</p><h2 class="h2w">${s.t}</h2>${s.s?`<p class="ivl">${s.s}</p>`:''}<div class="ivd">${s.html()}</div></div>${s.final?`<div class="ivf"><button class="payb" data-ipay>להפעלה</button><button class="ivlink" data-iguests>קודם אוסיף מוזמנים</button></div>`:''}`;
+  $('ivskip') && 0; const sk=document.querySelector('.ivskip'); if(sk) sk.style.visibility=s.final?'hidden':'visible';
+  if(s.run) s.run();
+  if(s.ms) INTRO.t=setTimeout(()=>{ if($('ivb')) introShow(i+1) },s.ms) }
+document.addEventListener('click',e=>{
+  if(!$('view')) return;
+  if(e.target.closest('[data-iprev]')){ introShow(Math.max(0,INTRO.i-1)); return }
+  if(e.target.closest('[data-inext]')){ introShow(Math.min(IV.length-1,INTRO.i+1)); return }
+  if(e.target.closest('[data-iskip]')){ introShow(IV.length-1); return }
+  if(e.target.closest('[data-ipay]')){ BOT.introSeen=1; INTRO.on=false; saveState(); BOT.sub='auto'; render(); paySheet(); return }
+  if(e.target.closest('[data-iguests]')){ BOT.introSeen=1; INTRO.on=false; BOT.sub='guests'; saveState(); render(); return }
+  if(e.target.closest('[data-ireplay]')){ INTRO.on=true; INTRO.i=0; render(); return }
+  const rs=e.target.closest('[data-rsub]'); if(rs){ BOT.sub=rs.dataset.rsub; saveState(); refreshTool(); return }
+  if(e.target.closest('[data-pay]')){ paySheet(); return }
+  if(e.target.closest('[data-pdo]')){ BOT.paid=1; BOT.paidN=GUESTS.length; BOT.introSeen=1; botLog('התשלום התקבל. הבוט הופעל ל-'+GUESTS.length+' מוזמנים'); closeSheet(); refreshTool(); toast('✓ הבוט הופעל'); return }
+  if(e.target.closest('[data-bround]')){ const p=GUESTS.filter(g=>g.status==='pending'); botLog('סבב תזכורת: נשלחו '+p.length+' הודעות בוואטסאפ למי שלא ענה'); refreshTool(); toast('נשלחו '+p.length+' תזכורות (דמו)'); return }
+  if(e.target.closest('[data-bcall]')){ const p=GUESTS.filter(g=>g.status==='pending'); botLog('הבוט התקשר ל-'+p.length+' אורחים שעדיין לא ענו (שיחה של כ-20 שניות)'); refreshTool(); toast('הבוט התקשר ל-'+p.length+' אורחים (דמו)'); return }
+  if(e.target.closest('[data-barrive]')){ const s=GUESTS.filter(g=>g.status==='yes'&&g.table!=null), u=GUESTS.filter(g=>g.status==='yes'&&g.table==null); botLog('האורחים הגיעו: נשלחו '+s.length+' הודעות עם מספר שולחן'+(u.length?'. '+u.length+' מאשרים עדיין לא הושבו':'')); refreshTool(); toast('נשלחו '+s.length+' הודעות מספר שולחן (דמו)'); return }
+});
+
+/* ===== ספקים (הדגמה: ספקי האולם מתוך venue.config.js. ספק שסגרתם נשמר בדפדפן בלבד) ===== */
+const VDEF = {cam:'צילום', dj:'DJ', fl:'פרחים', des:'עיצוב האולם', bar:'אלכוהול ובר', prod:'הפקה'};
+const VICON = {
+  cam:'<rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8 7l1.5-2h5L16 7"/>',
+  dj:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4v3"/>',
+  fl:'<path d="M12 21c-4-3-7-6-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4-3 7-7 10Z"/>',
+  des:'<path d="M12 3v3M6 6l2 2M18 6l-2 2"/><path d="M7 21h10M9 21V13a3 3 0 0 1 6 0v8"/>',
+  bar:'<path d="M6 4h12l-6 8Z"/><path d="M12 12v8M8 20h8"/>',
+  prod:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5Z"/>'
+};
+const AVT = {free:'פנוי בתאריך שלכם', few:'מעט תאריכים נשארו', busy:'תפוס בתאריך שלכם'};
+const vclosed = {}, OWNV = [];
+let vcatSel = null; const cmp = [];
+function venueCats(){ const base=((Offer.V.vendors||{}).categories||[]).filter(c=>c.list&&c.list.length).map(c=>({id:c.id,name:c.name||VDEF[c.id]||c.id}));
+  OWNV.forEach(o=>{ if(!base.find(b=>b.id===o.cat)) base.push({id:o.cat,name:VDEF[o.cat]||o.cat}) }); return base }
+function allVendors(cat){ const cc=((Offer.V.vendors||{}).categories||[]).find(c=>c.id===cat); const own=OWNV.filter(o=>o.cat===cat).map((o,i)=>({...o,id:'own:'+o.id,own:1}));
+  return ((cc&&cc.list)||[]).map((v,i)=>({...v,id:cat+':'+i,cat,own:0})).concat(own.map(o=>({...o,cat}))) }
+function vFind(id){ const [c,i]=id.split(':'); if(c==='own'){ const o=OWNV.find(x=>'own:'+x.id===id); return o?{...o,id,cat:o.cat,own:1}:null } return allVendors(c)[+i] }
+function vMid(v){ return (v.lo+v.hi)/2 }
+function vFit(v){ if(!v.lo) return 0; const al=ALLOC[v.cat]||ALLOC.other, m=vMid(v); return m<=al*.85?1:m<=al*1.1?2:3 }
+const VFIT = {1:'בתוך התקציב',2:'על הגבול',3:'חורג'};
+const vPrice = v => v.lo ? `<bdi dir="ltr">₪ ${v.lo/1000}–${v.hi/1000}K</bdi>` : 'מחיר לא הוזן';
+/* ===== תשלומי ספקים: מקדמה 30% בסגירה, יתרה שבוע לפני האירוע (ניתן לשינוי) ===== */
+const PAY = {};
+const daysTo = ms => Math.ceil((ms-Date.now())/864e5);
+function mkPay(cat,name,total){ if(!total){ delete PAY[cat]; return } if(PAY[cat]&&PAY[cat].name===name&&PAY[cat].total===total) return;
+  const b=new Date(EVENT); b.setDate(b.getDate()-7); const old=PAY[cat], kept=old?old.items.filter(x=>x.paid):[], ps=kept.reduce((s,x)=>s+x.amt,0);
+  if(kept.length){ const items=kept.slice(); if(total>ps) items.push({n:'יתרה',amt:total-ps,due:Math.max(+b,Date.now()),paid:0}); PAY[cat]={name,total:Math.max(total,ps),items}; return }
+  const dep=Math.round(total*.3/100)*100;
+  PAY[cat]={name,total,items:[{n:'מקדמה',amt:dep,due:Date.now(),paid:0},{n:'יתרה',amt:total-dep,due:Math.max(+b,Date.now()),paid:0}]} }
+function syncCommit(c){ const P=PAY[c]; if(!P) return; const sum=P.items.reduce((s,x)=>s+x.amt,0), prev=vcat[c]||0; if(P.manual||sum>prev){ vendorSpent+=sum-prev; vcat[c]=sum; P.total=sum } }
+function payList(){ const a=[]; Object.keys(PAY).forEach(c=>PAY[c].items.forEach((it,i)=>a.push({cat:c,i,name:PAY[c].name,...it}))); return a.sort((x,y)=>(x.paid-y.paid)||(x.due-y.due)) }
+let payMore=false;
+const setPaid = it => { it.paid=it.paid?0:1; it.paidOn=it.paid?Date.now():0 };
+const paidOf = c => PAY[c]?PAY[c].items.filter(x=>x.paid).reduce((s,x)=>s+x.amt,0):0;
+const dlong = ms => new Date(ms).toLocaleDateString('he-IL',{day:'numeric',month:'short',year:'numeric'});
+function payWhen(p){ if(p.paid) return p.paidOn?'שולם ב-'+dlong(p.paidOn):'שולם'; const d=daysTo(p.due); return d<0?`באיחור של ${-d} ימים`:d===0?'לתשלום היום':d<=14?`בעוד ${d} ימים`:'עד '+new Date(p.due).toLocaleDateString('he-IL',{day:'numeric',month:'short'}) }
+function payRow(p){ return `<div class="tk ${p.paid?'done':''}" data-pyopen="${p.cat}|${p.i}"><span class="cb" data-pytog="${p.cat}|${p.i}"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></span><div class="tt"><b>${esc(p.name)} · ${esc(p.n)}</b><small>${payWhen(p)}</small></div><span class="ct">${fmt(p.amt)}</span></div>` }
+function paySum(){ const a=payList(); const paid=a.filter(p=>p.paid).reduce((s,p)=>s+p.amt,0), open=a.filter(p=>!p.paid).reduce((s,p)=>s+p.amt,0); return {a,paid,open,next:a.find(p=>!p.paid)} }
+function paySection(){ const s=paySum(); const op=s.a.filter(p=>!p.paid), pd=s.a.filter(p=>p.paid).sort((x,y)=>(y.paidOn||0)-(x.paidOn||0));
+  const shown=payMore?pd:pd.slice(0,3);
+  return `<div class="sec"><div class="sec-h"><h2>תשלומים לספקים</h2></div>
+    ${s.a.length?`<div class="bst" style="margin-bottom:12px"><div><b>${fmt(s.paid)}</b><small>כבר שילמתם</small></div><div><b>${fmt(s.open)}</b><small>עוד נשאר לשלם</small></div></div>
+    <h3 class="pyh">עוד לא שולם</h3>
+    ${op.length?op.map(payRow).join(''):`<div class="empty2">אין תשלומים ממתינים. הכול שולם.</div>`}
+    <h3 class="pyh">כבר שולם</h3>
+    ${pd.length?shown.map(payRow).join('')+(pd.length>3?`<button class="more" data-paymore>${payMore?'הצגת פחות':'הצגת עוד '+(pd.length-3)}</button>`:''):`<div class="empty2">עוד לא סימנתם תשלומים כשולמו.</div>`}`:`<div class="empty2">כשתסגרו ספק, המקדמה והיתרה שלו יופיעו כאן.</div>`}
+    <button class="sbtn" data-pyadd>רשמתי תשלום</button></div>` }
+function pySheet(cat,i){ const P=PAY[cat], it=P&&P.items[i]; if(!it) return; const dv=new Date(it.due).toISOString().slice(0,10);
+  openSheet(`<h3>${esc(P.name)} · ${esc(it.n)}</h3><p class="lead">${it.paid?'סימנתם שהתשלום הזה שולם.':'עדכנו סכום או תאריך כשמסכמים עם הספק.'}</p>
+    <label class="fld"><span>סכום</span><input id="pya" type="number" inputmode="numeric" min="0" value="${Math.round(it.amt)}"></label>
+    <label class="fld"><span>תאריך תשלום</span><input id="pyd" type="date" value="${dv}"></label>
+    <button class="sbtn" data-pysave="${cat}|${i}">שמירה</button>
+    <button class="sbtn s" data-pytog2="${cat}|${i}">${it.paid?'החזרה ללא שולם':'סימון כשולם'}</button>
+    <button class="sbtn s" data-pydel="${cat}|${i}">מחיקת התשלום</button>`) }
+function pyAddSheet(cat){ const cs=BCAT.filter(c=>!c.fixed); cat=cat||(cs[0]&&cs[0].k); const today=new Date().toISOString().slice(0,10);
+  openSheet(`<h3>רשמתי תשלום</h3><p class="lead">שילמתם מקדמה או תשלום לספק? רשמו אותו כאן, גם אם הספק לא נסגר דרך האפליקציה.</p>
+    <label class="fld"><span>תחום</span><select id="pyc">${cs.map(c=>`<option value="${c.k}" ${c.k===cat?'selected':''}>${esc(c.n)}</option>`).join('')}</select></label>
+    <label class="fld"><span>שם הספק</span><input id="pyv" value="${esc((PAY[cat]&&PAY[cat].name)||vclosed[cat]||'')}" placeholder="${VEX[cat]||'שם הספק'}"></label>
+    <label class="fld"><span>על מה התשלום</span><input id="pyn" value="מקדמה" placeholder="מקדמה, יתרה, תוספת..."></label>
+    <label class="fld"><span>סכום</span><input id="pya" type="number" inputmode="numeric" min="0" placeholder="₪"></label>
+    <label class="fld"><span>תאריך</span><input id="pyd" type="date" value="${today}"></label>
+    <label class="fld"><span>סטטוס</span><select id="pyp"><option value="1">כבר שולם</option><option value="0">עוד לא שולם (לתשלום בתאריך הזה)</option></select></label>
+    <button class="sbtn" id="pyadd">שמירה</button><button class="sbtn s" data-close>ביטול</button>`) }
+function catSheet(k){ const c=BCAT.find(x=>x.k===k); if(!c) return; const P=PAY[k], sp=catSpent(k);
+  openSheet(`<div data-catsheet="${k}"></div><h3>${esc(c.n)}${P?' · '+esc(P.name):''}</h3>
+    <div class="kv"><div><span>הוקצה</span><b>${fmt(ALLOC[k]||0)}</b></div><div><span>סגרתם</span><b>${fmt(sp)}</b></div><div><span>שולם</span><b>${fmt(paidOf(k))}</b></div><div><span>עוד לשלם</span><b>${fmt(P?P.items.filter(x=>!x.paid).reduce((s,x)=>s+x.amt,0):0)}</b></div></div>
+    ${P&&P.items.length?`<div style="margin-top:12px">${P.items.map((it,i)=>payRow({cat:k,i,name:P.name,...it})).join('')}</div>`:'<p class="lead" style="margin-top:12px">עוד לא נרשמו תשלומים בתחום הזה.</p>'}
+    <button class="sbtn" data-pyaddcat="${k}">רשמתי תשלום</button>
+    <button class="sbtn s" data-editcat2="${k}">שינוי ההקצאה</button>`) }
+function refreshPay(){ if(tab==='budget') refreshBudget(); else if(tab==='home') $('view').innerHTML=home() }
+function closeVendor(cat,name,mid){ const prev=vcat[cat]||0; vendorSpent+=mid-prev; vcat[cat]=mid; vclosed[cat]=name; mkPay(cat,name,mid); const k=TASKS.find(x=>x.ai===cat&&!x.done); if(k){ k.done=1; delete k.urgent } saveState() }
+function vCard(v,i){ const f=vFit(v), closed=vclosed[v.cat]===v.name, inCmp=cmp.includes(v.id);
+  return `<div class="vk ${closed?'closed':''}" data-vopen="${v.id}" style="animation-delay:${i*.06}s"><div class="vki"><svg viewBox="0 0 24 24">${VICON[v.cat]||VICON.prod}</svg></div>
+    <div class="vkt"><b>${esc(v.name)}</b><small>${esc(v.type||'ספק')}</small><div class="vkp">${vPrice(v)}</div>
+      <div class="vkc">${closed?'<span class="g ok">✓ סגרתם</span>':''}${v.own?'<span class="g own">הספק שלכם</span>':''}${f?`<span class="g f${f}">${VFIT[f]}</span>`:''}${v.avail?`<span class="g a ${v.avail}">${AVT[v.avail]}</span>`:''}${v.rec?'<span class="g rc">המלצת האולם</span>':''}</div></div>
+    <button class="cmpb ${inCmp?'on':''}" data-cmp="${v.id}" aria-label="להשוואה"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 8h14M7 8l-3 6a3 3 0 0 0 6 0Zm10 0-3 6a3 3 0 0 0 6 0Z"/></svg></button></div>` }
+function vendorsView(){ const cats=venueCats(); if(!cats.find(c=>c.id===vcatSel)) vcatSel=cats[0]&&cats[0].id;
+  const list=allVendors(vcatSel);
+  return `<div class="pg"><div class="thd"><div><p class="eyebrow">ספקי ${esc(VN)}</p><h1>ספקים עם<br>מחיר ברור</h1></div></div>
+    <div class="fl vfl">${cats.map(c=>`<button class="${c.id===vcatSel?'on':''}" data-vcat="${c.id}">${esc(c.name)}${vclosed[c.id]?' ✓':''}</button>`).join('')}</div>
+    ${vclosed[vcatSel]?`<div class="vban">סגרתם את <b>${esc(vclosed[vcatSel])}</b> בתחום הזה. אפשר להחליף ספק בכל רגע.</div>`:`<p class="vnote">ההקצאה שלכם לתחום: <b>${fmt(ALLOC[vcatSel]||0)}</b></p>`}
+    <div class="vlist">${list.map(vCard).join('')}</div>
+    ${(Offer.V.vendors||{}).allowOwn!==false?`<button class="sbtn s vown" data-vown>הוספת ספק משלכם</button><p class="vnote c">הספק שלכם נשאר באפליקציה, והאולם לא צריך לאשר אותו.</p>`:''}
+    ${cmp.length?`<div class="cmpbar"><span>נבחרו ${cmp.length} להשוואה</span><button class="btn2" data-cmpgo ${cmp.length<2?'disabled':''}>${cmp.length<2?'בחרו עוד אחד':'השוואה'}</button></div>`:''}</div>` }
+function vSheet(id){ const v=vFind(id); if(!v) return; const f=vFit(v), closed=vclosed[v.cat]===v.name, other=vclosed[v.cat]&&!closed;
+  openSheet(`<div class="vsh"><div class="vki big"><svg viewBox="0 0 24 24">${VICON[v.cat]||VICON.prod}</svg></div><div><h3>${esc(v.name)}</h3><p class="lead" style="margin:0">${esc(v.type||'ספק')}${v.own?' · הספק שלכם':''}</p></div></div>
+    <div class="kv" style="margin-top:12px"><div><span>טווח מחיר</span><b>${vPrice(v)}</b></div>${f?`<div><span>התאמה לתקציב</span><b>${VFIT[f]}</b></div>`:''}${v.avail?`<div><span>זמינות</span><b>${AVT[v.avail]}</b></div>`:''}</div>
+    ${v.incl&&v.incl.length?`<div class="incl"><span>מה כלול</span><ul>${v.incl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+    ${v.rec?`<div class="vrec"><small>המלצת ${esc(VN)}</small><p>${esc(v.rec)}</p></div>`:''}
+    ${closed&&PAY[v.cat]?`<div class="incl"><span>תשלומים לספק הזה</span><div style="margin-top:8px">${PAY[v.cat].items.map((it,i)=>payRow({cat:v.cat,i,name:PAY[v.cat].name,...it})).join('')}</div></div>`:''}
+    ${v.avail==='busy'?'<button class="sbtn" disabled>תפוס בתאריך שלכם</button>':closed?'<button class="sbtn" disabled>✓ סגרתם את הספק הזה</button>':`<button class="sbtn" data-vclose="${id}">${other?'החלפה לספק הזה':'לסגור את הספק'}</button>`}
+    <button class="sbtn s" data-vask="${id}">לשאול את המלווה</button>`) }
+function vConfirm(id){ const v=vFind(id), mid=vMid(v)||0; const after=BUDGET-spentNow()-mid+(vcat[v.cat]||0);
+  openSheet(`<h3>לסגור את ${esc(v.name)}?</h3><p class="lead">יעודכנו התקציב והמשימות, ושום דבר לא נשלח לספק מכאן.</p><div class="kv"><div><span>עלות משוערת</span><b>${fmt(mid)}</b></div><div><span>יישאר בתקציב</span><b>${fmt(after)}</b></div></div><button class="sbtn" data-vdo="${id}">כן, לסגור</button><button class="sbtn s" data-close>ביטול</button>`) }
+function vCompare(){ const a=cmp.map(vFind).filter(Boolean).slice(0,2); if(a.length<2) return;
+  const row=(l,f)=>`<tr><th>${l}</th>${a.map(v=>`<td>${f(v)}</td>`).join('')}</tr>`;
+  openSheet(`<h3>השוואה</h3><p class="lead">שני ספקים זה ליד זה.</p><div class="cmpt"><table><tr><th></th>${a.map(v=>`<th class="nm">${esc(v.name)}</th>`).join('')}</tr>
+    ${row('סוג',v=>esc(v.type||'—'))}${row('מחיר',v=>vPrice(v))}${row('התאמה לתקציב',v=>vFit(v)?VFIT[vFit(v)]:'—')}${row('זמינות',v=>v.avail?AVT[v.avail]:'—')}${row('כלול',v=>(v.incl||[]).map(esc).join('<br>')||'—')}${row('המלצת האולם',v=>esc(v.rec||'—'))}</table></div>
+    ${a.map(v=>v.avail==='busy'?'':`<button class="sbtn s" data-vclose="${v.id}">לסגור את ${esc(v.name)}</button>`).join('')}<button class="sbtn s" data-close>סגירה</button>`) }
+function vOwnSheet(){ const cats=['cam','dj','fl','prod'];
+  openSheet(`<h3>הספק שלכם</h3><p class="lead">יש לכם ספק שאתם כבר מכירים? הוסיפו אותו, והאולם לא צריך לאשר.</p>
+    <label class="fld"><span>שם</span><input id="on" placeholder="למשל: אורן הצלם"></label>
+    <label class="fld"><span>תחום</span><select id="oc">${cats.map(k=>`<option value="${k}">${VDEF[k]}</option>`).join('')}</select></label>
+    <label class="fld"><span>מחיר מוסכם (לא חובה)</span><input id="op" type="number" inputmode="numeric" placeholder="₪"></label>
+    <label class="fld"><span>טלפון (לא חובה)</span><input id="ot" inputmode="tel"></label>
+    <button class="sbtn" id="osave">הוספה</button>`) }
+function refreshVendors(){ if(tab==='vendors'){ const y=$('view').scrollTop; $('view').innerHTML=planSeg('vendors')+vendorsView(); $('view').scrollTop=y } }
+document.addEventListener('click',e=>{
+  if(!$('view')) return;
+  const cp=e.target.closest('[data-cmp]'); if(cp){ e.stopPropagation(); const id=cp.dataset.cmp; const i=cmp.indexOf(id); if(i>=0) cmp.splice(i,1); else { if(cmp.length>=2) cmp.shift(); cmp.push(id) } refreshVendors(); return }
+  const vo=e.target.closest('[data-vopen]'); if(vo){ vSheet(vo.dataset.vopen); return }
+  const vc=e.target.closest('[data-vcat]'); if(vc){ vcatSel=vc.dataset.vcat; refreshVendors(); return }
+  if(e.target.closest('[data-vown]')){ vOwnSheet(); return }
+  if(e.target.closest('[data-cmpgo]')){ vCompare(); return }
+  const cl=e.target.closest('[data-vclose]'); if(cl){ vConfirm(cl.dataset.vclose); return }
+  const dd=e.target.closest('[data-vdo]'); if(dd){ const v=vFind(dd.dataset.vdo); closeVendor(v.cat,v.name,vMid(v)||0); closeSheet(); refreshVendors(); toast('✓ נסגר: '+v.name+'. התקציב והמשימות עודכנו'); return }
+  const ak=e.target.closest('[data-vask]'); if(ak){ const id=ak.dataset.vask; closeSheet(); tab='ai'; render(); setTimeout(()=>S.about(id),250); return }
+  if(e.target.closest('#osave')){ const n=$('on').value.trim(); if(!n){ $('on').focus(); return } const p=+$('op').value||0; OWNV.push({id:Date.now()%1e7,name:n,cat:$('oc').value,type:'הספק שלכם',lo:p,hi:p,phone:$('ot').value.trim(),incl:[],rec:'',avail:''}); saveState(); closeSheet(); vcatSel=$('oc')?$('oc').value:vcatSel; refreshVendors(); toast('הספק נוסף לרשימה שלכם'); return }
+});
+
+/* ===== תקציב (הדגמה: ההקצאות והסכומים הם דוגמה, ונשמרים בדפדפן בלבד) ===== */
+const BCAT = [
+  {k:'hall',n:'אולם',fixed:1},
+  {k:'cam', n:'צילום'},
+  {k:'dj',  n:'DJ'},
+  {k:'fl',  n:'פרחים'},
+  {k:'des', n:'עיצוב האולם'},
+  {k:'bar', n:'אלכוהול ובר'},
+  {k:'attire',n:'בגדים וטבעות'},
+  {k:'other', n:'שונות'}
+];
+const rnd5 = n => Math.round(n/500)*500;
+const R0 = Math.max(0,BUDGET-SPENT);
+const ALLOC = {cam:rnd5(R0*.14), dj:rnd5(R0*.09), fl:rnd5(R0*.10), des:rnd5(R0*.12), bar:rnd5(R0*.09), attire:rnd5(R0*.16), other:rnd5(R0*.30)};
+ALLOC.other = Math.max(0, R0 - (ALLOC.cam+ALLOC.dj+ALLOC.fl+ALLOC.des+ALLOC.bar+ALLOC.attire)); /* היתרה, כדי שהסכום יסתדר בדיוק */
+const vcat = {cam:0,dj:0,fl:0};
+let GIFT = 550;
+function catSpent(k){ return k==='hall'?SPENT:(vcat[k]||0) }
+function catTarget(k){ return k==='hall'?SPENT:Math.max(ALLOC[k]||0,catSpent(k)) }
+function unalloc(){ return BUDGET - BCAT.reduce((a,c)=>a+catTarget(c.k),0) }
+function budInsight(){
+  const g=C.billable*GIFT, bal=g-BUDGET, un=unalloc();
+  if(un<0) return {t:`הקצאתם ${fmt(-un)} יותר מהתקציב הכולל. כדאי להקטין קטגוריה אחת או להגדיל את התקציב.`, q:'budget'};
+  if(!vcat.cam) return {t:`צילום עוד לא נסגר. ${bal<0?`לפי המתנות הצפויות יחסר לכם בערך ${fmt(-bal)} בסוף, אז כדאי לבדוק איפה אפשר לחסוך.`:'אתם במסלול טוב מבחינת התקציב.'}`, q:'vendors'};
+  return {t: bal<0?`לפי המתנות הצפויות יחסר לכם בערך ${fmt(-bal)} בסוף. כדאי לבדוק איפה אפשר לחסוך.`:`לפי המתנות הצפויות תישארו עם כ-${fmt(bal)} בסוף. אתם במסלול טוב.`, q:'budget'};
+}
+let budMore=false;
+function budgetView(){
+  const sp=spentNow(), left=BUDGET-sp, un=unalloc(), guests=C.billable, gifts=guests*GIFT, bal=gifts-BUDGET, be=Math.ceil(BUDGET/guests/10)*10;
+  const pct=Math.min(100,Math.round(sp/BUDGET*100));
+  const ins=budInsight();
+  return `<div class="pg"><div class="thd"><div><p class="eyebrow">התקציב שלכם</p><h1>הכול<br>בשליטה</h1></div><button class="addb ed" data-editbud aria-label="עריכת תקציב"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button></div>
+    <div class="night bn"><div class="stars">${STARS}</div>
+      <div class="row2"><span>נשאר מהתקציב</span><span>תקציב ${fmt(BUDGET)}</span></div>
+      <div class="bigb" id="bbig">${fmt(left)}</div>
+      <div class="seg"><b style="width:${pct}%"></b></div>
+      <div class="row2"><span>סגרתם ${fmt(sp)}</span><span>${left<0?'חריגה':pct+'% נוצל'}</span></div>
+      ${paySum().a.length?`<div class="row2" style="margin-top:6px"><span>מזה שולם לספקים ${fmt(paySum().paid)}</span><span>עוד לשלם ${fmt(paySum().open)}</span></div>`:''}</div>
+    <div class="sec"><div class="sec-h"><h2>לפי קטגוריות</h2><small>${un>=0?'לא הוקצה '+fmt(un):'חריגה של '+fmt(-un)}</small></div>
+      <div class="cats2">${BCAT.slice(0,budMore?BCAT.length:4).map(c=>{ const s=catSpent(c.k), tg=catTarget(c.k), over=!c.fixed&&s>(ALLOC[c.k]||0), p=tg?Math.min(100,Math.round(s/tg*100)):0;
+        return `<div class="bcr" ${c.fixed?'':`data-editcat="${c.k}"`}><div class="bt2"><b>${c.n}</b><span>${s>0?`סגרתם <i>${fmt(s)}</i>${c.fixed?'':` · הקצאה ${fmt(tg)}`}${PAY[c.k]?` · שולם ${fmt(paidOf(c.k))}`:''}`:`הוקצה <i>${fmt(tg)}</i> · טרם נסגר`}</span></div><div class="bb2"><b style="width:${p}%"></b></div>${over?'<em class="ov">חורג</em>':''}${c.fixed?'<em class="ck2">✓ נסגר</em>':''}</div>` }).join('')}</div>
+      <button class="more" data-bmore>${budMore?'הצגת פחות':'הצגת עוד '+(BCAT.length-4)}</button></div>
+    ${paySection()}
+    <div class="sec"><div class="sec-h"><h2>מתנות ונקודת איזון</h2><small>${guests} מוזמנים</small></div>
+      <div class="gcard"><div class="gl2"><span>מתנה ממוצעת לאורח</span><b><bdi dir="ltr">${fmt(GIFT)}</bdi></b></div>
+        <input type="range" id="gift" min="0" max="1000" step="25" value="${GIFT}">
+        <div class="gg"><div><small>צפי מתנות</small><b>${fmt(gifts)}</b></div><div><small>נקודת איזון</small><b>${fmt(be)} לאורח</b></div><div class="${bal<0?'neg':'pos'}"><small>מאזן צפוי</small><b><bdi dir="ltr">${bal<0?'-':'+'}${fmt(Math.abs(bal))}</bdi></b></div></div></div></div>
+    <div class="ins"><div class="cav2">${SPK}</div><div><b>מהמלווה</b><p id="insT">${ins.t}</p><button class="pill" data-ask="${ins.q}">דברו עם המלווה</button></div></div></div>`;
+}
+function editSheet(title,val,key){ openSheet(`<h3>${title}</h3><p class="lead">הסכום בשקלים. הכול יתעדכן מיד.</p><label class="fld"><span>סכום</span><input id="ev" type="number" inputmode="numeric" min="0" step="500" value="${Math.round(val)}"></label><button class="sbtn" data-saveedit="${key}">שמירה</button><button class="sbtn s" data-close>ביטול</button>`) }
+function refreshBudget(){ if(tab==='budget'){ const y=$('view').scrollTop; $('view').innerHTML=budgetView(); $('view').scrollTop=y } else if(tab==='tasks') refreshTasks(); else if(tab==='vendors') refreshVendors() }
+document.addEventListener('click',e=>{
+  if(!$('view')) return;
+  if(e.target.closest('[data-editbud]')){ editSheet('התקציב הכולל',BUDGET,'total'); return }
+  const ec=e.target.closest('[data-editcat]'); if(ec){ catSheet(ec.dataset.editcat); return }
+  const se=e.target.closest('[data-saveedit]'); if(se){ const v=Math.max(0,Math.round(+$('ev').value||0)); const k=se.dataset.saveedit; if(k==='total') BUDGET=v; else ALLOC[k]=v; saveState(); closeSheet(); refreshBudget(); return }
+  const pt=e.target.closest('[data-pytog]'); if(pt){ e.stopPropagation(); const [c,i]=pt.dataset.pytog.split('|'); const it=PAY[c]&&PAY[c].items[+i]; if(it){ setPaid(it); saveState(); if($('sbox').querySelector('[data-catsheet="'+c+'"]')) catSheet(c); if($('sheet').classList.contains('on')&&tab==='vendors'){ const v=allVendors(c).find(x=>x.name===PAY[c].name); if(v) vSheet(v.id) } refreshBudget(); toast(it.paid?'✓ סומן כשולם':'סומן כלא שולם') } return }
+  if(e.target.closest('[data-bmore]')){ budMore=!budMore; refreshBudget(); return }
+  if(e.target.closest('[data-paymore]')){ payMore=!payMore; refreshBudget(); return }
+  const po=e.target.closest('[data-pyopen]'); if(po){ const [c,i]=po.dataset.pyopen.split('|'); pySheet(c,+i); return }
+  const ps=e.target.closest('[data-pysave]'); if(ps){ const [c,i]=ps.dataset.pysave.split('|'); const it=PAY[c].items[+i]; it.amt=Math.max(0,Math.round(+$('pya').value||0)); const dv=$('pyd').value; if(dv) it.due=+new Date(dv); syncCommit(c); saveState(); closeSheet(); refreshBudget(); return }
+  const p2=e.target.closest('[data-pytog2]'); if(p2){ const [c,i]=p2.dataset.pytog2.split('|'); const it=PAY[c].items[+i]; setPaid(it); saveState(); closeSheet(); refreshBudget(); return }
+  const pd=e.target.closest('[data-pydel]'); if(pd){ const [c,i]=pd.dataset.pydel.split('|'); PAY[c].items.splice(+i,1); if(!PAY[c].items.length){ if(PAY[c].manual){ reopenVendor(c); const kt=TASKS.find(x=>x.ai===c); if(kt) kt.done=0 } delete PAY[c] } else syncCommit(c); saveState(); closeSheet(); refreshBudget(); return }
+  if(e.target.closest('[data-pyadd]')){ pyAddSheet(); return }
+  const pac=e.target.closest('[data-pyaddcat]'); if(pac){ pyAddSheet(pac.dataset.pyaddcat); return }
+  const e2=e.target.closest('[data-editcat2]'); if(e2){ const c=BCAT.find(x=>x.k===e2.dataset.editcat2); editSheet('הקצאה: '+c.n,ALLOC[c.k]||0,c.k); return }
+  if(e.target.closest('#pyadd')){ const a=Math.max(0,Math.round(+$('pya').value||0)); if(!a){ $('pya').focus(); return } const c=$('pyc').value; const ms=$('pyd').value?+new Date($('pyd').value):Date.now(); const paid=$('pyp').value==='1'; const nm=$('pyv').value.trim()||(PAY[c]&&PAY[c].name)||BCAT.find(x=>x.k===c).n;
+    if(!PAY[c]) PAY[c]={name:nm,total:0,items:[],manual:!vcat[c]}; else PAY[c].name=nm;
+    PAY[c].items.push({n:$('pyn').value.trim()||'תשלום',amt:a,due:ms,paid:paid?1:0,paidOn:paid?ms:0});
+    vclosed[c]=nm; syncCommit(c); const kt=TASKS.find(x=>x.ai===c); if(kt&&!kt.done){ kt.done=1; delete kt.urgent }
+    saveState(); closeSheet(); refreshBudget(); toast(paid?'✓ התשלום נרשם':'התשלום נוסף לרשימה'); return }
+  const ak=e.target.closest('[data-ask]'); if(ak){ tab='ai'; render(); setTimeout(()=>{ S[ak.dataset.ask]() },250); return }
+});
+document.addEventListener('input',e=>{ if(e.target.id==='gift'){ GIFT=+e.target.value; saveState(); const sp=document.activeElement; const y=$('view').scrollTop; $('view').innerHTML=budgetView(); $('view').scrollTop=y; const g=$('gift'); if(g){ g.focus() } } });
+
+/* ===== משימות (הדגמה: הרשימה והתאריכים נוצרים לפי התאריך שנסגר; השמירה היא בדפדפן בלבד) ===== */
+const CATS = {all:'הכול', vend:'ספקים', cloth:'בגדים', inv:'הזמנות', org:'ארגון'};
+const dueAt = f => { const d=new Date(); d.setDate(d.getDate()+Math.round(days*Math.min(1,f))); return d };
+const _p = String(NAMES).split(/\s+/), nameA = _p[0]||'בן/בת זוג', nameB = (_p[1]||'').replace(/^ו/,'')||'בן/בת הזוג';
+const OW = {both:'שניכם', a:nameA, b:nameB, par:'ההורים'};
+const TASKS = [
+  {id:1, n:'סגירת האולם',            c:'org',   due:dueAt(0),   done:1, d:'הושלם עם סגירת התאריך והמקדמה.'},
+  {id:2, n:'לבחור הזמנות',           c:'inv',   due:dueAt(.2),  done:1, d:'עיצוב הזמנות לאורחים.'},
+  {id:3, n:'לסגור צלם',              c:'vend',  due:dueAt(.15), urgent:1, ai:'cam', d:'התאריכים הטובים נתפסים כמה חודשים מראש. כדאי להשוות ולסגור.', cost:'₪ 6–9K'},
+  {id:4, n:'לתאם סיור שני באולם',    c:'org',   due:dueAt(.2),  d:'סיור בשעות הערב, כדי לראות את התאורה.'},
+  {id:5, n:'לסגור DJ',               c:'vend',  due:dueAt(.3),  ai:'dj', d:'אפשר לשמוע דוגמאות ולבחור סגנון.', cost:'₪ 4–6K'},
+  {id:6, n:'לסגור פרחים',            c:'vend',  due:dueAt(.4),  ai:'fl', d:'עיצוב פרחים לחופה ולשולחנות.', cost:'₪ 6–9K'},
+  {id:7, n:'לבחור טבעות',            c:'org',   due:dueAt(.45), d:'כדאי להזמין זמן מראש, כי חלק מהעבודות לוקחות שבועות.'},
+  {id:8, n:'לשלוח הזמנות לאורחים',   c:'inv',   due:dueAt(.5),  d:'שלחו ברשימת הכתובות הסופית.'},
+  {id:9, n:'שמלת כלה',               c:'cloth', due:dueAt(.55), owner:'b', d:'תחשבו על זמן להתאמות.'},
+  {id:10,n:'חליפת חתן',              c:'cloth', due:dueAt(.55), owner:'a', d:'מידות והתאמות.'},
+  {id:11,n:'לבחור תפריט סופי עם האולם',c:'org', due:dueAt(.8),  d:'פגישה קצרה עם איש הקשר באולם.'},
+  {id:12,n:'לאשר כמות סופית',        c:'org',   due:(()=>{const d=new Date(EVENT); d.setDate(d.getDate()-10); return d})(), owner:'par', d:'מספר האורחים הסופי נמסר לאולם עד 10 ימים לפני.'},
+  {id:13,n:'רשימת שירים ל-DJ',       c:'vend',  due:dueAt(.85), d:'שירים חובה ושירים אסורים.'},
+  {id:14,n:'לסגור עיצוב לאולם',      c:'vend',  due:dueAt(.45), ai:'des', d:'עיצוב שולחנות, תאורה ואווירה.', cost:'₪ 6–13K'},
+  {id:15,n:'לסגור בר ואלכוהול',      c:'vend',  due:dueAt(.5),  ai:'bar', d:'בר פתוח או קוקטיילים, בהתאם לכמות האורחים.', cost:'₪ 12–20K'}
+];
+TASKS.forEach(t=>{ if(!t.owner) t.owner='both' });
+let tfilter='all', nextTid=100, vendorSpent=0, remOn=false;
+const expand={now:false,later:false,done:false};
+/* שמירה בדפדפן בלבד (localStorage). שמירה אמיתית בין מכשירים דורשת שרת. */
+const LSK='compApp1';
+(function loadSaved(){ try{ const s=JSON.parse(localStorage.getItem(LSK)||'null'); if(!s) return;
+  TASKS.forEach(t=>{ const x=s.t&&s.t[t.id]; if(x){ t.done=x.done?1:0; t.owner=x.owner||t.owner; if(!x.urgent) delete t.urgent } });
+  (s.custom||[]).forEach(c=>{ TASKS.push({id:c.id,n:c.n,c:c.c,due:new Date(c.due),d:c.d,owner:c.owner||'both',done:c.done?1:0}); nextTid=Math.max(nextTid,c.id+1) });
+  vendorSpent=s.spent||0; remOn=!!s.rem; if(s.bud) BUDGET=s.bud; Object.assign(ALLOC,s.alloc||{}); if(s.gift) GIFT=s.gift; Object.assign(vcat,s.vcat||{}); Object.assign(vclosed,s.vclosed||{}); (s.own||[]).forEach(o=>OWNV.push(o)); if(s.cont){ CONT.length=0; s.cont.forEach(c=>CONT.push(c)) } if(s.guests){ GUESTS.length=0; s.guests.forEach(g=>GUESTS.push(g)) } Object.assign(INV,s.inv||{}); Object.assign(FINAL,s.fin||{}); Object.assign(PAY,s.pay||{}); if(s.bot) Object.assign(BOT,s.bot) }catch(e){} })();
+function saveState(){ vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); try{ localStorage.setItem(LSK,JSON.stringify({t:Object.fromEntries(TASKS.map(t=>[t.id,{done:t.done?1:0,owner:t.owner,urgent:t.urgent?1:0}])),custom:TASKS.filter(t=>t.id>=100).map(t=>({id:t.id,n:t.n,c:t.c,due:+t.due,d:t.d,owner:t.owner,done:t.done?1:0})),spent:vendorSpent,rem:remOn,bud:BUDGET,alloc:ALLOC,gift:GIFT,vcat:vcat,vclosed:vclosed,own:OWNV,cont:CONT,guests:GUESTS,inv:INV,fin:FINAL,bot:BOT,pay:PAY})) }catch(e){} }
+Object.keys(vclosed).forEach(c=>{ if(vcat[c]&&!PAY[c]) mkPay(c,vclosed[c],vcat[c]) });
+Object.keys(PAY).forEach(syncCommit);
+vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0);
+TASKS.forEach(t=>{ if(t.ai&&(vclosed[t.ai]||(PAY[t.ai]&&PAY[t.ai].items.length))&&!t.done){ t.done=1; delete t.urgent } });
+const leftNow = () => BUDGET - SPENT - vendorSpent, spentNow = () => SPENT + vendorSpent;
+const tDone = () => TASKS.filter(t=>t.done).length;
+const dshort = d => d.toLocaleDateString('he-IL',{day:'numeric',month:'short'});
+const SPK = '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/></svg>';
+function toast(t){ const e=$('toast'); if(!e) return; e.textContent=t; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('on'),2200) }
+function taskRow(t,i){ return `<div class="tk ${t.done?'done':''}" data-open="${t.id}" style="animation-delay:${i*.04}s"><span class="cb" data-tog="${t.id}"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></span><div class="tt"><b>${esc(t.n)}</b><small>${t.done?'הושלם':'מומלץ עד '+dshort(t.due)}</small></div>${t.ai&&!t.done?`<span class="ai" title="המלווה יכול לעזור">${SPK}</span>`:''}${t.urgent&&!t.done?'<span class="ur">דחוף</span>':''}${t.owner!=='both'?`<span class="ow">${esc(OW[t.owner][0])}</span>`:''}<span class="ct">${CATS[t.c]}</span></div>` }
+function groupHtml(key,h,a,max){ const shown=expand[key]||a.length<=max?a:a.slice(0,max); const more=a.length-shown.length;
+  return `<div class="tg2"><h3>${h}<small>${a.length}</small></h3>${a.length?shown.map(taskRow).join(''):'<div class="empty2">אין כאן משימות.</div>'}${more>0?`<button class="more" data-more="${key}">הצגת עוד ${more}</button>`:(expand[key]&&a.length>max?`<button class="more" data-more="${key}">הצגת פחות</button>`:'')}</div>` }
+function remCard(){ const u=TASKS.filter(x=>!x.done).sort((a,b)=>(b.urgent?1:0)-(a.urgent?1:0)||a.due-b.due)[0];
+  return `<div class="rem"><div class="remh"><div><b>תזכורות בוואטסאפ</b><small>על משימות שמתקרבות, בלי הצפה</small></div><button class="sw ${remOn?'on':''}" data-rem aria-label="תזכורות"><i></i></button></div>
+    ${remOn&&u?`<div class="remb"><div class="rb">היי ${esc(nameA)} ו${esc(nameB)}, כדאי ${esc(u.n)} השבוע. רוצים שאציג לכם את ספקי ${esc(VN)}?</div><small>דוגמה בלבד: בדמו אין שליחה אמיתית. בגרסה אמיתית ההודעה נשלחת רק אחרי שאישרתם תזכורות.</small></div>`:''}
+    <div class="shr"><div><b>שיתוף עם ${esc(nameB)}</b><small>שניכם רואים ומעדכנים את אותה רשימה</small></div><button class="pill" data-share>העתקת קישור</button></div></div>` }
+function tasksView(){
+  const list=TASKS.filter(t=>tfilter==='all'||t.c===tfilter).sort((a,b)=>a.due-b.due);
+  const lim=dueAt(.3);
+  const now=list.filter(t=>!t.done&&(t.urgent||t.due<=lim)), later=list.filter(t=>!t.done&&!now.includes(t)), done=list.filter(t=>t.done);
+  const tot=TASKS.length, dn=tDone();
+  return `<div class="pg"><div class="thd"><div><p class="eyebrow">המשימות שלכם</p><h1>מה עושים<br>עכשיו</h1></div><button class="addb" data-add aria-label="משימה חדשה"><svg viewBox="0 0 24 24">${CI.plus}</svg></button></div>
+    <div class="tsum"><div class="row"><span>הושלמו <b>${dn}</b> מתוך ${tot}</span><span>${tot-dn} נשארו</span></div><div class="bb"><b style="width:${Math.round(dn/tot*100)}%"></b></div></div>
+    <div class="fl">${Object.keys(CATS).map(k=>`<button class="${k===tfilter?'on':''}" data-flt="${k}">${CATS[k]}</button>`).join('')}</div>
+    ${groupHtml('now','עכשיו',now,3)}${groupHtml('later','בהמשך',later,3)}${groupHtml('done','הושלם',done,1)}${remCard()}</div>`;
+}
+function openSheet(html){ const s=$('sheet'); $('sbox').innerHTML=html; s.classList.add('on') }
+function closeSheet(){ $('sheet').classList.remove('on') }
+function taskSheet(id){ const t=TASKS.find(x=>x.id===id); if(!t) return;
+  openSheet(`<h3>${esc(t.n)}</h3><p class="lead">${esc(t.d||'')}</p>
+    <div class="kv"><div><span>קטגוריה</span><b>${CATS[t.c]}</b></div><div><span>מומלץ עד</span><b>${fd(t.due)}</b></div>${t.cost?`<div><span>טווח מחירים</span><b><bdi dir="ltr">${t.cost}</bdi></b></div>`:''}<div><span>סטטוס</span><b>${t.done?'הושלם':t.urgent?'דחוף':'בהמשך'}</b></div>${t.ai&&PAY[t.ai]?`<div><span>שולם</span><b>${fmt(paidOf(t.ai))} מתוך ${fmt(PAY[t.ai].items.reduce((s,x)=>s+x.amt,0))}</b></div>`:''}</div>
+    <div class="own"><span>מי אחראי</span><div>${Object.keys(OW).map(k=>`<button class="${t.owner===k?'on':''}" data-own="${t.id}|${k}">${esc(OW[k])}</button>`).join('')}</div></div>
+    ${t.ai&&!t.done?`<div class="aibox"><div class="cav2">${SPK}</div><div><b>המלווה יכול לעזור</b><small>להציג את ספקי ${esc(VN)} ולסגור, וההתקדמות והתקציב יתעדכנו.</small></div></div><button class="sbtn" data-vend="${t.ai}">הציגו לי ספקים</button>`:''}
+    ${t.ai&&t.done?`<button class="sbtn" data-pyaddcat="${t.ai}">רשמתי תשלום</button>`:''}
+    <button class="sbtn ${t.ai&&!t.done?'s':''}" data-tog2="${t.id}">${t.done?'החזרה לרשימה':'סימון כהושלם'}</button>
+    ${!t.ai&&!t.done?`<button class="sbtn s" data-help="${t.id}">עזרו לי עם זה</button>`:''}`) }
+function addSheet(){ openSheet(`<h3>משימה חדשה</h3><p class="lead">היא תופיע ברשימה לפי התאריך.</p>
+  <label class="fld"><span>שם המשימה</span><input id="nn" placeholder="למשל: לסגור מעצב תאורה"></label>
+  <label class="fld"><span>קטגוריה</span><select id="nc">${Object.keys(CATS).filter(k=>k!=='all').map(k=>`<option value="${k}">${CATS[k]}</option>`).join('')}</select></label>
+  <label class="fld"><span>תאריך יעד (לא חובה)</span><input id="nd" type="date"></label>
+  <button class="sbtn" id="nsave">הוספה</button>`) }
+function nowLeft(){ const lim=dueAt(.3); return TASKS.filter(t=>!t.done&&(t.urgent||t.due<=lim)).length }
+function celebrate(){ openSheet(`<div class="cele"><div class="burst">${Array.from({length:22},(_,i)=>{ const a=i/22*Math.PI*2, r=70+(i%3)*24; return `<i style="--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r)}px;animation-delay:${(i%5)*.05}s;background:${['#8DB3CB','#FFF1D6','#5E88A3','#fff'][i%4]}"></i>` }).join('')}<span>${SPK}</span></div><h3>כל הכבוד!</h3><p class="lead">סיימתם את כל מה שדחוף. המשימות הבאות מחכות בהמשך.</p><button class="sbtn" data-close>המשך</button></div>`) }
+function reopenVendor(c){ vcat[c]=0; delete vclosed[c]; delete PAY[c] }
+function reopenAsk(t){ const c=t.ai; openSheet(`<h3>לפתוח מחדש את "${esc(t.n)}"?</h3><p class="lead">יימחקו הספק שסגרתם ו${PAY[c].items.filter(x=>x.paid).length} תשלומים ששולמו (${fmt(paidOf(c))}). התקציב יתעדכן בהתאם.</p><button class="sbtn" data-reopen="${t.id}">כן, לפתוח מחדש</button><button class="sbtn s" data-close>ביטול, להשאיר כמו שזה</button>`) }
+function toggleTask(id){ const t=TASKS.find(x=>x.id===id); if(!t) return;
+  if(t.done&&t.ai&&(vclosed[t.ai]||PAY[t.ai])){ if(PAY[t.ai]&&PAY[t.ai].items.some(x=>x.paid)){ reopenAsk(t); return } reopenVendor(t.ai) }
+  t.done=t.done?0:1; if(t.done) delete t.urgent; saveState(); refreshTasks();
+  if(t.done&&t.ai&&!(PAY[t.ai]&&PAY[t.ai].items.some(x=>x.paid))){ setTimeout(()=>payAsk(t),250); return }
+  if(t.done){ if(nowLeft()===0) setTimeout(celebrate,350); else toast('✓ הושלם: '+t.n) } }
+const VEX={cam:'למשל: אורן הצלם',dj:"למשל: דיג'י",fl:'למשל: סטודיו פרחים',des:'למשל: סטודיו לעיצוב',bar:'למשל: בר קוקטיילים',attire:'למשל: מעצבת שמלות',other:'שם הספק'};
+function payAsk(t){ const c=t.ai, VL={cam:'צלם',dj:'DJ',fl:'פרחים',des:'עיצוב האולם',bar:'אלכוהול ובר'};
+  openSheet(`<h3>${esc(t.n)}: האם שילמתם?</h3><p class="lead">כדי שהתקציב והתשלומים יתעדכנו באמת, ספרו מה סוכם ומה כבר שולם. אפשר להשאיר ריק.</p>
+    <label class="fld"><span>שם הספק</span><input id="pqn" value="${esc(vclosed[c]||'')}" placeholder="${VEX[c]||'שם הספק'}"></label>
+    <label class="fld"><span>המחיר הכולל שסוכם</span><input id="pqt" type="number" inputmode="numeric" min="0" value="${vcat[c]||''}" placeholder="₪"></label>
+    <label class="fld"><span>כמה שילמתם עד עכשיו (מקדמה)</span><input id="pqp" type="number" inputmode="numeric" min="0" placeholder="₪ , 0 אם עוד לא"></label>
+    <button class="sbtn" data-pqsave="${t.id}">שמירה</button><button class="sbtn s" data-pqskip="${t.id}">דילוג</button>`) }
+function refreshTasks(){ if(tab==='tasks'){ const y=$('view').scrollTop; $('view').innerHTML=planSeg('tasks')+tasksView(); $('view').scrollTop=y } }
+function toVendors(cat,lbl){ closeSheet(); tab='ai'; render(); setTimeout(()=>S.vend(cat,lbl),250) }
+document.addEventListener('click',e=>{
+  if(!$('view')) return;
+  const tg=e.target.closest('[data-tog]'); if(tg){ e.stopPropagation(); toggleTask(+tg.dataset.tog); return }
+  const op=e.target.closest('[data-open]'); if(op){ taskSheet(+op.dataset.open); return }
+  const fl=e.target.closest('[data-flt]'); if(fl){ tfilter=fl.dataset.flt; refreshTasks(); return }
+  const mo=e.target.closest('[data-more]'); if(mo){ expand[mo.dataset.more]=!expand[mo.dataset.more]; refreshTasks(); return }
+  if(e.target.closest('[data-add]')){ addSheet(); return }
+  if(e.target.closest('[data-close]')){ closeSheet(); return }
+  const t2=e.target.closest('[data-tog2]'); if(t2){ closeSheet(); toggleTask(+t2.dataset.tog2); return }
+  const ow=e.target.closest('[data-own]'); if(ow){ const [id,k]=ow.dataset.own.split('|'); const t=TASKS.find(x=>x.id===+id); if(t){ t.owner=k; saveState(); taskSheet(t.id); refreshTasks() } return }
+  const vd=e.target.closest('[data-vend]'); if(vd){ const L={cam:'צלם',dj:'DJ',fl:'פרחים',des:'עיצוב האולם',bar:'אלכוהול ובר'}; toVendors(vd.dataset.vend,L[vd.dataset.vend]); return }
+  const hp=e.target.closest('[data-help]'); if(hp){ const t=TASKS.find(x=>x.id===+hp.dataset.help); closeSheet(); tab='ai'; render(); setTimeout(()=>S.free('עזרו לי עם: '+t.n),250); return }
+  if(e.target.closest('[data-rem]')){ remOn=!remOn; saveState(); refreshTasks(); return }
+  if(e.target.closest('[data-share]')){ try{ navigator.clipboard.writeText(location.href) }catch(_){} toast('הקישור הועתק (בדמו)'); return }
+  const rq=e.target.closest('[data-reopen]'); if(rq){ const t=TASKS.find(x=>x.id===+rq.dataset.reopen); reopenVendor(t.ai); t.done=0; saveState(); closeSheet(); refreshTasks(); toast('נפתח מחדש. התקציב והתשלומים עודכנו'); return }
+  const pk=e.target.closest('[data-pqskip]'); if(pk){ const t=TASKS.find(x=>x.id===+pk.dataset.pqskip); vclosed[t.ai]=$('pqn').value.trim()||t.n.replace(/^לסגור\s*/,'')||'ספק'; saveState(); closeSheet(); refreshTasks(); return }
+  const pq=e.target.closest('[data-pqsave]'); if(pq){ const t=TASKS.find(x=>x.id===+pq.dataset.pqsave), c=t.ai; const name=$('pqn').value.trim()||t.n.replace(/^לסגור\s*/,'')||'ספק'; let total=Math.max(0,Math.round(+$('pqt').value||0)); const paid=Math.max(0,Math.round(+$('pqp').value||0)); total=Math.max(total,paid);
+    if(total){ const prev=vcat[c]||0; vendorSpent+=total-prev; vcat[c]=total; vclosed[c]=name; const now=Date.now(), b=new Date(EVENT); b.setDate(b.getDate()-7); const items=[]; if(paid) items.push({n:'מקדמה',amt:paid,due:now,paid:1,paidOn:now}); if(total>paid) items.push({n:paid?'יתרה':'מקדמה ויתרה',amt:total-paid,due:Math.max(+b,now),paid:0}); PAY[c]={name,total,items} }
+    saveState(); closeSheet(); refreshTasks(); toast(paid?'✓ נרשם תשלום של '+fmt(paid):'✓ הספק עודכן'); return }
+  if(e.target.closest('#nsave')){ const n=$('nn').value.trim(); if(!n){ $('nn').focus(); return } const dv=$('nd').value; TASKS.push({id:nextTid++,n,c:$('nc').value,due:dv?new Date(dv):dueAt(.6),d:'משימה שהוספתם בעצמכם.',owner:'both'}); saveState(); closeSheet(); tfilter='all'; refreshTasks(); return }
+});
+
+function render(){
+  if(PLAN.includes(tab)) lastPlan=tab;
+  if(tab!=='rsvp'){ if(INTRO.on){ INTRO.on=false; clearTimeout(INTRO.t); (INTRO.timers||[]).forEach(clearTimeout) } INTRO.auto=false }
+  else if(!BOT.introSeen&&!BOT.paid&&!INTRO.auto&&!INTRO.on){ INTRO.on=true; INTRO.i=0; INTRO.auto=true }
+  if(tab!=='ai' && $('msgs')) stashChat();
+  $('tabs').innerHTML = TABS.map(t=>`<button class="tb ${t[0]==='ai'?'ai':''} ${isOn(t[0])?'on':''}" data-tab="${t[0]}">${t[0]==='ai'?`<span class="ico"><svg viewBox="0 0 24 24">${IC.ai}</svg>${tab==='ai'?'':'<i class="badge"></i>'}</span>`:`<svg viewBox="0 0 24 24">${IC[t[0]]}</svg>`}${t[1]}</button>`).join('');
+  $('view').className = (tab==='ai'||(tab==='rsvp'&&INTRO.on)) ? 'chatmode' : '';
+  $('view').innerHTML = tab==='home' ? home() : tab==='ai' ? chatView() : tab==='tasks' ? planSeg('tasks')+tasksView() : tab==='budget' ? budgetView() : tab==='vendors' ? planSeg('vendors')+vendorsView() : tab==='contracts' ? contractsView() : tab==='rsvp' ? rsvpView() : tab==='seating' ? seatingView() : stub(tab); $('view').scrollTop = 0; $('view').onscroll = tab==='home' ? homeScroll : null;
+  if(tab==='ai') initChat();
+  if(tab==='rsvp'&&INTRO.on) introShow(INTRO.i);
+  if(tab==='home'){ count($('dn'),days,n=>Math.round(n),1200,300); count($('bl'),leftNow(),fmt,1200,400) }
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-tab],[data-go]'); if(!t) return; let k=t.dataset.tab||t.dataset.go; if(k==='plan') k=lastPlan; tab=k; render() });
+const q=new URLSearchParams(location.search).get('tab'); if(q&&TITLE[q]) tab=q;
+render();
+</script>
+</body>
+</html>

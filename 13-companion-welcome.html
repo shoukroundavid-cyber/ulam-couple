@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#14263d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="האולם">
+<title>ברוכים הבאים למלווה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --cream:#FAF7F2; --paper:#FFFFFF; --sand:#F0EAE0; --ink:#23262B; --muted:#7C8189; --line:#E6DFD2;
+  --accent:#5E88A3; --accent-deep:#46687F; --accent-soft:#E7EFF4;
+  --serif:'Frank Ruhl Libre',Georgia,serif; --sans:'Heebo',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%}
+body{background:#E9E3D7;color:var(--ink);font:300 16px/1.6 var(--sans);display:flex;justify-content:center}
+.app{position:relative;width:100%;max-width:430px;height:100dvh;max-height:900px;margin:auto;background:var(--cream);display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:520px){.app{border-radius:44px;height:880px;box-shadow:0 40px 100px rgba(40,35,20,.25);border:10px solid #1b1d21}}
+
+/* פסי התקדמות */
+.prog{flex:none;display:flex;gap:5px;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 0;direction:rtl}
+.prog i{flex:1;height:3px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+.prog i b{position:absolute;inset:0;background:var(--accent-deep);transform-origin:right;transform:scaleX(0)}
+.prog i.done b{transform:scaleX(1)}
+.prog i.run b{animation:fill var(--d) linear forwards}
+.paused .prog i.run b{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.bar{flex:none;display:flex;justify-content:space-between;align-items:center;padding:12px 22px 0}
+.vn{font:400 1.05rem var(--serif)}
+.skip{border:0;background:none;font:500 .85rem var(--sans);color:var(--muted);cursor:pointer;padding:6px 0}
+
+.stage{position:relative;flex:1;overflow:hidden}
+.slide{position:absolute;inset:0;padding:22px 24px 10px;display:flex;flex-direction:column;animation:sIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.tapL,.tapR{position:absolute;top:0;bottom:0;width:36%;z-index:5}
+.tapR{right:0}.tapL{left:0}
+
+.eyebrow{font:500 10.5px/1 var(--sans);letter-spacing:.2em;color:var(--accent);margin:0 0 12px;animation:up .6s .1s both}
+.slide h2{font:300 2.1rem/1.12 var(--serif);margin:0 0 10px;animation:up .6s .2s both}
+.slide .lead{margin:0;color:var(--muted);font-size:.98rem;max-width:32ch;animation:up .6s .3s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.demo{margin-top:26px;display:grid;gap:12px;align-content:start}
+.pop{opacity:0;animation:pop .55s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+
+/* 1 ברכה */
+.hero{position:relative;margin-top:8px;border-radius:32px;overflow:hidden;padding:44px 24px 34px;text-align:center;background:linear-gradient(180deg,#cfdde8 0%,#e9e2d4 62%,#f1e7d6 100%);animation:up .7s both}
+.hero .grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hero>*{position:relative}
+.hero .eyebrow{color:#5f6368;animation:none}
+.hero h1{font:300 2.8rem/1.05 var(--serif);margin:0 0 10px;color:#2d3035}
+.hero p{margin:0;color:#4d5157;font-size:1rem}
+.cd{margin-top:24px;display:inline-flex;align-items:baseline;gap:10px;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);border-radius:999px;padding:10px 22px}
+.cd b{font:300 2.1rem/1 var(--serif)}
+.cd span{font-size:.9rem;color:#4d5157}
+.sub{margin:22px 6px 0;text-align:center;color:var(--muted);font-size:.95rem;animation:up .7s .5s both}
+
+/* 1 שקופית פתיחה: ערב חתונה */
+.night{position:relative;height:100%;border-radius:34px;overflow:hidden;padding:0 20px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;background:radial-gradient(120% 70% at 50% 0%,#27466a 0%,#14263d 48%,#0b1626 100%);animation:up .6s both}
+.night .grain{position:absolute;inset:0;opacity:.12;mix-blend-mode:screen;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.night>*{position:relative}
+.stars{position:absolute!important;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:0;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.85}}
+.lights{display:block;width:calc(100% + 40px);margin:0 -20px;height:auto}
+.lights .wire{fill:none;stroke:#3a5470;stroke-width:1.2;stroke-dasharray:420;stroke-dashoffset:420;animation:dash .9s .05s ease-out forwards}
+.lights .bulb{fill:#FFF1D6;opacity:0;animation:bulb .5s var(--d) forwards,glow 2.6s calc(var(--d) + .5s) ease-in-out infinite}
+.lights .halo{fill:#FFF1D6;opacity:0;animation:halo .5s var(--d) forwards}
+@keyframes bulb{to{opacity:1}}
+@keyframes halo{to{opacity:.16}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.7}}
+.chup{display:block;width:78%;height:auto;margin:-6px auto 0}
+.chup .pole{stroke:#cfd8e2;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:130;stroke-dashoffset:130;animation:dash .8s .15s cubic-bezier(.3,.8,.3,1) forwards}
+.chup .cloth{transform-box:fill-box;transform-origin:top center;transform:scaleY(.1);opacity:0;animation:open .9s .5s cubic-bezier(.2,.9,.3,1.1) forwards}
+.chup .flo{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);animation:bloom .5s cubic-bezier(.2,.9,.3,1.3) forwards}
+.chup .pt{fill:#fff;opacity:0;animation:fall 4.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:0}}
+@keyframes open{to{transform:none;opacity:1}}
+@keyframes bloom{to{opacity:1;transform:none}}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translateY(130px) rotate(220deg);opacity:0}}
+.night .eyebrow{color:#9fb7cc;margin:10px 0 8px;animation:up .5s .8s both}
+.names{font:300 2.8rem/1.05 var(--serif);margin:0 0 6px;min-height:1.1em;text-shadow:0 2px 24px rgba(180,210,240,.35)}
+.names .ch{display:inline-block;opacity:0;animation:ch .6s cubic-bezier(.2,.8,.2,1) both}
+.names .sp{display:inline-block;width:.25em}
+@keyframes ch{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.when{margin:0;font-size:.95rem;color:#b9c9d9;animation:up .5s 1.7s both}
+.live{margin-top:18px;width:100%;animation:up .6s 2s both}
+.live .lbl2{display:block;font:500 10px/1 var(--sans);letter-spacing:.2em;color:#9fb7cc;margin-bottom:10px}
+.cells{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:8px}
+.cell{border-radius:18px;padding:12px 4px 10px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.cell b{display:block;font:300 2.1rem/1 var(--serif);font-variant-numeric:tabular-nums}
+.cell:first-child b{font-size:2.6rem}
+.cell small{display:block;margin-top:6px;font-size:.72rem;color:#9fb7cc;letter-spacing:.06em}
+.cell b.tk{animation:tick .35s ease}
+@keyframes tick{from{transform:translateY(-8px);opacity:.2}to{transform:none;opacity:1}}
+.wk{margin-top:10px;font-size:.86rem;color:#b9c9d9}
+.wk em{font-style:normal;margin:0 6px;color:#fff}
+.bless{margin-top:auto;padding-top:14px;width:100%;animation:up .6s 2.7s both}
+.bless div{border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:14px 18px}
+.bless p{margin:0 0 6px;font:300 1.02rem/1.45 var(--serif);color:#f2f6fa}
+.bless span{font-size:.8rem;color:#9fb7cc}
+
+/* 2 תקציב על כחול עמוק */
+.night.n2{align-items:stretch;text-align:right;padding:0 22px 18px}
+.night.n2 .eyebrow{text-align:right;animation-delay:.1s}
+.h2w{font:300 2rem/1.1 var(--serif);margin:0 0 12px;color:#fff;animation:up .5s .2s both}
+.bring{position:relative;width:132px;height:132px;margin:0 auto 10px;animation:up .6s .3s both}
+.bring svg{width:132px;height:132px;transform:rotate(90deg) scaleX(-1)}
+.bring circle{fill:none;stroke-width:7}
+.bring .bg{stroke:rgba(255,255,255,.14)}
+.bring .fg{stroke:#8DB3CB;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;filter:drop-shadow(0 0 6px rgba(141,179,203,.6));animation:rg2 1.4s .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rg2{to{stroke-dashoffset:var(--off)}}
+.bring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.bring small{font-size:.72rem;color:#9fb7cc;letter-spacing:.08em}
+.bring b{font:300 1.55rem/1.15 var(--serif);font-variant-numeric:tabular-nums}
+.bring span{font-size:.72rem;color:#9fb7cc}
+.cats{display:grid;gap:9px;margin-top:6px}
+.bc{opacity:0;animation:up .5s both}
+.bt{display:flex;justify-content:space-between;font-size:.86rem;color:#dfe8f0}
+.bt em{font-style:normal;color:#9fb7cc;font-size:.8rem}
+.bb{height:5px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:5px;overflow:hidden}
+.bb b{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(270deg,#bcd4e4,#5E88A3);transform-origin:right;transform:scaleX(0);animation:grow2 .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes grow2{to{transform:none}}
+.gf{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;margin-top:14px;animation:up .5s 1.9s both}
+.gf>div{border-radius:18px;padding:11px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.gf small{display:block;font-size:.72rem;color:#9fb7cc;margin-bottom:3px}
+.gf b{font:300 1.05rem/1.2 var(--serif);color:#fff}
+.smart{margin-top:auto;display:flex;gap:10px;align-items:flex-start;border-radius:18px;padding:12px 14px;background:rgba(255,241,214,.1);border:1px solid rgba(255,241,214,.22);font-size:.84rem;line-height:1.4;color:#f4ecdc;animation:up .5s 2.4s both}
+.smart i{flex:none;width:8px;height:8px;border-radius:50%;background:#FFF1D6;margin-top:6px;box-shadow:0 0 10px #FFF1D6;animation:glow 2s ease-in-out infinite}
+
+/* 3 משימות על קו זמן */
+.tprog{animation:up .5s .35s both}
+.tprog .row{display:flex;justify-content:space-between;font-size:.86rem;color:#dfe8f0;margin-bottom:6px}
+.tprog em{font-style:normal;color:#9fb7cc;font-size:.8rem}
+.tprog .bb{height:6px;margin-top:0}
+.tprog .bb b{transform:scaleX(1);animation:none;width:var(--w);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.tl{position:relative;margin-top:12px;padding-right:38px;display:grid;gap:9px}
+.tline{position:absolute;right:13px;top:10px;bottom:10px;width:2px;border-radius:2px;background:linear-gradient(180deg,#8DB3CB,rgba(255,255,255,.14));transform-origin:top;transform:scaleY(0);animation:grow2v 1.6s .4s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes grow2v{to{transform:none}}
+.ti{position:relative;display:flex;align-items:center;gap:10px;opacity:0;animation:up .5s both}
+.ti .nd{position:absolute;right:-38px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:#14263d;border:1.6px solid rgba(255,255,255,.28);display:grid;place-items:center}
+.ti .nd svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.ti.done .nd{background:#5E88A3;border-color:#8DB3CB}
+.ti.done .nd svg{stroke-dashoffset:0}
+.ti.tick .nd{animation:ndbg .01s 2.6s forwards}
+.ti.tick .nd svg{animation:draw .45s 2.6s forwards}
+@keyframes ndbg{to{background:#5E88A3;border-color:#8DB3CB;box-shadow:0 0 0 7px rgba(141,179,203,.2)}}
+.ti>div{flex:1;border-radius:16px;padding:7px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11)}
+.ti b{display:block;font:400 .96rem/1.25 var(--sans);color:#fff}
+.ti small{color:#9fb7cc;font-size:.78rem}
+.ti.end>div{background:rgba(255,241,214,.1);border-color:rgba(255,241,214,.22)}
+.ti.end .nd{border-color:#FFF1D6;box-shadow:0 0 12px rgba(255,241,214,.5)}
+.ti.end .nd svg{display:none}
+
+/* 4 ספקים */
+.chips{display:flex;gap:6px;margin-bottom:12px;animation:up .5s .35s both}
+.chips span{flex:1;text-align:center;font:500 .8rem var(--sans);border-radius:999px;padding:7px 4px;color:#9fb7cc;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);transition:.4s;white-space:nowrap}
+.chips span.on{background:#5E88A3;border-color:#8DB3CB;color:#fff;box-shadow:0 0 18px rgba(141,179,203,.35)}
+.chips span.ok{color:#fff;border-color:rgba(141,179,203,.6)}
+.vl{display:grid;gap:9px;min-height:236px;align-content:start}
+.vc{position:relative;display:flex;align-items:center;gap:12px;border-radius:20px;padding:10px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);opacity:0;animation:land .55s cubic-bezier(.2,.9,.3,1.1) forwards;transition:.45s}
+@keyframes land{from{opacity:0;transform:translateY(-22px) scale(.97)}to{opacity:1;transform:none}}
+.vc .vi{flex:none;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#cfe0ee}
+.vc .vi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.vc .vt{flex:1;min-width:0}
+.vc b{display:block;font:400 .95rem/1.25 var(--sans);color:#fff}
+.vc .vp{font:300 .98rem var(--serif);color:#dfe8f0}
+.vc .tg{display:inline-block;margin-top:3px;font:500 .64rem var(--sans);border-radius:999px;padding:2px 9px;margin-left:5px}
+.tg.own{background:rgba(141,179,203,.22);color:#cfe0ee}
+.tg.ext{background:rgba(255,255,255,.09);color:#9fb7cc}
+.tg.f1{background:rgba(141,179,203,.25);color:#e3f0fa}
+.tg.f2{background:rgba(255,241,214,.16);color:#FFF1D6}
+.tg.f3{background:rgba(255,255,255,.08);color:#b9c9d9}
+.vc .ck{flex:none;width:26px;height:26px;border-radius:50%;border:1.6px solid rgba(255,255,255,.26);display:grid;place-items:center;transition:.4s}
+.vc .ck svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s .15s}
+.vc.pick{background:rgba(94,136,163,.28);border-color:#8DB3CB;box-shadow:0 0 0 1px rgba(141,179,203,.4),0 10px 30px rgba(94,136,163,.28);transform:scale(1.02)}
+.vc.pick .ck{background:#5E88A3;border-color:#8DB3CB}
+.vc.pick .ck svg{stroke-dashoffset:0}
+.vc.dim{opacity:.45!important}
+.vbud{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-radius:18px;padding:12px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);animation:up .5s .6s both}
+.vbud span{font-size:.84rem;color:#9fb7cc}
+.vbud b{font:300 1.25rem var(--serif);font-variant-numeric:tabular-nums}
+
+/* 5 חוזים והודעות */
+.scan{display:flex;align-items:center;gap:14px;animation:up .5s .3s both}
+.dpg{position:relative;flex:none;width:84px;height:100px;border-radius:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);padding:12px 10px;display:grid;align-content:start;gap:7px;overflow:hidden}
+.dpg i{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.28)}
+.dpg i:nth-child(3n){width:70%}
+.beam{position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(180deg,rgba(141,179,203,0),rgba(141,179,203,.55));border-bottom:2px solid #bcd4e4;animation:scanb 2s .6s ease-in-out 1 both}
+@keyframes scanb{0%{transform:translateY(-26px)}100%{transform:translateY(100px)}}
+.sc{display:flex;align-items:center;gap:14px;flex:1}
+.ring3{flex:none;position:relative;width:78px;height:78px}
+.ring3 svg{width:78px;height:78px;transform:rotate(90deg) scaleX(-1)}
+.ring3 circle{fill:none;stroke-width:6}
+.ring3 .bg{stroke:rgba(255,255,255,.14)}
+.ring3 .fg{stroke:#8DB3CB;stroke-linecap:round;stroke-dasharray:214;stroke-dashoffset:214;filter:drop-shadow(0 0 5px rgba(141,179,203,.6));animation:rg3 1.1s 2.4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rg3{to{stroke-dashoffset:54}}
+.ring3 b{position:absolute;inset:0;display:grid;place-items:center;font:300 1.5rem var(--serif)}
+.stx b{display:block;font:400 1rem var(--sans);color:#fff}
+.stx small{color:#9fb7cc;font-size:.8rem}
+.cl{display:flex;gap:11px;align-items:flex-start;margin-top:10px;border-radius:18px;padding:10px 14px;background:rgba(255,241,214,.08);border:1px solid rgba(255,241,214,.2);opacity:0;animation:up .5s both}
+.cl i{flex:none;width:8px;height:8px;border-radius:50%;background:#FFF1D6;margin-top:7px;box-shadow:0 0 10px #FFF1D6}
+.cl b{display:block;font:400 .9rem/1.3 var(--sans);color:#fff}
+.cl small{display:block;font-size:.78rem;line-height:1.4;color:#c9d6e2}
+.bub{margin-top:12px;min-height:58px;border-radius:20px 20px 20px 6px;padding:11px 15px;background:rgba(141,179,203,.2);border:1px solid rgba(141,179,203,.35);font-size:.86rem;line-height:1.5;color:#e8f1f8;opacity:0;transition:opacity .4s}
+.bub.on{opacity:1}
+.appr{display:flex;gap:8px;margin-top:10px;opacity:0;transition:opacity .4s}
+.appr.on{opacity:1}
+.appr span{flex:1;text-align:center;border-radius:999px;padding:10px;font:500 .86rem var(--sans);transition:.4s}
+.appr .ok{background:#5E88A3;color:#fff;flex:1.6}
+.appr .ok.press{transform:scale(.96);box-shadow:0 0 0 8px rgba(141,179,203,.25)}
+.appr .ok.sent{background:rgba(255,255,255,.1);color:#cfe0ee}
+.appr .no{border:1px solid rgba(255,255,255,.22);color:#9fb7cc}
+.fine{margin:auto 0 0;padding-top:8px;text-align:center;font-size:.74rem;color:#8ea6bb}
+
+/* כרטיסי הדגמה משותפים */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:18px 20px}
+.card.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.row small{color:var(--muted);font-size:.8rem}
+.dark .row small{color:#9aa1a9}
+.big{font:300 2.3rem/1.05 var(--serif)}
+.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.16);margin-top:14px;overflow:hidden}
+.meter b{display:block;height:100%;width:var(--w);background:linear-gradient(270deg,#8DB3CB,#5E88A3);border-radius:99px;transform-origin:right;animation:grow 1.4s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.line{display:flex;justify-content:space-between;padding:12px 0;font-size:.95rem}
+.line+.line{border-top:1px solid var(--line)}
+.line b{font-weight:500}
+.chip{display:inline-block;font:500 .72rem var(--sans);border-radius:999px;padding:4px 11px;background:var(--accent-soft);color:var(--accent-deep);white-space:nowrap}
+.chip.dk{background:var(--accent-deep);color:#fff}
+
+/* 3 משימות */
+.task{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.task .ck{flex:none;width:26px;height:26px;border-radius:50%;border:1.6px solid var(--line);display:grid;place-items:center;position:relative}
+.task .ck svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.task.tick .ck{animation:ckbg .01s var(--t) forwards}
+.task.tick .ck svg{animation:draw .4s var(--t) forwards}
+@keyframes ckbg{to{background:var(--accent-deep);border-color:var(--accent-deep)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.task b{display:block;font:400 .98rem/1.3 var(--sans)}
+.task small{color:var(--muted);font-size:.78rem}
+.task .dt{margin-right:auto;font-size:.78rem;color:var(--muted);white-space:nowrap}
+
+/* 4 ספקים */
+.vend{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:14px 16px}
+.vend .im{flex:none;width:54px;height:54px;border-radius:16px;background:linear-gradient(160deg,#EFE7DA,#F7F1E7);display:grid;place-items:center;color:#B9AE99}
+.vend .im svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.vend b{display:block;font:400 1rem/1.25 var(--sans)}
+.vend small{color:var(--muted);font-size:.8rem}
+.vend .pr{margin-right:auto;text-align:left;font:300 1.1rem var(--serif);white-space:nowrap}
+.tag{display:inline-block;margin-top:4px;font:500 .66rem var(--sans);border-radius:999px;padding:2px 9px;background:var(--accent-soft);color:var(--accent-deep)}
+.tag.ext{background:var(--sand);color:var(--muted)}
+
+/* 5 חוזים והודעות */
+.score{display:flex;align-items:center;gap:16px}
+.ring{flex:none;width:74px;height:74px;position:relative}
+.ring svg{width:74px;height:74px;transform:rotate(90deg) scaleX(-1)}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--accent-deep);stroke-linecap:round;stroke-dasharray:201;stroke-dashoffset:201;animation:ringd 1.4s .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ringd{to{stroke-dashoffset:50}}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:400 1.4rem var(--serif)}
+.flag{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.88rem;line-height:1.4}
+.flag i{flex:none;width:8px;height:8px;border-radius:50%;background:#C9A15B;margin-top:7px}
+.msg{background:var(--accent-soft);border-radius:20px 20px 20px 6px;padding:14px 16px;font-size:.9rem;line-height:1.5;color:#2f4a5b}
+.msg .typed{display:inline}
+.approve{display:flex;gap:10px;margin-top:2px}
+.approve span{flex:1;text-align:center;border-radius:999px;padding:11px;font:500 .88rem var(--sans)}
+.approve .ok{background:var(--accent);color:#fff;animation:pulse 1.6s 2.2s 2}
+.approve .no{border:1px solid var(--line);color:var(--muted);background:var(--paper)}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(94,136,163,.22)}}
+.guard{margin-top:16px;text-align:center;font-size:.82rem;color:var(--muted);animation:up .6s 2.4s both}
+
+/* תחתית */
+.foot{flex:none;padding:10px 22px calc(18px + env(safe-area-inset-bottom,0px));min-height:84px;display:flex;align-items:center}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:17px;background:var(--accent);color:#fff;font:500 1.05rem var(--sans);cursor:pointer;box-shadow:0 12px 30px rgba(94,136,163,.34);transition:.25s}
+.btn:hover{background:var(--accent-deep)}
+.hint{width:100%;text-align:center;color:var(--muted);font-size:.82rem}
+#toast{position:absolute;bottom:96px;left:50%;transform:translate(-50%,10px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<script src="venue.config.js"></script>
+<script src="offer.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="prog" id="prog"></div>
+  <header class="bar"><span class="vn" id="vn"></span><button class="skip" id="skip">דלגו</button></header>
+  <div class="stage" id="stage"><div class="tapR" id="tapR"></div><div class="tapL" id="tapL"></div></div>
+  <div class="foot" id="foot"></div>
+  <div id="toast"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => '₪ ' + Math.round(n).toLocaleString('he-IL');
+const fd = d => d.toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'});
+const C = Offer.calc(), S0 = Offer.state();
+const EVENT = C.d, days = Math.max(0,Math.ceil((EVENT-new Date())/864e5));
+const NAMES = S0.couple.names || 'הזוג';
+const VN = Offer.V.name || 'האולם';
+const CT = Offer.V.contact || {name:'האולם'};
+$('vn').textContent = VN;
+
+/* הדמיה בלבד: המספרים בשקופיות הם דוגמה */
+const BUDGET = Math.round(C.total*1.9/1000)*1000, SPENT = C.total, LEFT = BUDGET-SPENT;
+const pc=v=>Math.round(v/BUDGET*100);
+const BCATS=[{n:'אולם',done:1,v:SPENT,p:pc(SPENT)},{n:'צילום וידאו',done:0,p:0},{n:'DJ ומוזיקה',done:0,p:0},{n:'פרחים והפקה',done:0,p:0}];
+const GIFT_LO=C.billable*450, GIFT_HI=C.billable*650; /* הערכה לדוגמה */
+const P = {
+  fl:'<path d="M12 21c-4-3-7-6-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4-3 7-7 10Z"/>',
+  cam:'<rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8 7l1.5-2h5L16 7"/>',
+  dj:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4v3"/>'
+};
+const WD = EVENT.toLocaleDateString('he-IL',{weekday:'long'});
+const FL = [[62,66,'#8DB3CB'],[84,72,'#FFF1D6'],[106,67,'#5E88A3'],[128,73,'#FFF1D6'],[150,66,'#8DB3CB'],[172,72,'#FFF1D6'],[194,67,'#5E88A3'],[216,73,'#FFF1D6'],[238,66,'#8DB3CB']];
+const LIGHTS = `<svg class="lights" viewBox="0 0 300 40" aria-hidden="true"><path class="wire" d="M-4 6 Q 40 22 80 10 T 160 12 T 240 10 T 304 8"/>
+  ${[[20,15],[52,19],[84,13],[116,15],[148,17],[180,13],[212,15],[244,18],[276,13]].map((b,i)=>`<circle class="halo" style="--d:${.3+i*.08}s" cx="${b[0]}" cy="${b[1]+4}" r="9"/><circle class="bulb" style="--d:${.3+i*.08}s" cx="${b[0]}" cy="${b[1]+4}" r="2.6"/>`).join('')}</svg>`;
+const CHUPPAH = `<svg class="chup" viewBox="0 0 300 200" aria-hidden="true">
+  <path class="pole" d="M62 62V182"/><path class="pole" d="M238 62V182"/>
+  <path class="pole" d="M96 78V182" opacity=".5"/><path class="pole" d="M204 78V182" opacity=".5"/>
+  <g class="cloth"><path d="M46 58h208l-10 18c-12 10-26 10-38 0-12 10-26 10-38 0-12 10-26 10-38 0-12 10-26 10-38 0-12 10-26 10-38 0Z" fill="rgba(255,255,255,.14)" stroke="#cfd8e2" stroke-width="1.2"/><path d="M46 58h208" stroke="#FFF1D6" stroke-width="2.6" stroke-linecap="round"/></g>
+  ${FL.map((f,i)=>`<g class="flo" style="animation-delay:${.9+i*.07}s"><circle cx="${f[0]}" cy="${f[1]}" r="6" fill="${f[2]}"/><circle cx="${f[0]}" cy="${f[1]}" r="2.2" fill="#14263d"/></g>`).join('')}
+  <path d="M30 182h240" stroke="#3a5470" stroke-width="1.4" stroke-linecap="round"/>
+  ${[[70,0],[110,1.2],[150,2.1],[190,.6],[230,1.8],[130,3],[170,3.6]].map(p=>`<ellipse class="pt" cx="${p[0]}" cy="30" rx="2.6" ry="1.6" style="animation-delay:${p[1]+1.4}s"/>`).join('')}
+</svg>`;
+const STARS = Array.from({length:22},(_,i)=>{ const r=(n)=>{const x=Math.sin(i*97.13+n)*43758.5453; return x-Math.floor(x)}; return `<i style="left:${(r(1)*100).toFixed(1)}%;top:${(r(2)*60).toFixed(1)}%;animation-delay:${(r(3)*3).toFixed(2)}s"></i>` }).join('');
+const CHECK ='<svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg>';
+const dl = n => { const d=new Date(EVENT); d.setDate(d.getDate()-n); return d.toLocaleDateString('he-IL',{day:'numeric',month:'short'}); };
+const TASKS_TOTAL = 24; /* מספר לדוגמה */
+const at = f => { const d=new Date(); d.setDate(d.getDate()+Math.round(days*f)); return d.toLocaleDateString('he-IL',{day:'numeric',month:'short'}) };
+const TL = [
+  {n:'סגירת האולם',d:'הושלם',k:'done'},
+  {n:'לבחור הזמנות',d:'מומלץ עד '+at(.25),k:'tick'},
+  {n:'לסגור צלם',d:'מומלץ עד '+at(.35)},
+  {n:'לסגור DJ',d:'מומלץ עד '+at(.5)},
+  {n:'בגדים לחתן ולכלה',d:'מומלץ עד '+at(.7)},
+  {n:'לאשר כמות סופית',d:'עד '+dl(10)},
+  {n:'יום החתונה',d:fd(EVENT),k:'end'}
+];
+
+const SLIDES = [
+ { ms:6500, html:()=>`
+   <div class="night"><span class="grain"></span><div class="stars">${STARS}</div>
+     ${LIGHTS}${CHUPPAH}
+     <p class="eyebrow">מזל טוב</p>
+     <h1 class="names">${[...NAMES].map((c,i)=>c===' '?'<span class="sp"> </span>':`<span class="ch" style="animation-delay:${.9+i*.07}s">${c}</span>`).join('')}</h1>
+     <p class="when">${WD} · ${fd(EVENT)}</p>
+     <div class="live"><span class="lbl2">עד היום הגדול</span>
+       <div class="cells"><div class="cell"><b id="cd">0</b><small>ימים</small></div><div class="cell"><b id="ch">00</b><small>שעות</small></div><div class="cell"><b id="cm">00</b><small>דקות</small></div><div class="cell"><b id="cs">00</b><small>שניות</small></div></div>
+       <div class="wk"><em>${Math.floor(days/7)}</em>שבועות<em>·</em><em>${Math.floor(days/30.44)}</em>חודשים</div></div>
+     <div class="bless"><div><p>"זה רק ההתחלה. אנחנו כאן לכל שאלה, ונלווה אתכם עד היום הגדול."</p><span>${CT.name} וצוות ${VN}</span></div></div>
+   </div>`,
+   run(){ startLive() } },
+ { ms:7500, html:()=>`
+   <div class="night n2"><span class="grain"></span><div class="stars">${STARS}</div>
+     <p class="eyebrow" style="margin-top:22px">תקציב חי</p>
+     <h2 class="h2w">רואים הכול<br>במקום אחד</h2>
+     <div class="bring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" style="--off:${(327*(1-SPENT/BUDGET)).toFixed(1)}"/></svg>
+       <div><small>נשאר</small><b id="bl">0</b><span id="bp">0% נוצל</span></div></div>
+     <div class="cats">${BCATS.map((c,i)=>`<div class="bc" style="animation-delay:${.9+i*.12}s"><div class="bt"><span>${c.n}</span><em>${c.done?fmt(c.v):'טרם נסגר'}</em></div><div class="bb"><b style="--w:${c.p}%;animation-delay:${1.2+i*.12}s"></b></div></div>`).join('')}</div>
+     <div class="gf"><div><small>צפי מתנות מאורחים</small><b>${fmt(GIFT_LO)} – ${fmt(GIFT_HI)}</b></div><div><small>מכסה מהתקציב</small><b>${Math.round((GIFT_LO+GIFT_HI)/2/BUDGET*100)}%</b></div></div>
+     <div class="smart"><i></i><span>צילום עוד לא נסגר. בדרך כלל כדאי לסגור צלם כ-10 חודשים לפני החתונה.</span></div>
+   </div>`,
+   run(){ count($('bl'),LEFT,fmt,1200,700); count($('bp'),Math.round(SPENT/BUDGET*100),n=>Math.round(n)+'% נוצל',1200,700) } },
+ { ms:7500, html:()=>`
+   <div class="night n2"><span class="grain"></span><div class="stars">${STARS}</div>
+     <p class="eyebrow" style="margin-top:22px">משימות</p>
+     <h2 class="h2w">רשימה שנבנית<br>לפי התאריך</h2>
+     <div class="tprog"><div class="row"><span>הושלמו <b id="tdone">1</b> מתוך ${TASKS_TOTAL}</span><em>${TASKS_TOTAL-1} נשארו</em></div><div class="bb"><b id="tbar" style="--w:${Math.round(100/TASKS_TOTAL)}%;animation-delay:.6s"></b></div></div>
+     <div class="tl"><span class="tline"></span>
+       ${TL.map((t,i)=>`<div class="ti ${t.k||''}" style="animation-delay:${.5+i*.2}s"><i class="nd">${CHECK}</i><div><b>${t.n}</b><small>${t.d}</small></div></div>`).join('')}
+     </div>
+   </div>`,
+   run(){ setTimeout(()=>{ const e=$('tdone'); if(e){ e.textContent='2'; const b=$('tbar'); if(b){ b.style.setProperty('--w',Math.round(200/TASKS_TOTAL)+'%') } } },2600) } },
+ { ms:8000, html:()=>`
+   <div class="night n2"><span class="grain"></span><div class="stars">${STARS}</div>
+     <p class="eyebrow" style="margin-top:22px">ספקים</p>
+     <h2 class="h2w">ספקי ${VN},<br>עם מחיר ברור</h2>
+     <div class="chips" id="vch"></div>
+     <div class="vl" id="vl"></div>
+     <div class="vbud"><span>נשאר בתקציב</span><b id="vleft">${fmt(LEFT)}</b></div>
+   </div>`,
+   run(){ runVendors() } },
+ { ms:10000, html:()=>`
+   <div class="night n2"><span class="grain"></span><div class="stars">${STARS}</div>
+     <p class="eyebrow" style="margin-top:22px">חוזים והודעות</p>
+     <h2 class="h2w">בודקים לפני<br>שחותמים</h2>
+     <div class="scan"><div class="dpg"><div class="beam"></div>${'<i></i>'.repeat(6)}</div>
+       <div class="sc"><div class="ring3"><svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34"/></svg><b id="sc">0</b></div>
+         <div class="stx"><b>חוזה צלם</b><small id="scs">סורקים את החוזה...</small></div></div></div>
+     <div class="cl" style="animation-delay:3.2s"><i></i><div><b>קנס ביטול של 100%</b><small>גם אם מבטלים חצי שנה מראש. כדאי לבקש סולם הדרגתי.</small></div></div>
+     <div class="cl" style="animation-delay:3.9s"><i></i><div><b>מקדמה שלא מוחזרת</b><small>בקשו החזר חלקי אם הצלם מבטל או לא מגיע.</small></div></div>
+     <div class="bub" id="bub"><span id="bt"></span></div>
+     <div class="appr" id="appr"><span class="ok" id="aok">אישור ושליחה</span><span class="no">עריכה</span></div>
+     <p class="fine">הבדיקה אינה ייעוץ משפטי. שום דבר לא נשלח בלי האישור שלכם.</p>
+   </div>`,
+   run(){ runContract() } },
+ { ms:6000, html:()=>`
+   <div class="night"><span class="grain"></span><div class="stars">${STARS}</div>
+     ${LIGHTS}${CHUPPAH}
+     <p class="eyebrow">מוכנים?</p>
+     <h1 class="names" style="font-size:2.3rem">${[...'כל מה שנשאר, ביחד'].map((c,i)=>c===' '?'<span class="sp"> </span>':`<span class="ch" style="animation-delay:${.9+i*.05}s">${c}</span>`).join('')}</h1>
+     <p class="when" style="animation-delay:1.9s;max-width:30ch">המלווה של ${VN} כאן לכל שאלה, בכל שלב, עד ${fd(EVENT)}.</p>
+   </div>`,
+   run(){} }
+];
+
+function count(el,to,f=n=>Math.round(n),dur=900,delay=0){ if(!el) return; const t0=performance.now()+delay; (function s(){ const k=Math.max(0,Math.min(1,(performance.now()-t0)/dur)),e=1-Math.pow(1-k,3); el.textContent=f(to*e); if(k<1) requestAnimationFrame(s) })(); }
+
+
+/* ספקי האולם בלבד, מתוך venue.config.js. קטגוריה בלי ספקים מוסתרת. המחירים הם דוגמה */
+const VIC = {cam:'cam', dj:'dj', fl:'fl', prod:'dj'};
+const VPICK = {cam:1, dj:0, fl:0, prod:0};
+const ALLOW = LEFT*0.15;  /* הערכה לדוגמה: כמה כדאי להקצות לספק אחד */
+const VCATS = ((Offer.V.vendors&&Offer.V.vendors.categories)||[]).filter(c=>c.list&&c.list.length).slice(0,3).map(c=>({
+  k:c.id, n:c.name, ic:VIC[c.id]||'dj', pick:Math.min(VPICK[c.id]||0,c.list.length-1),
+  list:c.list.map(v=>{ const mid=(v.lo+v.hi)/2; return {n:v.name, lo:v.lo, hi:v.hi, fit: mid<=ALLOW*.85?1: mid<=ALLOW*1.1?2:3} }) }));
+const FITT = {1:'בתוך התקציב',2:'על הגבול',3:'חורג'};
+function runVendors(){
+  (window._vt||[]).forEach(clearTimeout); window._vt=[];
+  const T=(f,ms)=>window._vt.push(setTimeout(f,ms));
+  let left=LEFT;
+  const chips=(a,done)=>{ const e=$('vch'); if(e) e.innerHTML=VCATS.map((c,i)=>`<span class="${i===a?'on':''} ${done.includes(i)?'ok':''}">${done.includes(i)?'✓ ':''}${c.n}</span>`).join('') };
+  const cat=(ci)=>{ const c=VCATS[ci], l=$('vl'); if(!l) return;
+    l.innerHTML=c.list.map((v,i)=>`<div class="vc" style="animation-delay:${i*.22}s"><div class="vi"><svg viewBox="0 0 24 24">${P[c.ic]}</svg></div><div class="vt"><b>${v.n}</b><span class="vp"><bdi dir="ltr">${fmt(v.lo)} – ${fmt(v.hi)}</bdi></span><br><span class="tg f${v.fit}">${FITT[v.fit]}</span></div><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></div></div>`).join('') };
+  const pick=(ci)=>{ const c=VCATS[ci], cards=[...document.querySelectorAll('.vc')]; if(!cards.length) return;
+    cards.forEach((e,i)=>e.classList.add(i===c.pick?'pick':'dim'));
+    const v=c.list[c.pick], mid=(v.lo+v.hi)/2, from=left; left-=mid;
+    const t0=performance.now(); (function s(){ const k=Math.min(1,(performance.now()-t0)/900), e=1-Math.pow(1-k,3); const el=$('vleft'); if(el) el.textContent=fmt(from-(from-left)*e); if(k<1) requestAnimationFrame(s) })() };
+  chips(0,[]); cat(0);
+  T(()=>pick(0),2200);
+  T(()=>{ chips(1,[0]); cat(1) },3900);
+  T(()=>pick(1),6000);
+  T(()=>chips(2,[0,1]),7300);
+}
+
+
+function runContract(){
+  (window._vt||[]).forEach(clearTimeout); window._vt=[];
+  const T=(f,ms)=>window._vt.push(setTimeout(f,ms));
+  const set=(id,v)=>{ const e=$(id); if(e) e.textContent=v };
+  const t0=performance.now()+2400; (function s(){ const k=Math.max(0,Math.min(1,(performance.now()-t0)/1100)),e=1-Math.pow(1-k,3); set('sc',Math.round(75*e)); if(k<1&&$('sc')) requestAnimationFrame(s) })();
+  T(()=>set('scs','נמצאו 2 סעיפים לבדיקה'),3000);
+  const MSG='הי, עברנו על החוזה ונשמח לשנות את סעיף הביטול לסולם הדרגתי. אפשר לדבר?';
+  T(()=>{ const b=$('bub'); if(!b) return; b.classList.add('on'); let i=0; const iv=setInterval(()=>{ if(!$('bt')){ clearInterval(iv); return } set('bt',MSG.slice(0,++i)); if(i>=MSG.length) clearInterval(iv) },28) },4800);
+  T(()=>{ const a=$('appr'); if(a) a.classList.add('on') },7000);
+  T(()=>{ const o=$('aok'); if(o) o.classList.add('press') },8300);
+  T(()=>{ const o=$('aok'); if(o){ o.classList.remove('press'); o.classList.add('sent'); o.textContent='✓ נשלחה לספק' } },8800);
+}
+
+let liveT=null;
+function startLive(){
+  const target=new Date(EVENT); target.setHours(19,0,0,0);
+  const parts=()=>{ let ms=Math.max(0,target-new Date()); const s=Math.floor(ms/1000); return [Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60] };
+  const ids=['cd','ch','cm','cs'], pad=(n,i)=>i?String(n).padStart(2,'0'):String(n);
+  const t0=performance.now()+1900, dur=1300, fin=parts();
+  (function s(){ const k=Math.max(0,Math.min(1,(performance.now()-t0)/dur)), e=1-Math.pow(1-k,3);
+    fin.forEach((v,i)=>{ const el=$(ids[i]); if(el) el.textContent=pad(Math.round(v*e),i) });
+    if(k<1 && $('cd')) requestAnimationFrame(s) })();
+  clearInterval(liveT);
+  liveT=setInterval(()=>{ if(!$('cs')){ clearInterval(liveT); return } if(performance.now()<t0+dur) return; const p=parts(); ids.forEach((id,i)=>{ const el=$(id); const v=pad(p[i],i); if(el.textContent!==v){ el.textContent=v; el.classList.remove('tk'); void el.offsetWidth; el.classList.add('tk') } }) },500);
+}
+let cur=-1, timer=null;
+$('prog').innerHTML = SLIDES.map(()=>'<i><b></b></i>').join('');
+function show(i){
+  clearTimeout(timer); clearInterval(liveT); (window._vt||[]).forEach(clearTimeout);
+  if(i<0) i=0;
+  if(i>=SLIDES.length){ i=SLIDES.length-1; }
+  cur=i;
+  [...$('prog').children].forEach((p,k)=>{ p.className = k<i?'done':''; p.style.removeProperty('--d') });
+  const p=$('prog').children[i]; p.style.setProperty('--d',SLIDES[i].ms+'ms'); void p.offsetWidth;
+  if(i<SLIDES.length-1){ p.classList.add('run') } else { p.classList.add('run') }
+  const old=$('stage').querySelector('.slide'); if(old) old.remove();
+  const d=document.createElement('div'); d.className='slide'; d.innerHTML=SLIDES[i].html(); $('stage').insertBefore(d,$('tapR'));
+  SLIDES[i].run();
+  const last=i===SLIDES.length-1;
+  $('foot').innerHTML = last ? '<button class="btn" id="go">בואו נתחיל לתכנן</button>' : '<div class="hint">הקישו על הצדדים כדי לעבור</div>';
+  $('skip').style.visibility = last?'hidden':'visible';
+  if($('go')) $('go').onclick=goOn;
+  if(!new URLSearchParams(location.search).has('still')) timer=setTimeout(()=>{ if(!last) show(i+1) }, SLIDES[i].ms);
+}
+function goOn(){ location.href='14-companion-app.html'+location.hash }
+$('tapR').onclick=()=>show(cur-1);   /* ימין = אחורה (RTL: הקדמה בצד שמאל) */
+$('tapL').onclick=()=>show(cur+1);
+$('skip').onclick=()=>show(SLIDES.length-1);
+const hold=on=>{ $('app').classList.toggle('paused',on); if(on) clearTimeout(timer); else if(cur<SLIDES.length-1){ timer=setTimeout(()=>show(cur+1),1500) } };
+['tapR','tapL'].forEach(id=>{ const el=$(id); el.addEventListener('pointerdown',()=>{ el._t=setTimeout(()=>{ el._h=1; hold(true) },280) }); el.addEventListener('pointerup',()=>{ clearTimeout(el._t); if(el._h){ el._h=0; hold(false); el._swallow=1; setTimeout(()=>el._swallow=0,50) } }) ; el.addEventListener('click',e=>{ if(el._swallow){ e.stopImmediatePropagation() } },true) });
+show(new URLSearchParams(location.search).has('s') ? +new URLSearchParams(location.search).get('s') : 0);
+</script>
+</body>
+</html>

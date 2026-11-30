@@ -126,19 +126,19 @@ async function startCam(){
   try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); }
   catch(e){ $('err').textContent = (e&&e.name==='NotAllowedError') ? 'המצלמה חסומה. אשרו גישה למצלמה בהגדרות הדפדפן, או לחצו "צילום הקוד עם המצלמה".' : 'לא הצלחנו לפתוח את המצלמה. נסו "צילום הקוד עם המצלמה" או הדביקו את הקישור.'; return }
   const v=$('vid'); v.srcObject=stream; await v.play().catch(()=>{}); $('cam').classList.add('on'); scanning=true;
-  const bd = ('BarcodeDetector' in window) ? new BarcodeDetector({formats:['qr_code']}) : null;
+  let bd=null; try{ if('BarcodeDetector' in window) bd=new BarcodeDetector({formats:['qr_code']}) }catch(e){ bd=null }
   const cv=document.createElement('canvas'), cx=cv.getContext('2d',{willReadFrequently:true});
+  let tries=0;
   (async function tick(){
     if(!scanning) return;
-    try{
-      if(v.readyState>=2){
-        let txt=null;
-        if(bd){ const r=await bd.detect(v); if(r.length) txt=r[0].rawValue }
-        else if(window.jsQR){ cv.width=v.videoWidth; cv.height=v.videoHeight; cx.drawImage(v,0,0); const d=cx.getImageData(0,0,cv.width,cv.height); const r=jsQR(d.data,d.width,d.height); if(r) txt=r.data }
-        if(txt && handle(txt)) return;
-      }
-    }catch(e){}
-    setTimeout(tick,200);
+    let txt=null;
+    if(v.readyState>=2 && v.videoWidth){
+      if(bd){ try{ const r=await bd.detect(v); if(r.length) txt=r[0].rawValue }catch(e){ bd=null } }
+      if(!txt && window.jsQR){ try{ const k=Math.min(1,1000/Math.max(v.videoWidth,v.videoHeight)); cv.width=Math.round(v.videoWidth*k); cv.height=Math.round(v.videoHeight*k); cx.drawImage(v,0,0,cv.width,cv.height); const d=cx.getImageData(0,0,cv.width,cv.height); const r=jsQR(d.data,d.width,d.height,{inversionAttempts:'attemptBoth'}); if(r) txt=r.data }catch(e){} }
+      if(txt){ if(handle(txt)) return }
+    }
+    if(++tries===40) $('err').textContent='עדיין מחפשים קוד. קרבו את הטלפון למסך, החזיקו יציב, או לחצו "צילום הקוד עם המצלמה".';
+    setTimeout(tick,150);
   })();
 }
 $('bScan').onclick=startCam;

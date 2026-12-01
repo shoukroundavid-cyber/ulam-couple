@@ -33,6 +33,7 @@ main::-webkit-scrollbar{display:none}
 .tcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:2px 22px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tcar::-webkit-scrollbar{display:none}
 .tcar .next{flex:0 0 88%;scroll-snap-align:center;box-sizing:border-box;min-width:0}
+.todo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}.todo+.todo{border-top:1px solid var(--line)}.todo b{display:block;font:400 1rem var(--sans)}.todo small{color:var(--muted);font-size:.8rem}.okc{flex:none;width:28px;height:28px;border-radius:50%;background:#2f7a52;color:#fff;display:grid;place-items:center;font-size:.9rem}.fz{display:flex;gap:8px;align-items:center}.fz input{width:78px;border:1px solid var(--line);border-radius:14px;padding:9px 10px;font:300 1rem var(--sans);text-align:center}.kvx>div{display:flex;justify-content:space-between;padding:9px 0}.kvx>div+div{border-top:1px solid var(--line)}.kvx span{color:var(--muted);font-size:.9rem}.demopill{display:inline-block;margin:0 0 12px;background:#F8EBDD;color:#B5651D;border-radius:999px;padding:4px 14px;font:500 .74rem var(--sans)}
 .hhd{position:sticky;top:-6px;z-index:4;background:var(--cream);margin:0 -22px;padding:10px 22px 8px;transition:box-shadow .2s}
 .hhd.sh{box-shadow:0 8px 14px -12px rgba(40,35,20,.35)}
 .hi{margin:0;font:300 2.7rem/1.1 var(--serif);color:var(--ink);transform-origin:right center}
@@ -638,6 +639,17 @@ const planSeg = k => `<div class="pseg"><button class="${k==='tasks'?'on':''}" d
 const TITLE = {contracts:'סורק חוזים',rsvp:'אישורי הגעה',seating:'הושבה',budget:'התקציב שלכם',tasks:'המשימות שלכם',vendors:'הספקים',ai:'המלווה של '+VN};
 let tab='home';
 
+const CS=(()=>{ try{ const w=(window.parent&&window.parent!==window)?window.parent:window; return w.CoupleSync||null }catch(e){ return null } })();
+const lsGet=k=>{ try{ return localStorage.getItem(k) }catch(e){ return null } }, lsSet=(k,v)=>{ try{ localStorage.setItem(k,v) }catch(e){} };
+const sendEvt=o=>{ try{ if(CS&&CS.cid()) CS.pub(CS.cid(),Object.assign({from:'couple'},o)) }catch(e){} };
+function hallAsks(){ const menu=lsGet('coupleMenuOk'), fin=lsGet('coupleFinalN'), aM=lsGet('ack_menu_ok'), aF=lsGet('ack_final');
+  return `<div class="sec"><div class="sec-h"><h2>מה האולם צריך מכם עכשיו</h2></div><div class="bud">
+   <div class="todo"><div><b>אישור התפריט</b><small>${menu?(aM?'נקלט אצל האולם ✓':'נשלח. ממתינים שהאולם יקלוט'):'האולם מחכה לאישור הסופי שלכם'}</small></div>${menu?'<span class="okc">✓</span>':'<button class="btn" data-menuok>אישור</button>'}</div>
+   <div class="todo"><div><b>כמות מוזמנים סופית</b><small>${fin?'שלחתם: '+fin+' אורחים'+(aF?' · נקלט אצל האולם ✓':''):'צריך למסור עד 10 ימים לפני האירוע'}</small></div>${fin?'<span class="okc">✓</span>':'<span class="fz"><input id="finN" type="number" inputmode="numeric" min="1" placeholder="כמה?" aria-label="כמות סופית"><button class="btn" data-finsend>שליחה</button></span>'}</div>
+  </div></div>` }
+function dealCard(){ try{ return `<div class="sec"><div class="sec-h"><h2>מה סגרנו</h2></div><div class="bud"><div class="kvx"><div><span>תאריך האירוע</span><b>${fd(EVENT)}</b></div><div><span>מוזמנים</span><b>${C.billable}</b></div><div><span>מחיר שהוסכם</span><b>${fmt(C.total)}</b></div></div></div></div>` }catch(e){ return '' } }
+function contactCard(){ const k=(Offer.V&&Offer.V.contact)||{name:'האולם',role:'',phone:'',whatsapp:''}; return `<div class="sec"><div class="sec-h"><h2>מנהל האירוע שלכם</h2></div><div class="bud" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:120px"><b style="display:block;font-weight:500">${esc(k.name)}</b><small style="color:var(--muted)">${esc(k.role||'')}</small></div><a class="btn" style="text-decoration:none;text-align:center" href="tel:${esc(k.phone)}">התקשרות</a><a class="btn" style="text-decoration:none;text-align:center;background:transparent;color:var(--accent-deep);border:1px solid var(--accent);box-shadow:none" href="https://wa.me/${esc(k.whatsapp)}">וואטסאפ</a></div></div>` }
+const demoPill=()=>'<div class="demopill">תצוגה לדוגמה. בגרסה המלאה זה מחובר לשירות אמיתי.</div>';
 function home(){
   const wk=Math.floor(days/7), mo=Math.floor(days/30.44);
   const off=(289*(1-Math.min(1,days/365))).toFixed(1);
@@ -651,6 +663,7 @@ function home(){
         <div class="cdt"><span>עד החתונה</span><b>${fd(EVENT)}</b><div class="pills"><em>${wk} שבועות</em><em>${mo} חודשים</em></div></div></div>
       <div class="prog"><div class="row"><span>הושלמו ${tDone()} מתוך ${TASKS.length} משימות</span><em>${TASKS.length-tDone()} נשארו</em></div><div class="bb"><b style="--w:${Math.round(tDone()/TASKS.length*100)}%"></b></div></div>
     </div>
+    ${hallAsks()}${dealCard()}${contactCard()}
     <div class="sec"><div class="sec-h"><h2>המשימות הבאות</h2><small>${nts.length>1?'החליקו לעוד':''}</small></div>
       <div class="tcar">${nts.map((n,i)=>`<div class="next"><span class="tag"><i></i>${n.urgent?'דחוף עכשיו':i===0?'המשימה הבאה':'אחר כך'}</span><h3>${esc(n.n)}</h3><p>${esc(n.d||'')}</p>
         <div class="meta"><span>מומלץ עד <b>${n.due.toLocaleDateString('he-IL',{day:'numeric',month:'long'})}</b></span>${n.cost?`<span>טווח מחירים <b><bdi dir="ltr">${n.cost}</bdi></b></span>`:''}</div>
@@ -768,7 +781,7 @@ const CONT = [{id:1,name:'חוזה צלם · פריים',vendor:'פריים',sco
 let scanning=false;
 function scoreColor(s){ return s>=80?'#3d6a52':s>=65?'#8A6A3D':'#8d5a52' }
 function contractsView(){
-  return `<div class="pg">${BACK}<p class="eyebrow">סורק חוזים</p><h1>בודקים לפני<br>שחותמים</h1>
+  return `<div class="pg">${BACK}${demoPill()}<p class="eyebrow">סורק חוזים</p><h1>בודקים לפני<br>שחותמים</h1>
     <label class="drop ${scanning?'busy':''}"><input type="file" id="cfile" accept="image/*,application/pdf" hidden>
       ${scanning?`<div class="scanv"><div class="beam2"></div></div><b>סורקים את החוזה...</b><small>בדרך כלל זה לוקח כמה שניות</small>`:`<svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg><b>העלאת חוזה או הצעה</b><small>צילום או PDF. בדמו הציון והסעיפים הם דוגמה.</small>`}</label>
     <p class="vnote c">הבדיקה אינה ייעוץ משפטי. שום דבר לא נשלח בלי האישור שלכם.</p>
@@ -934,7 +947,7 @@ function botLog(t){ BOT.log.unshift({t,at:Date.now()}); BOT.log=BOT.log.slice(0,
 function rsvpView(){
   if(INTRO.on) return introShell();
   const seg=[['guests','אורחים'],['auto','הבוט']];
-  return `<div class="pseg">${seg.map(s=>`<button class="${BOT.sub===s[0]?'on':''}" data-rsub="${s[0]}">${s[1]}</button>`).join('')}</div>`+(BOT.sub==='auto'?autoView():guestsView());
+  return demoPill()+`<div class="pseg">${seg.map(s=>`<button class="${BOT.sub===s[0]?'on':''}" data-rsub="${s[0]}">${s[1]}</button>`).join('')}</div>`+(BOT.sub==='auto'?autoView():guestsView());
 }
 /* --- סדר הפעולות הקבוע של הבוט --- */
 const STEPS = [
@@ -1342,6 +1355,11 @@ function render(){
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-tab],[data-go]'); if(!t) return; let k=t.dataset.tab||t.dataset.go; if(k==='plan') k=lastPlan; tab=k; render() });
 const q=new URLSearchParams(location.search).get('tab'); if(q&&TITLE[q]) tab=q;
 render();
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-menuok]')){ lsSet('coupleMenuOk',String(Date.now())); sendEvt({evt:'menu_ok'}); render(); toast('האישור נשלח לאולם'); return }
+  if(e.target.closest('[data-finsend]')){ const n=Math.round(+($('finN')||{}).value); if(!(n>0)){ toast('כתבו כמה אורחים יגיעו'); return } lsSet('coupleFinalN',String(n)); sendEvt({evt:'final',n}); render(); toast('הכמות נשלחה לאולם'); return }
+});
+let lastAck=''; setInterval(()=>{ const a=(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_final')||''); if(a!==lastAck){ lastAck=a; if(tab==='home'&&(lsGet('coupleMenuOk')||lsGet('coupleFinalN'))) render() } },3000);
 </script>
 </body>
 </html>

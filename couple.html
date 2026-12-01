@@ -66,16 +66,10 @@ h1{margin:0;font:300 2.2rem/1.15 var(--serif);text-wrap:balance}
 <section class="scr" id="scan">
   <img class="logo" src="icon-192.png" alt="">
   <h1>ברוכים הבאים</h1>
-  <p class="lead">סרקו את הקוד שקיבלתם באולם, וההצעה שלכם תיפתח כאן.</p>
-  <div class="vf" id="vf">
-    <video id="vid" playsinline webkit-playsinline muted autoplay></video>
-    <div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v1M14 21h1M18 18v3h3M21 17v1"/></svg></div>
-    <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="sl"></span>
-  </div>
-  <div class="st" id="err">לחצו על הכפתור, וכוונו את הקוד אל הריבוע.</div>
-  <button class="btn" id="bScan">פתיחת מצלמה</button>
-  <button class="lnk" id="bPaste">יש לי קישור במקום</button>
-  <div class="paste" id="paste"><input id="pin" placeholder="הדביקו כאן את הקישור שקיבלתם" inputmode="url" autocomplete="off"></div>
+  <p class="lead">הקלידו את הקוד שקיבלתם מהאולם ולחצו על הפעלה.</p>
+  <div class="paste on"><input id="code" placeholder="xxxx-xxxx" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" style="text-align:center;font:500 1.6rem var(--sans);letter-spacing:.12em"></div>
+  <div class="st" id="err"></div>
+  <button class="btn" id="bAct">הפעלה</button>
   <p class="hint" id="hint">כדי שהאפליקציה תהיה תמיד במסך הבית: בספארי לחצו על כפתור השיתוף ואז "הוסף למסך הבית". ב-Chrome: שלוש הנקודות ואז "הוסף למסך הבית".</p>
   <button class="lnk" id="bDemo" hidden>הדמיה: סרקתי את הקוד</button>
 </section>
@@ -89,14 +83,13 @@ h1{margin:0;font:300 2.2rem/1.15 var(--serif);text-wrap:balance}
 <button id="dm" hidden>דמו</button>
 <div id="sh"><div class="box">
   <h3>מצב דמו</h3><p>כך האולם משנה את המצב אצל הזוג. בגרסה אמיתית זה קורה אוטומטית משרת.</p>
-  <button class="btn" id="dNew">סריקת קוד חדש (חשבון אחר)</button>
+  <button class="btn" id="dNew">כניסה עם קוד חדש (חשבון אחר)</button>
   <button class="btn s" id="dClose">האולם מסמן: הזוג סגרו</button>
   <button class="btn s" id="dBack">חזרה למצב הצעה</button>
   <button class="btn s" id="dReset">איפוס מלא, כניסה מההתחלה</button>
   <button class="btn s" id="dX">סגירה</button>
 </div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const LK='coupleLinked', WK='coupleWelcomeSeen';
@@ -134,38 +127,23 @@ function handle(text){
   return link(m[1],cm?cm[1]:'');
 }
 
-/* סריקה: ריבוע קטן בתוך האפליקציה */
 function say(msg,cls){ const e=$('err'); e.textContent=msg; e.className='st'+(cls?' '+cls:'') }
-function stopCam(){ scanning=false; if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null } $('vf').classList.remove('on'); $('bScan').style.display='' }
-async function startCam(){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ say('המצלמה לא זמינה בדפדפן הזה. אפשר להדביק את הקישור במקום.','err'); $('paste').classList.add('on'); return }
-  say('פותחים מצלמה…');
-  try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false}); }
-  catch(e){ say((e&&e.name==='NotAllowedError') ? 'המצלמה חסומה. אשרו גישה למצלמה בהגדרות הדפדפן ונסו שוב.' : 'לא הצלחנו לפתוח את המצלמה. אפשר להדביק את הקישור במקום.','err'); $('paste').classList.add('on'); return }
-  const v=$('vid'); v.setAttribute('playsinline',''); v.muted=true; v.srcObject=stream; try{ await v.play() }catch(e){}
-  $('vf').classList.add('on'); $('bScan').style.display='none'; scanning=true;
-  say('כוונו את הקוד אל הריבוע והחזיקו יציב.');
-  let bd=null; try{ if('BarcodeDetector' in window) bd=new BarcodeDetector({formats:['qr_code']}) }catch(e){ bd=null }
-  const cv=document.createElement('canvas'), cx=cv.getContext('2d',{willReadFrequently:true});
-  let tries=0, wrong=0;
-  (async function tick(){
-    if(!scanning) return;
-    let txt=null;
-    if(v.readyState>=2 && v.videoWidth){
-      if(bd){ try{ const r=await bd.detect(v); if(r.length) txt=r[0].rawValue }catch(e){ bd=null } }
-      if(!txt && window.jsQR){ try{ const k=Math.min(1,800/Math.max(v.videoWidth,v.videoHeight)); cv.width=Math.round(v.videoWidth*k); cv.height=Math.round(v.videoHeight*k); cx.drawImage(v,0,0,cv.width,cv.height); const d=cx.getImageData(0,0,cv.width,cv.height); const r=jsQR(d.data,d.width,d.height,{inversionAttempts:'attemptBoth'}); if(r) txt=r.data }catch(e){} }
-      if(txt){
-        if(/o=/.test(txt)){ say('הקוד נקרא ✓','ok'); if(handle(txt)) return }
-        else if(++wrong===1) say('זה קוד אחר, לא של האולם. כוונו אל הקוד מהמסך של האולם.','err');
-      }
-    }
-    if(++tries===60 && !txt) say(window.jsQR||bd ? 'עדיין מחפשים קוד. קרבו או התרחקו קצת, והחזיקו יציב.' : 'הקורא לא נטען. בדקו חיבור לאינטרנט ורעננו את הדף.','err');
-    setTimeout(tick,120);
-  })();
+function stopCam(){}
+/* הפעלה בקוד: האולם לוחץ "הפעלה" ומקבל קוד, הזוג מקלידים אותו כאן */
+async function activateCode(){
+  const code=$('code').value.toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(code.length!==8){ say('הקוד הוא 8 תווים. בדקו מול האולם.','err'); return }
+  const b=$('bAct'); b.disabled=true; say('בודקים את הקוד…');
+  try{
+    const ms=await CoupleSync.fetchMsgs(code); const m=ms.filter(x=>x.from==='venue'&&x.pack).pop();
+    if(!m){ say('הקוד לא נמצא. בדקו שהאולם לחץ "הפעלה", ונסו שוב.','err'); b.disabled=false; return }
+    say('הקוד אושר ✓','ok');
+    if(link(m.pack,code)){ if(m.s==='closed'){ CoupleSync.setLocal('closed'); CoupleSync.pub(code,{ack:'closed',from:'couple'}) } }
+    else b.disabled=false;
+  }catch(e){ say('אין חיבור לאינטרנט. נסו שוב.','err'); b.disabled=false }
 }
-$('bScan').onclick=startCam;$('bPaste').onclick=()=>{ $('paste').classList.toggle('on'); $('pin').focus() };
-$('pin').addEventListener('input',e=>{ if(/o=/.test(e.target.value)) handle(e.target.value) });
-$('bDemo').onclick=()=>handle(Offer.phoneLink(''));
+$('bAct').onclick=activateCode;
+$('code').addEventListener('keydown',e=>{ if(e.key==='Enter') activateCode() });$('bDemo').onclick=()=>handle(Offer.phoneLink(''));
 if(/[?&]demo/.test(location.search)) $('bDemo').hidden=false;
 
 /* דמו: מה האולם עושה */

@@ -122,15 +122,16 @@ function route(){
 }
 
 /* קישור הזוג: ההצעה נשמרת במכשיר, והאפליקציה עוברת להצעה */
-function link(pack){
+function link(pack,cid){
   try{ const st=Offer.unpack(pack); Offer.set(s=>Object.assign(s,st)); }
   catch(e){ say('הקוד לא תקין. נסו לסרוק שוב.','err'); return false }
-  lset(LK,'1'); if(CoupleSync.get()==='none') CoupleSync.set('proposal');
+  lset(LK,'1'); if(CoupleSync.get()==='none') CoupleSync.setLocal('proposal'); if(cid){ CoupleSync.setCid(cid); CoupleSync.pub(cid,{s:'proposal',joined:1,from:'couple'}) }
   stopCam(); route(); return true;
 }
 function handle(text){
   const m=/[#&?]o=([A-Za-z0-9+\/=_-]+)/.exec(String(text)); if(!m){ say('הקוד הזה לא שייך לאולם.','err'); return false }
-  return link(m[1]);
+  const cm=/[#&?]c=([a-z0-9]{8,32})/.exec(String(text));
+  return link(m[1],cm?cm[1]:'');
 }
 
 /* סריקה: ריבוע קטן בתוך האפליקציה */
@@ -169,16 +170,17 @@ if(/[?&]demo/.test(location.search)) $('bDemo').hidden=false;
 
 /* דמו: מה האולם עושה */
 $('dm').onclick=()=>$('sh').classList.add('on');
-$('dNew').onclick=()=>{ $('sh').classList.remove('on'); ldel(LK); ldel(WK); ldel('coupleApproved'); CoupleSync.set('none'); mode=''; route() };
+$('dNew').onclick=()=>{ $('sh').classList.remove('on'); ldel(LK); ldel(WK); ldel('coupleApproved'); CoupleSync.setCid(''); CoupleSync.setLocal('none'); mode=''; route() };
 $('dX').onclick=()=>$('sh').classList.remove('on');
 $('dClose').onclick=()=>{ $('sh').classList.remove('on'); CoupleSync.set('closed'); route() };
 $('dBack').onclick=()=>{ $('sh').classList.remove('on'); ldel(WK); CoupleSync.set('proposal'); mode=''; route() };
-$('dReset').onclick=()=>{ $('sh').classList.remove('on'); ldel(LK); ldel(WK); ldel('coupleApproved'); CoupleSync.set('none'); mode=''; route() };
+$('dReset').onclick=()=>{ $('sh').classList.remove('on'); ldel(LK); ldel(WK); ldel('coupleApproved'); CoupleSync.setCid(''); CoupleSync.setLocal('none'); mode=''; route() };
 
 /* ?new בכתובת: מתחילים מסריקה, גם אם המכשיר כבר מחובר */
 (function(){ if(/[?&]new/.test(location.search)){ ldel(LK); ldel(WK); ldel('coupleApproved'); CoupleSync.set('none'); try{ history.replaceState(null,'',location.pathname+location.hash) }catch(e){} } })();
 /* פתיחה דרך QR של מצלמת הטלפון: הקישור כבר מכיל את ההצעה */
 (function(){ const h=location.hash; if(/o=/.test(h)){ handle(h); try{ history.replaceState(null,'',location.pathname) }catch(e){} } })();
+CoupleSync.role('couple'); if(CoupleSync.cid()) CoupleSync.start();
 CoupleSync.on(route);
 route();
 </script>

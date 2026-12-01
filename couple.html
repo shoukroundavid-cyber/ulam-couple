@@ -22,15 +22,27 @@ h1{margin:0;font:300 2.2rem/1.15 var(--serif);text-wrap:balance}
 .btn{display:block;width:100%;max-width:340px;border:0;border-radius:999px;padding:16px;background:var(--accent);color:#fff;font:500 1rem var(--sans);cursor:pointer;box-shadow:0 10px 26px rgba(94,136,163,.32);margin-top:26px}
 .btn.s{background:transparent;color:var(--accent-deep);border:1px solid var(--accent);box-shadow:none;margin-top:12px}
 .lnk{margin-top:18px;border:0;background:none;color:var(--accent-deep);font:400 .9rem var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.cam{position:relative;width:min(78vw,300px);aspect-ratio:1;margin-top:24px;border-radius:30px;overflow:hidden;background:#0b1626;display:none}
-.cam.on{display:block}
-.cam video{width:100%;height:100%;object-fit:cover}
-.cam i{position:absolute;inset:14%;border:2px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 0 0 999px rgba(11,22,38,.35)}
-.paste{display:none;width:100%;max-width:340px;margin-top:16px}
+.vf{position:relative;width:min(72vw,270px);aspect-ratio:1;margin-top:26px;border-radius:28px;overflow:hidden;background:#101c2c;display:grid;place-items:center;box-shadow:0 18px 40px rgba(20,38,61,.22)}
+.vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.vf.on video{display:block}
+.vf .ph{color:#5c7a92}
+.vf .ph svg{width:72px;height:72px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.vf.on .ph{display:none}
+.vf i{position:absolute;width:38px;height:38px;border:3px solid #fff;opacity:.92;pointer-events:none}
+.vf .c1{top:16px;right:16px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+.vf .c2{top:16px;left:16px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}
+.vf .c3{bottom:16px;right:16px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.vf .c4{bottom:16px;left:16px;border-right:0;border-top:0;border-radius:0 0 0 12px}
+.vf .sl{position:absolute;left:14%;right:14%;top:16%;height:2px;background:#8DB3CB;box-shadow:0 0 12px #8DB3CB;display:none;animation:sl 1.6s ease-in-out infinite alternate}
+.vf.on .sl{display:block}
+@keyframes sl{from{top:16%}to{top:84%}}
+.paste{display:none;width:100%;max-width:340px;margin-top:14px}
 .paste.on{display:block}
 .paste input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:13px 16px;font:300 .95rem var(--sans);color:var(--ink);outline:0;direction:ltr;text-align:left}
-.hint{margin-top:22px;max-width:34ch;font-size:.82rem;color:var(--muted);background:var(--accent-soft);border-radius:18px;padding:12px 16px}
-.err{margin-top:12px;color:#a2503d;font-size:.88rem;min-height:1.2em}
+.hint{margin-top:22px;max-width:34ch;font-size:.8rem;color:var(--muted);background:var(--accent-soft);border-radius:18px;padding:12px 16px}
+.st{min-height:1.5em;margin-top:16px;font-size:.92rem;color:var(--muted);max-width:32ch}
+.st.err{color:#a2503d}
+.st.ok{color:#2f7a52}
 #ov{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#27466a 0%,#14263d 55%,#0b1626 100%)}
 #ov.on{display:flex;animation:fade .5s both}
 #ov h1{font-size:2.4rem}
@@ -55,15 +67,17 @@ h1{margin:0;font:300 2.2rem/1.15 var(--serif);text-wrap:balance}
   <img class="logo" src="icon-192.png" alt="">
   <h1>ברוכים הבאים</h1>
   <p class="lead">סרקו את הקוד שקיבלתם באולם, וההצעה שלכם תיפתח כאן.</p>
-  <div class="cam" id="cam"><video id="vid" playsinline muted></video><i></i></div>
-  <button class="btn" id="bScan">סריקת קוד</button>
+  <div class="vf" id="vf">
+    <video id="vid" playsinline muted autoplay></video>
+    <div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v1M14 21h1M18 18v3h3M21 17v1"/></svg></div>
+    <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="sl"></span>
+  </div>
+  <div class="st" id="err">לחצו על הכפתור, וכוונו את הקוד אל הריבוע.</div>
+  <button class="btn" id="bScan">פתיחת מצלמה</button>
+  <button class="lnk" id="bPaste">יש לי קישור במקום</button>
   <div class="paste" id="paste"><input id="pin" placeholder="הדביקו כאן את הקישור שקיבלתם" inputmode="url" autocomplete="off"></div>
-  <button class="btn s" id="bShot">צילום הקוד עם המצלמה</button>
-  <input type="file" id="shot" accept="image/*" capture="environment" hidden>
-  <button class="btn s" id="bPaste">אין לי מצלמה, יש לי קישור</button>
-  <div class="err" id="err"></div>
   <p class="hint" id="hint">כדי שהאפליקציה תהיה תמיד במסך הבית: בספארי לחצו על כפתור השיתוף ואז "הוסף למסך הבית". ב-Chrome: שלוש הנקודות ואז "הוסף למסך הבית".</p>
-  <button class="lnk" id="bDemo">הדמיה: סרקתי את הקוד</button>
+  <button class="lnk" id="bDemo" hidden>הדמיה: סרקתי את הקוד</button>
 </section>
 
 <!-- האפליקציה -->
@@ -110,54 +124,48 @@ function route(){
 /* קישור הזוג: ההצעה נשמרת במכשיר, והאפליקציה עוברת להצעה */
 function link(pack){
   try{ const st=Offer.unpack(pack); Offer.set(s=>Object.assign(s,st)); }
-  catch(e){ $('err').textContent='הקוד לא תקין. נסו לסרוק שוב.'; return false }
+  catch(e){ say('הקוד לא תקין. נסו לסרוק שוב.','err'); return false }
   lset(LK,'1'); if(CoupleSync.get()==='none') CoupleSync.set('proposal');
   stopCam(); route(); return true;
 }
 function handle(text){
-  const m=/[#&?]o=([A-Za-z0-9+\/=_-]+)/.exec(String(text)); if(!m){ $('err').textContent='הקוד הזה לא שייך לאולם.'; return false }
+  const m=/[#&?]o=([A-Za-z0-9+\/=_-]+)/.exec(String(text)); if(!m){ say('הקוד הזה לא שייך לאולם.','err'); return false }
   return link(m[1]);
 }
 
-/* סריקה */
-function stopCam(){ scanning=false; if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null } $('cam').classList.remove('on') }
+/* סריקה: ריבוע קטן בתוך האפליקציה */
+function say(msg,cls){ const e=$('err'); e.textContent=msg; e.className='st'+(cls?' '+cls:'') }
+function stopCam(){ scanning=false; if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null } $('vf').classList.remove('on'); $('bScan').style.display='' }
 async function startCam(){
-  $('err').textContent='';
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ $('err').textContent='המצלמה לא זמינה כאן. הדביקו את הקישור, או פתחו מכתובת מאובטחת (https).'; $('paste').classList.add('on'); return }
-  try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); }
-  catch(e){ $('err').textContent = (e&&e.name==='NotAllowedError') ? 'המצלמה חסומה. אשרו גישה למצלמה בהגדרות הדפדפן, או לחצו "צילום הקוד עם המצלמה".' : 'לא הצלחנו לפתוח את המצלמה. נסו "צילום הקוד עם המצלמה" או הדביקו את הקישור.'; return }
-  const v=$('vid'); v.srcObject=stream; await v.play().catch(()=>{}); $('cam').classList.add('on'); scanning=true;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ say('המצלמה לא זמינה בדפדפן הזה. אפשר להדביק את הקישור במקום.','err'); $('paste').classList.add('on'); return }
+  say('פותחים מצלמה…');
+  try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false}); }
+  catch(e){ say((e&&e.name==='NotAllowedError') ? 'המצלמה חסומה. אשרו גישה למצלמה בהגדרות הדפדפן ונסו שוב.' : 'לא הצלחנו לפתוח את המצלמה. אפשר להדביק את הקישור במקום.','err'); $('paste').classList.add('on'); return }
+  const v=$('vid'); v.setAttribute('playsinline',''); v.muted=true; v.srcObject=stream; try{ await v.play() }catch(e){}
+  $('vf').classList.add('on'); $('bScan').style.display='none'; scanning=true;
+  say('כוונו את הקוד אל הריבוע והחזיקו יציב.');
   let bd=null; try{ if('BarcodeDetector' in window) bd=new BarcodeDetector({formats:['qr_code']}) }catch(e){ bd=null }
   const cv=document.createElement('canvas'), cx=cv.getContext('2d',{willReadFrequently:true});
-  let tries=0;
+  let tries=0, wrong=0;
   (async function tick(){
     if(!scanning) return;
     let txt=null;
     if(v.readyState>=2 && v.videoWidth){
       if(bd){ try{ const r=await bd.detect(v); if(r.length) txt=r[0].rawValue }catch(e){ bd=null } }
-      if(!txt && window.jsQR){ try{ const k=Math.min(1,1000/Math.max(v.videoWidth,v.videoHeight)); cv.width=Math.round(v.videoWidth*k); cv.height=Math.round(v.videoHeight*k); cx.drawImage(v,0,0,cv.width,cv.height); const d=cx.getImageData(0,0,cv.width,cv.height); const r=jsQR(d.data,d.width,d.height,{inversionAttempts:'attemptBoth'}); if(r) txt=r.data }catch(e){} }
-      if(txt){ if(handle(txt)) return }
+      if(!txt && window.jsQR){ try{ const k=Math.min(1,800/Math.max(v.videoWidth,v.videoHeight)); cv.width=Math.round(v.videoWidth*k); cv.height=Math.round(v.videoHeight*k); cx.drawImage(v,0,0,cv.width,cv.height); const d=cx.getImageData(0,0,cv.width,cv.height); const r=jsQR(d.data,d.width,d.height,{inversionAttempts:'attemptBoth'}); if(r) txt=r.data }catch(e){} }
+      if(txt){
+        if(/o=/.test(txt)){ say('הקוד נקרא ✓','ok'); if(handle(txt)) return }
+        else if(++wrong===1) say('זה קוד אחר, לא של האולם. כוונו אל הקוד מהמסך של האולם.','err');
+      }
     }
-    if(++tries===40) $('err').textContent='עדיין מחפשים קוד. קרבו את הטלפון למסך, החזיקו יציב, או לחצו "צילום הקוד עם המצלמה".';
-    setTimeout(tick,150);
+    if(++tries===60 && !txt) say(window.jsQR||bd ? 'עדיין מחפשים קוד. קרבו או התרחקו קצת, והחזיקו יציב.' : 'הקורא לא נטען. בדקו חיבור לאינטרנט ורעננו את הדף.','err');
+    setTimeout(tick,120);
   })();
 }
-$('bScan').onclick=startCam;
-/* גיבוי שעובד בכל טלפון: מצלמים את הקוד בתמונה, והאפליקציה קוראת אותו */
-$('bShot').onclick=()=>$('shot').click();
-$('shot').onchange=async e=>{
-  const f=e.target.files[0]; if(!f) return; $('err').textContent='קוראים את הקוד…';
-  try{
-    const bmp=await createImageBitmap(f); let txt=null;
-    if('BarcodeDetector' in window){ const r=await new BarcodeDetector({formats:['qr_code']}).detect(bmp); if(r.length) txt=r[0].rawValue }
-    if(!txt && window.jsQR){ const sc=Math.min(1,1400/Math.max(bmp.width,bmp.height)), cv=document.createElement('canvas'); cv.width=Math.round(bmp.width*sc); cv.height=Math.round(bmp.height*sc); const cx=cv.getContext('2d'); cx.drawImage(bmp,0,0,cv.width,cv.height); const d=cx.getImageData(0,0,cv.width,cv.height); const r=jsQR(d.data,d.width,d.height); if(r) txt=r.data }
-    if(txt){ $('err').textContent=''; handle(txt) } else $('err').textContent='לא נמצא קוד בתמונה. נסו לצלם שוב, קרוב יותר ובלי השתקפות.';
-  }catch(x){ $('err').textContent='לא הצלחנו לקרוא את התמונה.' }
-  e.target.value='';
-};
-$('bPaste').onclick=()=>{ $('paste').classList.toggle('on'); $('pin').focus() };
+$('bScan').onclick=startCam;$('bPaste').onclick=()=>{ $('paste').classList.toggle('on'); $('pin').focus() };
 $('pin').addEventListener('input',e=>{ if(/o=/.test(e.target.value)) handle(e.target.value) });
 $('bDemo').onclick=()=>handle(Offer.phoneLink(''));
+if(/[?&]demo/.test(location.search)) $('bDemo').hidden=false;
 
 /* דמו: מה האולם עושה */
 $('dm').onclick=()=>$('sh').classList.add('on');

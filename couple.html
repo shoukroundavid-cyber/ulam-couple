@@ -75,7 +75,8 @@ h1{margin:0;font:300 2.2rem/1.15 var(--serif);text-wrap:balance}
 <button id="dm" hidden>דמו</button>
 <div id="sh"><div class="box">
   <h3>מצב דמו</h3><p>כך האולם משנה את המצב אצל הזוג. בגרסה אמיתית זה קורה אוטומטית משרת.</p>
-  <button class="btn" id="dClose">האולם מסמן: הזוג סגרו</button>
+  <button class="btn" id="dNew">סריקת קוד חדש (חשבון אחר)</button>
+  <button class="btn s" id="dClose">האולם מסמן: הזוג סגרו</button>
   <button class="btn s" id="dBack">חזרה למצב הצעה</button>
   <button class="btn s" id="dReset">איפוס מלא, כניסה מההתחלה</button>
   <button class="btn s" id="dX">סגירה</button>
@@ -160,11 +161,14 @@ $('bDemo').onclick=()=>handle(Offer.phoneLink(''));
 
 /* דמו: מה האולם עושה */
 $('dm').onclick=()=>$('sh').classList.add('on');
+$('dNew').onclick=()=>{ $('sh').classList.remove('on'); ldel(LK); ldel(WK); CoupleSync.set('none'); mode=''; route() };
 $('dX').onclick=()=>$('sh').classList.remove('on');
 $('dClose').onclick=()=>{ $('sh').classList.remove('on'); CoupleSync.set('closed'); route() };
 $('dBack').onclick=()=>{ $('sh').classList.remove('on'); ldel(WK); CoupleSync.set('proposal'); mode=''; route() };
 $('dReset').onclick=()=>{ $('sh').classList.remove('on'); ldel(LK); ldel(WK); CoupleSync.set('none'); mode=''; route() };
 
+/* ?new בכתובת: מתחילים מסריקה, גם אם המכשיר כבר מחובר */
+(function(){ if(/[?&]new/.test(location.search)){ ldel(LK); ldel(WK); CoupleSync.set('none'); try{ history.replaceState(null,'',location.pathname+location.hash) }catch(e){} } })();
 /* פתיחה דרך QR של מצלמת הטלפון: הקישור כבר מכיל את ההצעה */
 (function(){ const h=location.hash; if(/o=/.test(h)){ handle(h); try{ history.replaceState(null,'',location.pathname) }catch(e){} } })();
 CoupleSync.on(route);

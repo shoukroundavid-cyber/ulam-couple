@@ -201,6 +201,7 @@ const durTxt = (Math.round(C.dur/60*10)/10).toString().replace('.',',');
 const optRows = Offer.OPTS.filter(o=>S0.opts[o.id]).map(o=>`<div class="opt"><div><b>${o.name}</b><small>${o.desc}</small></div>${S0.opts[o.id]==='gift'?'<span class="chip">מתנה</span>':`<span class="chip paid">${fmt(o.price)}</span>`}</div>`).join('');
 const upRows = Offer.UPS.filter(u=>S0.ups.indexOf(u.id)>=0).map(u=>`<div class="opt"><div><b>${u.name}</b><small>${u.tag}</small></div><span class="chip">מתנה</span></div>`).join('');
 
+let APPROVED=false; try{ APPROVED=localStorage.getItem('coupleApproved')==='1' }catch(e){}
 const V = {
 home:()=>`<div class="pg">
   <p class="eyebrow">ההצעה שלכם</p><h1 class="names">${NAMES}</h1><p class="sub">${WD}, ${fd(EVENT)} · עוד ${days} ימים</p>
@@ -214,7 +215,8 @@ home:()=>`<div class="pg">
       <div><span>שעות</span><b>${S0.hours.start} – ${S0.hours.end}</b></div></div></div></div>
   ${GIFTS.length?`<div class="sec"><div class="sec-h"><h2>ההטבות שלכם</h2><small>${GIFTS.length} הטבות</small></div>
     <div class="card"><div class="gl">${GIFTS.map(g=>`<div><div class="n"><b>${g.n}</b><small>${g.s}</small></div><div class="v"><s>${fmt(g.v)}</s><span class="chip">מתנה</span></div></div>`).join('')}</div></div></div>`:''}
-  <div class="btns"><button class="btn" data-act="call">דברו עם האולם</button><button class="btn s" data-act="share">שיתוף ההצעה</button></div></div>`,
+  ${APPROVED?`<div class="valid" style="margin-top:22px"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span><b style="display:block;font-weight:500">אישרתם את ההצעה</b>האולם מאשר קבלת מקדמה, ואז האפליקציה להכנת האירוע נפתחת אצלכם אוטומטית.</span></div>`:`<div class="btns"><button class="btn" data-act="approve">אישור ההצעה ושמירת התאריך</button></div>`}
+  <div class="btns" style="margin-top:${APPROVED?'14':'10'}px"><button class="btn s" data-act="call">דברו עם האולם</button><button class="btn s" data-act="share">שיתוף ההצעה</button></div></div>`,
 menu:()=>`<div class="pg"><p class="eyebrow">התפריט שלכם</p><h2 style="margin-bottom:6px">מה כל אורח מקבל</h2><p class="note" style="margin:0 0 18px">כל מה שסוכם, ומה שאפשר לראות בתפריט האולם.</p>
   ${MENU.map(c=>`<div class="acc ${open.has(c.k)?'open':''}" data-acc="${c.k}">
     <div class="acc-h"><div><b>${c.got} ${c.n}</b><small>${c.got>c.base?`<span class="chip" style="margin-left:6px">+${c.got-c.base} ${(S0.menu[c.k]||{}).mode==='paid'?'בתוספת':'מתנה'}</span>`:''}בקטלוג ${c.items.length}</small></div><span class="ar"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></div>
@@ -247,7 +249,8 @@ function render(){
 }
 function sheet(kind){
   const b=$('box');
-  if(kind==='call') b.innerHTML=`<h3>דברו עם האולם</h3><p>${CT.name}${CT.role?", "+CT.role:""}, תשמח לענות על כל שאלה על ההצעה.</p><a class="btn" style="text-align:center;text-decoration:none" href="tel:${CT.phone}">התקשרות</a><a class="btn s" style="text-align:center;text-decoration:none" href="https://wa.me/${CT.whatsapp}">וואטסאפ</a>`;
+  if(kind==='approve') b.innerHTML=`<h3>לאשר את ההצעה?</h3><p>האישור נשלח לאולם. אחרי שהאולם מאשר קבלת מקדמה של ${fmt(DEP)}, התאריך ${fd(EVENT)} נסגר והאפליקציה להכנת האירוע נפתחת אצלכם אוטומטית, עם הסבר קצר על מה יש בה.</p><button class="btn" data-act="approve-yes">כן, לאשר את ההצעה</button><button class="btn s" data-close>עוד לא</button>`;
+  else if(kind==='call') b.innerHTML=`<h3>דברו עם האולם</h3><p>${CT.name}${CT.role?", "+CT.role:""}, תשמח לענות על כל שאלה על ההצעה.</p><a class="btn" style="text-align:center;text-decoration:none" href="tel:${CT.phone}">התקשרות</a><a class="btn s" style="text-align:center;text-decoration:none" href="https://wa.me/${CT.whatsapp}">וואטסאפ</a>`;
   else b.innerHTML=`<h3>שיתוף ההצעה</h3><p>שלחו את ההצעה להורים או לבן/בת הזוג. הם יראו הכול, בלי אפשרות לשנות.</p><button class="btn" data-act="copy">העתקת קישור</button><button class="btn s" data-act="wa">שליחה בוואטסאפ</button>`;
   $('sheet').classList.add('on');
 }
@@ -257,7 +260,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-close]')){ $('sheet').classList.remove('on'); return }
   const x=e.target.closest('[data-act]'); if(!x) return;
   const k=x.dataset.act;
-  if(k==='call') sheet('call'); else if(k==='share') sheet('share');
+  if(k==='call') sheet('call'); else if(k==='share') sheet('share'); else if(k==='approve') sheet('approve');
+  else if(k==='approve-yes'){ try{ localStorage.setItem('coupleApproved','1') }catch(_){} try{ window.parent!==window&&parent.CoupleSync&&parent.CoupleSync.set('approved') }catch(_){} APPROVED=true; $('sheet').classList.remove('on'); render(); toast('ההצעה אושרה ונשלחה לאולם') }
   else if(k==='copy'){ try{navigator.clipboard.writeText(location.href)}catch(_){} $('sheet').classList.remove('on'); toast('הקישור הועתק') }
   else if(k==='wa'){ $('sheet').classList.remove('on'); toast('בדמו לא נשלחה הודעה') }
 });

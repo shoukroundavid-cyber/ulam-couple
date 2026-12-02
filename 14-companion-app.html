@@ -480,6 +480,7 @@ a.pill{text-decoration:none}
 @keyframes halo{50%{opacity:.45}}
 .tbg.nofit{opacity:.35}
 .tbg.full .tc{fill:#F1F7F3;stroke:#9cc5ad}
+.snote{margin:12px 0 0;background:#FBEDE8;color:#8a3f2f;border-radius:14px;padding:10px 14px;font-size:.84rem;line-height:1.45}
 .gact3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .gact3 button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:var(--paper);border-radius:18px;padding:12px 6px;font:500 .82rem var(--sans);color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(40,35,20,.05),0 10px 24px -16px rgba(40,35,20,.18)}
 .gact3 svg{width:22px;height:22px;fill:none;stroke:var(--accent-deep);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -783,7 +784,9 @@ function hallSub(){ const vi=VI(); const unread=myMsgs().filter(m=>!lsGet('ack_m
   if(vi&&vi.nxt) return 'התשלום הבא: '+fmt(vi.nxt.amt)+(vi.nxt.due?' עד '+fd(pdk(vi.nxt.due)):'');
   if(vi&&vi.bal<=0) return 'הכול שולם ✓ · חוזה, לו״ז ושאלות לאולם';
   return 'מה סגרנו, תשלומים, לו״ז ושאלות לאולם'+(unread?' · '+unread+' הודעות ממתינות':'') }
-function hallView(){ return `<div class="pg">${BACK}
+const syncBad=()=>{ try{ const H=(CS&&CS.health)||{}; return H.n>=2&&H.fail>H.ok }catch(e){ return false } };
+const syncNote=()=>syncBad()?'<div class="snote">⚠ אין כרגע חיבור לאולם. מה שתשלחו נשמר, וייצא לבד כשהחיבור יחזור.</div>':'';
+function hallView(){ return `<div class="pg">${BACK}${syncNote()}
   <p class="eyebrow">האולם שלכם</p><h1 class="hh1">${esc(VN)}</h1>
   ${hallPending()?hallAsks():''}${dealCard()}${contactCard()}</div>` }
 const demoPill=()=>'<div class="demopill">תצוגה לדוגמה. בגרסה המלאה זה מחובר לשירות אמיתי.</div>';
@@ -800,7 +803,7 @@ function home(){
         <div class="cdt"><span>עד החתונה</span><b>${fd(EVENT)}</b><div class="pills"><em>${wk} שבועות</em><em>${mo} חודשים</em></div></div></div>
       <div class="prog"><div class="row"><span>הושלמו ${tDone()} מתוך ${TASKS.length} משימות</span><em>${TASKS.length-tDone()} נשארו</em></div><div class="bb"><b style="--w:${Math.round(tDone()/TASKS.length*100)}%"></b></div></div>
     </div>
-    ${coachCard()}${hallPending()?hallAsks():''}
+    ${syncNote()}${coachCard()}${hallPending()?hallAsks():''}
     <div class="sec"><div class="sec-h"><h2>קיצורים</h2></div><div class="tools">
       <button class="tl2" data-go="hall"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span><span class="tx"><b>האולם שלכם</b><small>${esc(hallSub())}</small></span>${CHEV}</button>
       ${(()=>{ const n=paySum().next; if(!n) return ''; const d=daysTo(n.due); if(d>30) return ''; return `<button class="tl2" data-go="budget"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg></span><span class="tx"><b>תשלום קרוב לספק: ${fmt(n.amt)}</b><small>${esc(n.name)} · ${payWhen(n)}</small></span>${CHEV}</button>` })()}

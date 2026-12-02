@@ -100,6 +100,7 @@ button[disabled],.btn[disabled]{opacity:.45;cursor:not-allowed}
   <button class="lnk" id="bPaste">יש לי קישור במקום</button>
   <div class="paste" id="paste"><input id="pin" placeholder="הדביקו כאן את הקישור שקיבלתם" inputmode="url" autocomplete="off"></div>
   <button class="lnk" id="bCode">יש לי קוד הפעלה מהאולם</button>
+  <button class="lnk" data-rec>התנתקתם? התחברות עם שם וטלפון</button>
   <p class="hint" id="hint">כדי שהאפליקציה תהיה תמיד במסך הבית: בספארי לחצו על כפתור השיתוף ואז "הוסף למסך הבית". ב-Chrome: שלוש הנקודות ואז "הוסף למסך הבית".</p>
   <button class="lnk" id="bDemo" hidden>הדמיה: סרקתי את הקוד</button>
 </section>
@@ -110,7 +111,18 @@ button[disabled],.btn[disabled]{opacity:.45;cursor:not-allowed}
   <div class="paste on"><input id="code" placeholder="xxxx-xxxx" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" style="text-align:center;font:500 1.6rem var(--sans);letter-spacing:.12em"></div>
   <div class="st" id="cerr"></div>
   <button class="btn" id="bAct">הפעלה</button>
+  <button class="lnk" data-rec>התנתקתם? התחברות עם שם וטלפון</button>
   <button class="lnk" id="bBack">חזרה</button>
+</section>
+<section class="scr" id="recScr">
+  <img class="logo" src="icon-192.png" alt="">
+  <h1>התחברות מחדש</h1>
+  <p class="lead">החלפתם טלפון או שהאפליקציה התנתקה? הקלידו את השם והטלפון שמסרתם לאולם, ונחזיר אתכם בדיוק לאן שהייתם.</p>
+  <div class="paste on"><input id="rName" placeholder="השמות שלכם, למשל: נועה ואורי" autocomplete="name" aria-label="שמות" style="direction:rtl;text-align:right"></div>
+  <div class="paste on" style="margin-top:10px"><input id="rPhone" placeholder="מספר טלפון" inputmode="tel" autocomplete="tel" aria-label="טלפון" style="text-align:center"></div>
+  <div class="st" id="rerr"></div>
+  <button class="btn" id="bRec">התחברות</button>
+  <button class="lnk" id="bRecBack">חזרה</button>
 </section>
 
 <!-- האפליקציה -->
@@ -217,6 +229,27 @@ async function activateCode(){
   }catch(e){ cs('אין חיבור לאינטרנט. נסו שוב.','err'); b.disabled=false }
 }
 $('bAct').onclick=activateCode;
+/* התחברות מחדש עם שם וטלפון */
+const rs=(m,cl)=>say(m,cl,'rerr');
+document.addEventListener('click',e=>{ if(e.target.closest('[data-rec]')){ rs(''); $('bRec').disabled=false; showOnly('recScr'); setTimeout(()=>$('rName').focus(),50) } });
+$('bRecBack').onclick=()=>{ if(mode==='scan') showOnly('scan'); else showOnly('') };
+async function reconnect(){
+  const nm=$('rName').value.trim(), ph=$('rPhone').value;
+  if(nm.length<2){ rs('כתבו את השם שמסרתם לאולם.','err'); $('rName').focus(); return }
+  if(CoupleSync.normPhone(ph).length<9){ rs('מספר הטלפון לא שלם.','err'); $('rPhone').focus(); return }
+  const b=$('bRec'); b.disabled=true; rs('מחפשים אתכם…');
+  try{
+    const tp=await CoupleSync.recTopic(ph); if(!tp){ rs('הדפדפן הזה לא תומך בחיבור מחדש. נסו בדפדפן אחר, או בקשו קוד מהאולם.','err'); b.disabled=false; return }
+    let m=null; for(let i=0;i<3&&!m;i++){ if(i) await new Promise(r=>setTimeout(r,1500)); const ms=await CoupleSync.fetchMsgs(tp); m=ms.filter(x=>x.from==='venue'&&x.rec&&x.cid&&x.pack).pop() }
+    if(!m){ rs('לא מצאנו חיבור למספר הזה. בדקו שזה המספר שמסרתם לאולם, או בקשו מהאולם קוד הפעלה.','err'); b.disabled=false; return }
+    if(!CoupleSync.namesMatch(nm,m.names)){ rs('השם לא תואם למספר הטלפון. כתבו את השם כמו שמסרתם לאולם.','err'); b.disabled=false; return }
+    rs('מצאנו אתכם ✓','ok'); mode='';
+    if(link(m.pack,m.cid)){ if(m.s==='approved'){ lset('coupleApproved','1'); CoupleSync.setLocal('approved') } if(m.s==='closed'){ CoupleSync.setLocal('closed'); CoupleSync.pub(m.cid,{ack:'closed',from:'couple'}) } }
+    else b.disabled=false;
+  }catch(e){ rs('אין חיבור לאינטרנט. נסו שוב.','err'); b.disabled=false }
+}
+$('bRec').onclick=reconnect;
+$('rPhone').addEventListener('keydown',e=>{ if(e.key==='Enter') reconnect() });
 $('code').addEventListener('keydown',e=>{ if(e.key==='Enter') activateCode() });$('bDemo').onclick=()=>handle(Offer.phoneLink(''));
 if(/[?&]demo/.test(location.search)) $('bDemo').hidden=false;
 

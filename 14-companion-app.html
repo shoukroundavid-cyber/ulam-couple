@@ -360,8 +360,9 @@ main.chatmode{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .cmpt th.nm{color:var(--ink);font:400 .98rem var(--serif);border-top:0}
 .sbtn:disabled{cursor:default}
 /* כלים: חוזים, אורחים, הושבה */
-.back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--accent-deep);font:500 .88rem var(--sans);cursor:pointer;padding:2px 0;margin-bottom:10px}
-.back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--paper);color:var(--accent-deep);font:500 .98rem var(--sans);cursor:pointer;padding:9px 16px 9px 13px;min-height:42px;border-radius:999px;margin-bottom:12px;box-shadow:0 1px 2px rgba(40,35,20,.06),0 6px 16px -10px rgba(40,35,20,.25)}
+.back:active{transform:scale(.97)}
+.back svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tools{display:grid;gap:10px}
 .tl2{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:16px 18px;cursor:pointer;transition:.25s;text-align:right;width:100%;font-family:inherit;color:inherit}
 .tl2:hover{border-color:var(--accent)}
@@ -467,7 +468,31 @@ a.pill{text-decoration:none}
 .invp{display:block;max-width:100%;max-height:150px;margin:0 auto 8px;border-radius:12px;border:1px solid var(--line)}
 .hall{position:relative;margin-top:12px;border:1px solid var(--line);border-radius:24px;background:#FBF8F2;overflow:hidden;touch-action:none;height:min(58vh,430px)}
 #hallsvg{width:100%;height:100%;display:block;cursor:grab;user-select:none}
-.floor{fill:#fff;stroke:var(--line);stroke-width:.6}
+.floor{fill:#FFFDF9;stroke:#D9CFBE;stroke-width:1}
+.el.stage rect{fill:var(--night);stroke:none}.el.stage text{fill:#fff;font-weight:500;letter-spacing:0}
+.el.dance rect{stroke:#D8C9AE;stroke-width:.4}.el.dance text{fill:#8a7350}
+.el.bar rect{fill:#EFE3D0;stroke:#D8C9AE;stroke-width:.4}.el.bar text{fill:#8a7350}
+.el.door rect{fill:#fff;stroke:#D9CFBE;stroke-width:.4;stroke-dasharray:1 .8}.el.door text{fill:var(--muted);font-size:2.6px}
+.door-ar{fill:#B9A98E}
+.ch{stroke-width:.35}.ch.se{fill:#fff;stroke:#CFC6B6}.ch.sa{fill:var(--ga);stroke:#fff}.ch.sb{fill:var(--gb);stroke:#fff}
+.tlb{font:500 1.9px 'Heebo',sans-serif;text-anchor:middle;fill:#46687F}
+.tbg .halo{fill:rgba(94,136,163,.10);stroke:var(--accent);stroke-width:.35;stroke-dasharray:1.2 .8;animation:halo 1.4s ease-in-out infinite}
+@keyframes halo{50%{opacity:.45}}
+.tbg.nofit{opacity:.35}
+.tbg.full .tc{fill:#F1F7F3;stroke:#9cc5ad}
+.sstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sstat>div{background:var(--paper);border-radius:18px;padding:12px 12px 10px;box-shadow:0 1px 2px rgba(40,35,20,.05),0 10px 24px -16px rgba(40,35,20,.18)}
+.sstat b{display:block;font:300 1.7rem/1 var(--serif);color:var(--ink)}.sstat b small{font:400 .8rem var(--sans);color:var(--muted);margin-inline-start:2px}
+.sstat span{display:block;margin-top:5px;font-size:.76rem;color:var(--muted)}
+.stools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.stools .pill.okp{border-color:#2f7a52;color:#2f7a52}
+.trh{display:flex;justify-content:space-between;align-items:center;gap:8px}.trh small{margin:0}
+.lnk2{border:0;background:none;color:var(--accent-deep);font:500 .8rem var(--sans);text-decoration:underline;cursor:pointer;flex:none}
+.trf{display:flex;gap:8px;margin:8px 0 10px}.trf input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:300 .88rem var(--sans);background:var(--cream);outline:0}
+.seg3{display:flex;background:var(--sand);border-radius:999px;padding:3px}.seg3 button{border:0;background:none;border-radius:999px;padding:5px 11px;font:500 .78rem var(--sans);color:var(--muted);cursor:pointer}.seg3 button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px rgba(40,35,20,.12)}
+.tsh{display:flex;align-items:center;gap:14px;margin-bottom:6px}.tsh h3{margin:0 0 2px}
+.tmini{width:78px;height:78px;flex:none}.tmini .tc{fill:#fff;stroke:#d8d1c3;stroke-width:.6}.tnum2{font:500 8px 'Frank Ruhl Libre',serif;text-anchor:middle;fill:#23262B}
+.tray{border:0;box-shadow:0 1px 2px rgba(40,35,20,.05),0 10px 28px -16px rgba(40,35,20,.18)}
+.hall{border:0;background:#F4EFE6;box-shadow:inset 0 0 0 1px rgba(40,35,20,.04)}
 .el rect{fill:var(--accent-soft);stroke:#b9cfdc;stroke-width:.4}
 .el text{font:400 3.2px 'Heebo',sans-serif;fill:#46687F;text-anchor:middle}
 .el.dance rect{fill:#F3EDE0;stroke:#dccfae}
@@ -737,7 +762,7 @@ function hallSub(){ const vi=VI(); const unread=myMsgs().filter(m=>!lsGet('ack_m
   if(vi&&vi.nxt) return 'התשלום הבא: '+fmt(vi.nxt.amt)+(vi.nxt.due?' עד '+fd(pdk(vi.nxt.due)):'');
   if(vi&&vi.bal<=0) return 'הכול שולם ✓ · חוזה, לו״ז ושאלות לאולם';
   return 'מה סגרנו, תשלומים, לו״ז ושאלות לאולם'+(unread?' · '+unread+' הודעות ממתינות':'') }
-function hallView(){ return `<div class="pg"><button class="bk" data-go="home">‹ חזרה לבית</button>
+function hallView(){ return `<div class="pg">${BACK}
   <p class="eyebrow">האולם שלכם</p><h1 class="hh1">${esc(VN)}</h1>
   ${hallPending()?hallAsks():''}${dealCard()}${contactCard()}</div>` }
 const demoPill=()=>'<div class="demopill">תצוגה לדוגמה. בגרסה המלאה זה מחובר לשירות אמיתי.</div>';
@@ -944,32 +969,56 @@ function finalSheet(){ const yes=GUESTS.filter(g=>g.status==='yes'), by={}; yes.
   openSheet(`<h3>מספר סופי לאולם</h3><p class="lead">זה מה שיישלח ל${esc(VN)}. תוכלו לעדכן שוב אחרי כל שינוי.</p><div class="kv"><div><span>מגיעים</span><b>${yesPeople()} אנשים</b></div><div><span>צד החתן</span><b>${yesSide('a')}</b></div><div><span>צד הכלה</span><b>${yesSide('b')}</b></div>${Object.keys(by).map(k=>`<div><span>ארוחה ${MEALS[k]}</span><b>${by[k]}</b></div>`).join('')}</div>
     <button class="sbtn" data-fdo>שליחה לאולם</button><button class="sbtn s" data-close>ביטול</button>`) }
 /* --- הושבה: סקיצת האולם ב-2D (המיקומים מוגדרים ב-venue.config.js) --- */
-const DEF_LAYOUT = (()=>{ const tb=[]; for(let r=0;r<4;r++) for(let c=0;c<3;c++) tb.push([28+c*24,62+r*20]); return {w:100,h:140,stage:{x:25,y:4,w:50,h:10,label:'במה'},dance:{x:28,y:20,w:44,h:30,label:'רחבת ריקודים'},bar:{x:4,y:58,w:12,h:42,label:'בר'},entrance:{x:38,y:133,w:24,h:5,label:'כניסה'},tables:tb} })();
+const DEF_LAYOUT = (()=>{ const tb=[]; for(let r=0;r<4;r++) for(let c=0;c<3;c++) tb.push([28+c*24,61+r*21.5]); return {w:100,h:146,stage:{x:25,y:4,w:50,h:10,label:'במה'},dance:{x:28,y:20,w:44,h:28,label:'רחבת ריקודים'},bar:{x:4,y:58,w:12,h:42,label:'בר'},entrance:{x:38,y:139,w:24,h:5,label:'כניסה'},tables:tb} })();
 const SEATCFG = Object.assign({tables:12,seats:10}, Offer.V.seating||{});
 const LAY = Object.assign({}, DEF_LAYOUT, (Offer.V.seating||{}).layout||{});
 const SEAT = {tables:(LAY.tables||[]).length||SEATCFG.tables, seats:SEATCFG.seats};
-const TR = 7.2;
+const TR = 6.6, CHR = 1.2, CHD = 2.45; /* רדיוס שולחן, רדיוס כיסא, מרחק כיסא מהשולחן */
 let selG=null, drag=null; const Z={k:1,x:0,y:0};
 const tAt = i => GUESTS.filter(g=>g.status==='yes'&&g.table===i);
 const used = i => tAt(i).reduce((a,g)=>a+g.n,0);
 const usedSide = (i,s) => tAt(i).filter(g=>sideOf(g)===s).reduce((a,g)=>a+g.n,0);
 const seated = () => GUESTS.filter(g=>g.status==='yes'&&g.table!=null).reduce((a,g)=>a+g.n,0);
 function chip(g,cls){ return `<div class="gc ${cls||''} ${selG===g.id?'sel':''} sd-${sideOf(g)}" data-gc="${g.id}"><b>${esc(g.name)}</b><i>${g.n}</i></div>` }
-function tableSvg(i){ const [x,y]=LAY.tables[i]; const u=used(i), ua=usedSide(i,'a'), ub=usedSide(i,'b'), S=SEAT.seats, R=TR+2.4, C=2*Math.PI*R, la=Math.min(1,ua/S)*C, lb=Math.min(1-ua/S,ub/S)*C;
-  const full=u>=S;
-  return `<g class="tbg ${full?'full':''}" data-tbl="${i}" transform="translate(${x} ${y})"><circle r="${R}" class="ring0"/><circle r="${R}" class="ra" stroke-dasharray="${la.toFixed(2)} ${(C-la).toFixed(2)}" transform="rotate(-90)"/><circle r="${R}" class="rb" stroke-dasharray="${lb.toFixed(2)} ${(C-lb).toFixed(2)}" stroke-dashoffset="${(-la).toFixed(2)}" transform="rotate(-90)"/><circle r="${TR}" class="tc"/><text y="-.6" class="tnum">${i+1}</text><text y="3.4" class="tcnt">${u}/${S}</text></g>` }
-function hallSvg(){ const L=LAY, r=(e,c)=>e?`<g class="el ${c}"><rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="1.5"/><text x="${e.x+e.w/2}" y="${e.y+e.h/2+1.2}">${esc(e.label||'')}</text></g>`:'';
-  return `<svg id="hallsvg" viewBox="0 0 ${L.w} ${L.h}" preserveAspectRatio="xMidYMid meet"><g id="pz" transform="translate(${Z.x} ${Z.y}) scale(${Z.k})"><rect x="1" y="1" width="${L.w-2}" height="${L.h-2}" rx="4" class="floor"/>${r(L.stage,'stage')}${r(L.dance,'dance')}${r(L.bar,'bar')}${r(L.entrance,'door')}${L.tables.map((_,i)=>tableSvg(i)).join('')}</g></svg>` }
+/* שם קצר לשולחן: לפי הקבוצה הגדולה שיושבת בו */
+function tableLabel(i){ const ps=tAt(i).slice().sort((a,b)=>b.n-a.n); if(!ps.length) return ''; let s=ps[0].name.replace(/^משפחת\s+/,'מש׳ '); return s.length>9?s.slice(0,8)+'…':s }
+const freeAt = i => SEAT.seats-used(i);
+function tableSvg(i){ const [x,y]=LAY.tables[i]; const u=used(i), ua=usedSide(i,'a'), ub=usedSide(i,'b'), S=SEAT.seats, full=u>=S;
+  const g=selG!=null?GUESTS.find(z=>z.id===selG):null, fit=g?(u-(g.table===i?g.n:0)+g.n<=S):null;
+  let ch=''; for(let k=0;k<S;k++){ const a=-Math.PI/2+k*2*Math.PI/S, d=TR+CHD, cx=d*Math.cos(a), cy=d*Math.sin(a); ch+=`<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${CHR}" class="ch ${k<ua?'sa':k<ua+ub?'sb':'se'}"/>` }
+  const lb=tableLabel(i);
+  return `<g class="tbg ${full?'full':''} ${fit===true?'fit':fit===false?'nofit':''}" data-tbl="${i}" transform="translate(${x} ${y})">${fit===true?`<circle r="${TR+CHD+CHR+.55}" class="halo"/>`:''}${ch}<circle r="${TR}" class="tc"/><text y="${lb?-1.3:.4}" class="tnum">${i+1}</text>${lb?`<text y="1.7" class="tlb">${esc(lb)}</text>`:''}<text y="${lb?4.3:3.7}" class="tcnt">${full?'מלא ✓':u+'/'+S}</text></g>` }
+function hallSvg(){ const L=LAY, r=(e,c)=>e?`<g class="el ${c}"><rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="${c==='stage'?2:1.6}"${c==='dance'?' fill="url(#parq)"':''}/><text x="${e.x+e.w/2}" y="${e.y+e.h/2+1.1}">${esc(e.label||'')}</text></g>`:'';
+  const dr=L.entrance?`<path class="door-ar" d="M${L.entrance.x+L.entrance.w/2} ${L.entrance.y-1.2} l-1.6 2 h3.2z"/>`:'';
+  return `<svg id="hallsvg" viewBox="0 0 ${L.w} ${L.h}" preserveAspectRatio="xMidYMid meet">
+   <defs><pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#EEE8DD" stroke-width=".2"/></pattern>
+    <pattern id="parq" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#F3EBDD"/><rect width="3" height="3" fill="#EADFCB"/><rect x="3" y="3" width="3" height="3" fill="#EADFCB"/></pattern>
+    <filter id="tsh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy=".5" stdDeviation=".7" flood-color="#14263d" flood-opacity=".18"/></filter></defs>
+   <g id="pz" transform="translate(${Z.x} ${Z.y}) scale(${Z.k})"><rect x="1" y="1" width="${L.w-2}" height="${L.h-2}" rx="3" class="floor"/><rect x="1" y="1" width="${L.w-2}" height="${L.h-2}" rx="3" fill="url(#grid)"/>${r(L.stage,'stage')}${r(L.dance,'dance')}${r(L.bar,'bar')}${r(L.entrance,'door')}${dr}<g filter="url(#tsh)">${L.tables.map((_,i)=>tableSvg(i)).join('')}</g></g></svg>` }
 function seatingView(){
-  const un=GUESTS.filter(g=>g.status==='yes'&&g.table==null), yes=yesPeople();
-  return `<div class="pg">${BACKR}<div class="thd"><div><p class="eyebrow">הושבה</p><h1>סקיצת<br>האולם</h1></div><button class="addb" data-gauto aria-label="הושבה אוטומטית"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/></svg></button></div>
-    <div class="tsum"><div class="row"><span>הושבו <b>${seated()}</b> מתוך ${yes}</span><span>${yes-seated()} ממתינים</span></div><div class="bb"><b style="width:${yes?Math.round(seated()/yes*100):0}%"></b></div></div>
-    <div class="tray" data-tray><small>${un.length?'גררו אורח לשולחן בסקיצה, או הקישו עליו ואז על שולחן':'כולם הושבו'}</small><div class="chips2">${un.map(g=>chip(g)).join('')}</div></div>
+  const un=GUESTS.filter(g=>g.status==='yes'&&g.table==null), yes=yesPeople(), sd=seated(), fullN=LAY.tables.filter((_,i)=>freeAt(i)<=0).length, free=LAY.tables.reduce((a,_,i)=>a+Math.max(0,freeAt(i)),0);
+  const q=(seatQ||'').trim(), list=un.filter(g=>(seatSide==='all'||sideOf(g)===seatSide)&&(!q||g.name.indexOf(q)>=0)).sort((a,b)=>b.n-a.n);
+  const sel=selG!=null?GUESTS.find(z=>z.id===selG):null, sentOk=lsGet('ack_seating');
+  return `<div class="pg">${BACKR}<div class="thd"><div><p class="eyebrow">הושבה</p><h1>סידור<br>השולחנות</h1></div></div>
+    <div class="sstat"><div><b>${sd}<small>/${yes}</small></b><span>הושבו</span></div><div><b>${fullN}<small>/${SEAT.tables}</small></b><span>שולחנות מלאים</span></div><div><b>${free}</b><span>מקומות פנויים</span></div></div>
+    <div class="bb" style="margin-top:10px"><b style="width:${yes?Math.round(sd/yes*100):0}%"></b></div>
+    <div class="stools"><button class="pill" data-gauto>✦ הושבה אוטומטית</button><button class="pill" data-gclear>ניקוי</button><button class="pill ${sentOk?'okp':''}" data-gsend>${SEAT_SENT()?(sentOk?'נשלח לאולם ✓':'נשלח, ממתין לאולם'):'שליחה לאולם'}</button></div>
+    <div class="tray" data-tray><div class="trh"><small>${un.length?(sel?'בחרתם את <b>'+esc(sel.name)+'</b> ('+sel.n+'). הקישו על שולחן מסומן':'ממתינים להושבה: '+un.reduce((a,g)=>a+g.n,0)+' אורחים. גררו לשולחן, או הקישו על אורח ואז על שולחן'):'כולם הושבו ✓'}</small>${sel?'<button class="lnk2" data-gc="'+sel.id+'">ביטול</button>':''}</div>
+     ${un.length>6?`<div class="trf"><input id="seatQ" value="${esc(q)}" placeholder="חיפוש אורח" autocomplete="off"><div class="seg3">${[['all','הכול'],['a','חתן'],['b','כלה']].map(s=>`<button class="${seatSide===s[0]?'on':''}" data-sside="${s[0]}">${s[1]}</button>`).join('')}</div></div>`:''}
+     <div class="chips2">${list.map(g=>chip(g)).join('')||(un.length?'<small>אין תוצאות</small>':'')}</div></div>
     <div class="hall" id="hall">${hallSvg()}<div class="zb"><button data-zoom="in" aria-label="הגדלה">+</button><button data-zoom="out" aria-label="הקטנה">−</button><button data-zoom="reset" aria-label="איפוס">⟲</button></div></div>
-    <div class="leg"><span><i class="a"></i>צד החתן</span><span><i class="b"></i>צד הכלה</span><span><i class="e"></i>מקום פנוי</span><small>הקישו על שולחן לפרטים</small></div></div>`;
+    <div class="leg"><span><i class="a"></i>צד החתן</span><span><i class="b"></i>צד הכלה</span><span><i class="e"></i>כיסא פנוי</span><small>הקישו על שולחן לפרטים</small></div></div>`;
 }
-function tableSheet(i){ const ps=tAt(i);
-  openSheet(`<h3>שולחן ${i+1}</h3><p class="lead">${used(i)} מתוך ${SEAT.seats} מקומות</p>${ps.length?ps.map(g=>`<div class="sr"><span class="gc ${'sd-'+sideOf(g)}" style="cursor:default"><b>${esc(g.name)}</b><i>${g.n}</i></span><button class="pill" data-gout="${g.id}">הסרה</button></div>`).join(''):'<div class="empty2">אין עדיין אורחים בשולחן הזה. גררו אורח אליו או הקישו עליו ואז על השולחן.</div>'}<button class="sbtn s" data-close style="margin-top:10px">סגירה</button>`) }
+let seatQ='', seatSide='all';
+const SEAT_SENT=()=>!!lsGet('seatSent');
+/* חלון שולחן: מי יושב, כמה פנוי, והוספה מהירה של מי שעוד לא הושב */
+function tableSheet(i){ const ps=tAt(i), fr=freeAt(i), S=SEAT.seats, u=used(i), cand=GUESTS.filter(g=>g.status==='yes'&&g.table==null&&g.n<=fr).sort((a,b)=>b.n-a.n);
+  const ua=usedSide(i,'a'), ub=usedSide(i,'b'); let ch=''; for(let k=0;k<S;k++){ const a=-Math.PI/2+k*2*Math.PI/S; ch+=`<circle cx="${(13*Math.cos(a)).toFixed(2)}" cy="${(13*Math.sin(a)).toFixed(2)}" r="2.6" class="ch ${k<ua?'sa':k<ua+ub?'sb':'se'}"/>` }
+  openSheet(`<div class="tsh"><svg viewBox="-18 -18 36 36" class="tmini">${ch}<circle r="9.5" class="tc"/><text y="1.6" class="tnum2">${i+1}</text></svg><div><h3>שולחן ${i+1}</h3><p class="lead" style="margin:0">${u} מתוך ${S} מקומות · ${fr>0?fr+' פנויים':'מלא'}</p></div></div>
+   <div class="slist">${ps.length?ps.map(g=>`<div class="sr"><span class="gc ${'sd-'+sideOf(g)}" style="cursor:default"><b>${esc(g.name)}</b><i>${g.n}</i></span><button class="pill" data-gout="${g.id}">הסרה</button></div>`).join(''):'<div class="empty2">עוד אין אורחים בשולחן הזה.</div>'}</div>
+   ${fr>0&&cand.length?`<p class="pyh" style="margin-top:14px">הוספה לשולחן (נכנסים ב-${fr} המקומות הפנויים)</p><div class="chips2">${cand.slice(0,14).map(g=>`<button class="gc sd-${sideOf(g)}" style="cursor:pointer" data-tadd="${g.id}|${i}"><b>${esc(g.name)}</b><i>${g.n}</i></button>`).join('')}</div>`:''}
+   <div style="display:flex;gap:8px;margin-top:14px">${ps.length?`<button class="sbtn s" style="margin:0" data-tclear="${i}">ריקון השולחן</button>`:''}<button class="sbtn s" style="margin:0" data-close>סגירה</button></div>`) }
+function seatPack(){ return LAY.tables.map((_,i)=>[i+1,used(i),tableLabel(i)]).filter(x=>x[1]>0) }
 function assign(id,i){ const g=GUESTS.find(x=>x.id===id); if(!g) return; if(i!=null){ const rest=used(i)-(g.table===i?g.n:0); if(rest+g.n>SEAT.seats){ toast('אין מספיק מקום בשולחן '+(i+1)); return } } g.table=i; selG=null; saveState(); refreshSeating() }
 function autoSeat(){ GUESTS.forEach(g=>{ if(g.status==='yes') g.table=null });
   const og=['fam','fr','wk']; const list=GUESTS.filter(g=>g.status==='yes').sort((a,b)=>(sideOf(a)>sideOf(b)?1:-1)||og.indexOf(a.group)-og.indexOf(b.group)||b.n-a.n);
@@ -1020,8 +1069,16 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-isend]')){ sendSheet(); return }
   const ish=e.target.closest('[data-ishare]'); if(ish){ const g=GUESTS.find(x=>x.id===+ish.dataset.ishare); const t=`היי ${g.name}, אנחנו ${nameA} ו${nameB} ומתחתנים ב-${fd(EVENT)} ב${VN}! נשמח שתאשרו הגעה כאן: [קישור לאישור הגעה]`; try{ navigator.share({files:[invFile],text:t}).catch(()=>{}) }catch(_){ } return }
   if(e.target.closest('[data-gfinal]')){ finalSheet(); return }
-  if(e.target.closest('[data-fdo]')){ FINAL.sent=1; FINAL.when=Date.now(); FINAL.people=yesPeople(); saveState(); closeSheet(); refreshTool(); toast('✓ נשלח ל'+VN+': '+FINAL.people+' אנשים'); return }
+  if(e.target.closest('[data-fdo]')){ FINAL.sent=1; FINAL.when=Date.now(); FINAL.people=yesPeople(); lsSet('coupleFinalN',String(FINAL.people)); try{ localStorage.removeItem('ack_final') }catch(_){} sendEvt({evt:'final',n:FINAL.people}); saveState(); closeSheet(); refreshTool(); toast('✓ נשלח ל'+VN+': '+FINAL.people+' אנשים'); return }
   if(e.target.closest('[data-gauto]')){ autoSeat(); return }
+  if(e.target.closest('[data-gclear]')){ openSheet(`<h3>לנקות את כל ההושבה?</h3><p class="lead">כל האורחים יחזרו לרשימת הממתינים. אפשר להושיב שוב בלחיצה על "הושבה אוטומטית".</p><button class="sbtn" data-gclear2>כן, לנקות</button><button class="sbtn s" data-close>ביטול</button>`); return }
+  if(e.target.closest('[data-gclear2]')){ GUESTS.forEach(g=>g.table=null); selG=null; saveState(); closeSheet(); refreshSeating(); toast('ההושבה נוקתה'); return }
+  const ta=e.target.closest('[data-tadd]'); if(ta){ const [gid,ti]=ta.dataset.tadd.split('|'); assign(+gid,+ti); tableSheet(+ti); return }
+  const tcl=e.target.closest('[data-tclear]'); if(tcl){ const i=+tcl.dataset.tclear; tAt(i).forEach(g=>g.table=null); saveState(); closeSheet(); refreshSeating(); return }
+  const ss=e.target.closest('[data-sside]'); if(ss){ seatSide=ss.dataset.sside; refreshSeating(); return }
+  if(e.target.closest('[data-gsend]')){ const un=GUESTS.filter(g=>g.status==='yes'&&g.table==null).reduce((a,g)=>a+g.n,0);
+    openSheet(`<h3>לשלוח את ההושבה ל${esc(VN)}?</h3><p class="lead">האולם יקבל את מספר האורחים בכל שולחן, כדי להכין את הסידור. ${un?'<b>שימו לב:</b> '+un+' אורחים עוד לא הושבו.':'כל האורחים הושבו ✓'}</p><div class="kv"><div><span>שולחנות בשימוש</span><b>${seatPack().length}</b></div><div><span>אורחים שהושבו</span><b>${seated()}</b></div></div><button class="sbtn" data-gsend2>שליחה לאולם</button><button class="sbtn s" data-close>ביטול</button>`); return }
+  if(e.target.closest('[data-gsend2]')){ try{ localStorage.removeItem('ack_seating') }catch(_){} lsSet('seatSent',String(Date.now())); sendEvt({evt:'seating',t:seatPack(),seated:seated(),yes:yesPeople()}); closeSheet(); refreshSeating(); toast('ההושבה נשלחה לאולם'); return }
   const go2=e.target.closest('[data-gout]'); if(go2){ const g=GUESTS.find(x=>x.id===+go2.dataset.gout); g.table=null; saveState(); closeSheet(); refreshSeating(); return }
   const gc=e.target.closest('[data-gc]'); if(gc){ const id=+gc.dataset.gc; selG=selG===id?null:id; refreshSeating(); return }
   const tb=e.target.closest('[data-tbl]'); if(tb){ if(selG) assign(selG,+tb.dataset.tbl); else if(!(pan&&pan.moved)) tableSheet(+tb.dataset.tbl); return }
@@ -1320,7 +1377,7 @@ document.addEventListener('click',e=>{
     saveState(); closeSheet(); refreshBudget(); toast(paid?'✓ התשלום נרשם':'התשלום נוסף לרשימה'); return }
   const ak=e.target.closest('[data-ask]'); if(ak){ tab='ai'; render(); setTimeout(()=>{ S[ak.dataset.ask]() },250); return }
 });
-document.addEventListener('input',e=>{ if(e.target.id==='gift'){ GIFT=+e.target.value; saveState(); const sp=document.activeElement; const y=$('view').scrollTop; $('view').innerHTML=budgetView(); $('view').scrollTop=y; const g=$('gift'); if(g){ g.focus() } } });
+document.addEventListener('input',e=>{ if(e.target.id==='seatQ'){ seatQ=e.target.value; const p=e.target.selectionStart; refreshSeating(); const i=$('seatQ'); if(i){ i.focus(); try{ i.setSelectionRange(p,p) }catch(_){} } return } if(e.target.id==='gift'){ GIFT=+e.target.value; saveState(); const sp=document.activeElement; const y=$('view').scrollTop; $('view').innerHTML=budgetView(); $('view').scrollTop=y; const g=$('gift'); if(g){ g.focus() } } });
 
 /* ===== משימות (הדגמה: הרשימה והתאריכים נוצרים לפי התאריך שנסגר; השמירה היא בדפדפן בלבד) ===== */
 const CATS = {all:'הכול', vend:'ספקים', cloth:'בגדים', inv:'הזמנות', org:'ארגון'};
@@ -1470,11 +1527,11 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-menuok]')){ lsSet('coupleMenuOk',String(Date.now())); sendEvt({evt:'menu_ok'}); render(); toast('האישור נשלח לאולם'); return }
   if(e.target.closest('[data-finsend]')){ const n=Math.round(+($('finN')||{}).value); if(!(n>0)){ toast('כתבו כמה אורחים יגיעו'); return } lsSet('coupleFinalN',String(n)); sendEvt({evt:'final',n}); render(); toast('הכמות נשלחה לאולם'); return }
 });
-let lastAck=''; const ackSig=()=>(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_final')||'')+'|'+(lsGet('venueInfo')||'')+'|'+myMsgs().map(m=>lsGet('ack_msg_'+m.id)?1:0).join('');
+let lastAck=''; const ackSig=()=>(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_final')||'')+'|'+(lsGet('ack_seating')||'')+'|'+(lsGet('venueInfo')||'')+'|'+myMsgs().map(m=>lsGet('ack_msg_'+m.id)?1:0).join('');
 /* האולם שינה תאריך או כמות: מעדכנים את האפליקציה כולה */
 function venueDateSync(){ const vi=VI(); if(!vi||!vi.date) return false; try{ const st=Offer.state(); if(st.date!==vi.date){ const k='dsync_'+vi.date; if(sessionStorage.getItem(k)) return false; sessionStorage.setItem(k,'1'); Offer.set(s=>{ s.date=vi.date; if(vi.guests) s.guests=vi.guests }); location.reload(); return true } }catch(e){} return false }
 lastAck=ackSig(); venueDateSync();
-setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; const ae=document.activeElement; if((tab==='home'||tab==='hall')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
+setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; const ae=document.activeElement; if(tab==='seating'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshSeating(); return } if((tab==='home'||tab==='hall')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
 </script>
 </body>
 </html>

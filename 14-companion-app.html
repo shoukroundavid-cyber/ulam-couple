@@ -204,6 +204,17 @@ main.chatmode{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .tk.done .tt b{color:var(--muted);text-decoration:line-through}
 .tk .tt small{color:var(--muted);font-size:.78rem}
 .tk .ct{flex:none;font:500 .66rem var(--sans);border-radius:999px;padding:3px 9px;background:var(--accent-soft);color:var(--accent-deep)}
+.tk .dl.late{color:#a2503d;font-weight:500}.tk .dl.now{color:#9a6a1f;font-weight:500}
+.tk .ur.late{background:#a2503d}
+.tsort{margin:4px 0 0;color:var(--muted);font-size:.8rem}
+.coach{background:var(--paper,#fff);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:6px}
+.coach.late{border-color:#e3b8ab;background:linear-gradient(180deg,#fff6f3,var(--paper,#fff))}
+.coach.now{border-color:#ecd9b4}
+.coach .ch{display:flex;gap:10px;align-items:center}.coach .ch b{display:block;font-weight:500}.coach .ch small{color:var(--muted);font-size:.8rem}
+.coach .cr{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 2px;border-top:1px solid var(--line);text-align:start;font:inherit;color:inherit;cursor:pointer}
+.coach .cr .tx{flex:1;min-width:0}.coach .cr b{display:block;font-weight:500}.coach .cr small{color:var(--muted);font-size:.78rem}
+.coach .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--accent)}.coach .dot.late{background:#a2503d}.coach .dot.now{background:#d39a3a}
+.coach .cb2{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .tk .ur{flex:none;font:500 .66rem var(--sans);border-radius:999px;padding:3px 9px;background:var(--night);color:#fff}
 .tk.pulse{animation:tpulse .5s}
 @keyframes tpulse{50%{transform:scale(1.02);box-shadow:0 8px 24px rgba(94,136,163,.25)}}
@@ -252,6 +263,7 @@ main.chatmode{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .own button.on{background:var(--night);border-color:var(--night);color:#fff}
 .aibox{display:flex;gap:12px;align-items:center;border-radius:20px;padding:12px 14px;background:linear-gradient(180deg,#fff,#F2F7FA);border:1px solid var(--accent);margin:4px 0 6px}
 .aibox .cav2{flex:none;width:36px;height:36px;border-radius:50%;background:var(--night);display:grid;place-items:center}
+.coach .cav2{flex:none;width:36px;height:36px;border-radius:50%;background:var(--night);display:grid;place-items:center}.coach .cav2 svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .aibox .cav2 svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .aibox b{display:block;font:400 .95rem var(--sans)}
 .aibox small{color:var(--muted);font-size:.8rem;line-height:1.35}
@@ -647,7 +659,7 @@ function syncUp(force){ clearTimeout(upT); upT=setTimeout(()=>{ try{
   const vl=Object.keys(vclosed).filter(c=>vclosed[c]).map(c=>({k:c,c:VDEF[c]||c,n:vclosed[c],amt:vcat[c]||0})), sv=JSON.stringify(vl);
   if((force&&vl.length)||sv!==(lsGet('upV')||'[]')){ lsSet('upV',sv); sendEvt({evt:'vendors',list:vl}) }
   const inv=GUESTS.filter(g=>g.invited!==0).reduce((a,g)=>a+(g.n||1),0), no=GUESTS.filter(g=>g.status==='no').reduce((a,g)=>a+(g.n||1),0);
-  const pr={done:tDone(),tot:TASKS.length,urgent:TASKS.filter(x=>!x.done&&x.urgent).map(x=>x.n).slice(0,3),budget:Math.round(spentNow()/BUDGET*100)||0,rsvp:{inv,yes:yesPeople(),no}}, sp=JSON.stringify(pr);
+  const pr={done:tDone(),tot:TASKS.length,urgent:TASKS.filter(x=>!x.done&&x.urgent).map(x=>x.n).slice(0,3),budget:Math.round(spentNow()/BUDGET*100)||0,rsvp:{inv,yes:yesPeople(),no},late:TASKS.filter(x=>lvl(x)==='late').length}, sp=JSON.stringify(pr);
   if(force||sp!==lsGet('upP')){ lsSet('upP',sp); sendEvt({evt:'prog',p:pr}) } }catch(e){} }, force?0:2500) }
 const pushVendors=()=>syncUp();
 const VI=()=>{ try{ return JSON.parse(lsGet('venueInfo')||'null') }catch(e){ return null } };
@@ -671,13 +683,29 @@ function msgBox(M){ return `<div class="sec"><div class="sec-h"><h2>שאלה א�
    <textarea id="msgT" rows="2" maxlength="500" placeholder="למשל: אפשר להוסיף שולחן לילדים?" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;background:var(--paper,#fff);color:inherit;resize:vertical"></textarea>
    <div style="display:flex;justify-content:flex-start;margin-top:8px"><button class="btn" data-msgsend>שליחה לאולם</button></div>
    ${M.map(m=>`<div class="todo"><div><b style="white-space:pre-wrap;font-weight:400">${esc(m.t)}</b><small>${lsGet('ack_msg_'+m.id)?'נקלט אצל האולם ✓':'נשלח. ממתינים שהאולם יקלוט'}</small></div></div>`).join('')}</div></div>` }
+/* המלווה מזכיר: מה לסגור עכשיו ועד מתי */
+function coachCard(){ const o=openByUrgency(), late=o.filter(x=>lvl(x)==='late'), now=o.filter(x=>lvl(x)==='now'), top=[...late,...now].slice(0,3), nx=o[0];
+  const head=late.length?late.length+(late.length===1?' משימה באיחור':' משימות באיחור'):now.length?'השבועיים הקרובים':'אתם במסלול';
+  const sub=late.length?'כדאי לטפל בהן קודם, לפני שהספקים נתפסים':now.length?'אלה הדברים שכדאי לסגור עכשיו':nx?'המשימה הבאה: '+nx.n+' · '+dueTxt(nx):'הכול הושלם. כל הכבוד!';
+  return `<div class="sec"><div class="coach ${late.length?'late':now.length?'now':''}"><div class="ch"><span class="cav2">${SPK}</span><div><b>המלווה מזכיר: ${head}</b><small>${esc(sub)}</small></div></div>
+   ${top.map(x=>`<button class="cr" data-open="${x.id}"><span class="dot ${lvl(x)}"></span><span class="tx"><b>${esc(x.n)}</b><small>${esc(dueTxt(x))}</small></span>${CHEV}</button>`).join('')}
+   <div class="cb2"><button class="pill" data-ask="urgent">מה עושים עכשיו?</button><button class="pill" data-ask="plan">התוכנית לפי חודשים</button><button class="pill" data-ics>תזכורות ביומן בטלפון</button></div></div></div>` }
+/* קובץ יומן: כל תאריכי היעד עם התראה 3 ימים לפני ובבוקר של היום. עובד גם כשהאפליקציה סגורה */
+function icsFile(){ const z=n=>String(n).padStart(2,'0'), dt=d=>d.getFullYear()+z(d.getMonth()+1)+z(d.getDate()), now=new Date(), st=now.getUTCFullYear()+z(now.getUTCMonth()+1)+z(now.getUTCDate())+'T'+z(now.getUTCHours())+z(now.getUTCMinutes())+'00Z';
+  const clean=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,' ');
+  const ev=(uid,d,sum,desc,alarms)=>['BEGIN:VEVENT','UID:'+uid+'@ulam-app','DTSTAMP:'+st,'DTSTART:'+dt(d)+'T090000','DTEND:'+dt(d)+'T093000','SUMMARY:'+clean(sum),'DESCRIPTION:'+clean(desc)].concat(alarms.map(a=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+clean(sum),'TRIGGER:'+a,'END:VALARM'].join('\r\n'))).concat(['END:VEVENT']).join('\r\n');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ulam//companion//HE','CALSCALE:GREGORIAN','X-WR-CALNAME:החתונה שלנו'];
+  openByUrgency().forEach(x=>{ const d=dLeft(x)<0?new Date(T0D.getTime()+864e5):new Date(x.due); L.push(ev('task'+x.id+'-'+dt(EVENT),d,'חתונה: '+x.n,(x.why||x.d||'')+' · מהמלווה של '+VN,['-P3D','PT0S'])) });
+  L.push(ev('wedding-'+dt(EVENT),new Date(EVENT),'החתונה שלנו 💍',VN,['-P7D','-P1D'])); L.push('END:VCALENDAR'); return L.join('\r\n') }
+function downloadIcs(){ try{ const b=new Blob([icsFile()],{type:'text/calendar;charset=utf-8'}), u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download='wedding-reminders.ics'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(u); a.remove() },2000);
+  openSheet(`<h3>התזכורות מוכנות</h3><p class="lead">נפתח קובץ יומן עם ${openByUrgency().length} תאריכי יעד ותאריך החתונה. אשרו "הוספה ליומן", והטלפון יזכיר לכם 3 ימים לפני כל תאריך ובבוקר של היום, גם כשהאפליקציה סגורה.</p><p class="lead" style="font-size:.85rem">באייפון: "הוסף הכול". באנדרואיד: בחרו את יומן Google.</p><button class="sbtn" data-close>הבנתי</button>`) }catch(e){ toast('לא הצלחנו ליצור את קובץ היומן') } }
 const demoPill=()=>'<div class="demopill">תצוגה לדוגמה. בגרסה המלאה זה מחובר לשירות אמיתי.</div>';
 function home(){
   const wk=Math.floor(days/7), mo=Math.floor(days/30.44);
   const off=(289*(1-Math.min(1,days/365))).toFixed(1);
   const nextDue=new Date(); nextDue.setDate(nextDue.getDate()+Math.round(days*.25));
   const pct=Math.round(spentNow()/BUDGET*100);
-  let nts=TASKS.filter(x=>!x.done).sort((a,b)=>(b.urgent?1:0)-(a.urgent?1:0)||a.due-b.due).slice(0,5); if(!nts.length) nts=[{n:'הכול הושלם',d:'אין משימות פתוחות כרגע.',due:EVENT}];
+  let nts=openByUrgency().slice(0,5); if(!nts.length) nts=[{n:'הכול הושלם',d:'אין משימות פתוחות כרגע.',due:EVENT}];
   return `<div class="pg">
     <div class="hhd" id="hhd"><p class="hi" id="hi">היי ${NAMES}</p><p class="hsub" id="hsub">הכול בדרך לחתונה שלכם</p></div>
     <div class="night" style="margin-top:12px"><div class="stars">${STARS}</div>
@@ -685,10 +713,10 @@ function home(){
         <div class="cdt"><span>עד החתונה</span><b>${fd(EVENT)}</b><div class="pills"><em>${wk} שבועות</em><em>${mo} חודשים</em></div></div></div>
       <div class="prog"><div class="row"><span>הושלמו ${tDone()} מתוך ${TASKS.length} משימות</span><em>${TASKS.length-tDone()} נשארו</em></div><div class="bb"><b style="--w:${Math.round(tDone()/TASKS.length*100)}%"></b></div></div>
     </div>
-    ${hallAsks()}${dealCard()}${contactCard()}
+    ${coachCard()}${hallAsks()}${dealCard()}${contactCard()}
     <div class="sec"><div class="sec-h"><h2>המשימות הבאות</h2><small>${nts.length>1?'החליקו לעוד':''}</small></div>
-      <div class="tcar">${nts.map((n,i)=>`<div class="next"><span class="tag"><i></i>${n.urgent?'דחוף עכשיו':i===0?'המשימה הבאה':'אחר כך'}</span><h3>${esc(n.n)}</h3><p>${esc(n.d||'')}</p>
-        <div class="meta"><span>מומלץ עד <b>${n.due.toLocaleDateString('he-IL',{day:'numeric',month:'long'})}</b></span>${n.cost?`<span>טווח מחירים <b><bdi dir="ltr">${n.cost}</bdi></b></span>`:''}</div>
+      <div class="tcar">${nts.map((n,i)=>`<div class="next"><span class="tag"><i></i>${!n.id?'':lvl(n)==='late'?'באיחור':lvl(n)==='now'?'דחוף עכשיו':i===0?'המשימה הבאה':'אחר כך'}</span><h3>${esc(n.n)}</h3><p>${esc(n.d||'')}</p>
+        <div class="meta"><span>${n.id?esc(dueTxt(n)):''}</span>${n.cost?`<span>טווח מחירים <b><bdi dir="ltr">${n.cost}</bdi></b></span>`:''}</div>
         <button class="btn" data-go="ai"><svg viewBox="0 0 24 24">${IC.ai}</svg>שאלו את המלווה</button></div>`).join('')}</div></div>
     ${(()=>{ const n=paySum().next; if(!n) return ''; const d=daysTo(n.due); if(d>30) return ''; return `<div class="sec"><div class="sec-h"><h2>תשלום קרוב</h2></div><button class="tl2" data-go="budget"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg></span><span class="tx"><b>${esc(n.name)} · ${esc(n.n)}: ${fmt(n.amt)}</b><small>${payWhen(n)}</small></span>${CHEV}</button></div>` })()}
     <div class="sec"><div class="sec-h"><h2>התקציב בקצרה</h2><small>${pct}% נוצל</small></div>
@@ -724,7 +752,12 @@ function later(fn,ms){ setTimeout(()=>{ if($('msgs')) fn() },ms) }
 function reply(html,ms,after){ chatState.busy=true; const t=bot('<span class="dots"><i></i><i></i><i></i></span>'); later(()=>{ if(t) t.remove(); const b=bot(html); chatState.busy=false; if(after) after(b) },ms||1100) }
 
 const S = {
-  urgent:()=>{ me('מה דחוף עכשיו?'); reply(`הדבר הבא הוא <b>לסגור צלם</b>. התאריכים הטובים נתפסים כמה חודשים מראש, ובינתיים גם נשאר לכם מספיק תקציב לזה.${actCard('לסגור צלם',`מומלץ עד ${nextDue}`,'פתיחת המשימה','',3)}`) },
+  urgent:()=>{ me('מה דחוף עכשיו?'); const o=openByUrgency(); if(!o.length){ reply('סיימתם את כל המשימות. נשאר רק ליהנות 🎉'); return }
+    const late=o.filter(x=>lvl(x)==='late'), now=o.filter(x=>lvl(x)==='now'), top=(late.length||now.length)?[...late,...now].slice(0,3):o.slice(0,2), f=top[0];
+    const li=top.map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(dueTxt(x))+(x.why?'<br><small style="color:var(--muted)">'+esc(x.why)+'</small>':'')+'</li>').join('');
+    reply((late.length?'יש '+late.length+' דברים שעבר תאריך היעד שלהם. לפי הסדר, הכי חשוב עכשיו:':now.length?'בשבועיים הקרובים כדאי לסגור:':'אין שום דבר דחוף כרגע. הדברים הבאים בתור:')+'<ol style="margin:6px 0 0;padding-inline-start:18px">'+li+'</ol>'+(f.ai?actCard(esc(f.n),'אציג לכם את ספקי '+esc(VN)+' בתחום, עם מחירים ותקציב.','הציגו לי ספקים','מציג ספקים…',null,'vlist|'+f.ai):actCard(esc(f.n),esc(dueTxt(f)),'פתיחת המשימה','',f.id)),1200) },
+  plan:()=>{ me('מה התוכנית שלנו לפי חודשים?'); const o=openByUrgency(), g={}; o.forEach(x=>{ const k=dLeft(x)<0?'באיחור':x.due.toLocaleDateString('he-IL',{month:'long',year:'numeric'}); (g[k]=g[k]||[]).push(x) });
+    reply('הנה התוכנית עד '+fd(EVENT)+':'+Object.keys(g).map(k=>'<div style="margin-top:8px"><b>'+k+'</b><ul style="margin:2px 0 0;padding-inline-start:18px">'+g[k].map(x=>'<li>'+esc(x.n)+' <small style="color:var(--muted)">עד '+dshort(x.due)+'</small></li>').join('')+'</ul></div>').join('')+actCard('להכניס את כל התאריכים ליומן בטלפון?','הטלפון יזכיר לכם 3 ימים לפני כל תאריך, גם כשהאפליקציה סגורה.','כן, ליומן','נפתח קובץ יומן ✓',null,'ics'),1300) },
   budget:()=>{ me('כמה נשאר בתקציב?'); reply(`סגרתם את האולם ב-<b>${fmt(SPENT)}</b>, ונשארו <b>${fmt(leftNow())}</b> מתוך ${fmt(BUDGET)} (${Math.round(spentNow()/BUDGET*100)}% נוצל). עוד לא נסגרו צילום, DJ והפקה, וכדאי לשמור להם בערך ₪ 20,000 עד ₪ 30,000.`) },
   vendors:()=>S.vend('cam','צלם'),
   vend:(cat,lbl)=>{ me('מצאו לי '+lbl); const cc=((Offer.V.vendors||{}).categories||[]).find(c=>c.id===cat); const L=(cc&&cc.list)||[]; const allow=leftNow()*.15;
@@ -736,7 +769,7 @@ const S = {
   about:id=>{ const v=vFind(id); if(!v) return; me('ספרו לי על '+esc(v.name)); const f=vFit(v); reply(`<b>${esc(v.name)}</b>, ${esc(v.type||'ספק')}. ${v.lo?'טווח מחיר: <bdi dir="ltr">₪ '+(v.lo/1000)+'–'+(v.hi/1000)+'K</bdi>'+(f?', '+VFIT[f]:'')+'.':''} ${v.avail?AVT[v.avail]+'.':''}${v.incl&&v.incl.length?'<br>כולל: '+v.incl.map(esc).join(', ')+'.':''}${v.rec?'<br>'+esc(VN)+' ממליצים: '+esc(v.rec):''}${(v.avail!=='busy'&&v.lo)?actCard('לסגור את '+esc(v.name)+'?','בערך '+fmt(vMid(v))+' · יישאר בתקציב '+fmt(BUDGET-spentNow()-vMid(v)+(vcat[v.cat]||0)),'כן, לסגור','נסגר. סימנתי את המשימה והתקציב עודכן ✓',null,'vend|'+v.cat+'|'+vMid(v)+'|'+encodeURIComponent(v.name)):''}`,1200) },
   free:t=>{ me(esc(t)); reply('בגרסה המלאה אענה על כל שאלה. בדמו אפשר לנסות את הכפתורים שלמעלה, ההקלטה, או הצירוף.',900) }
 };
-const QUICK = [['מה דחוף עכשיו?','urgent'],['כמה נשאר בתקציב?','budget'],['מצאו לי צלם','vendors'],['בדקו לי חוזה','contract']];
+const QUICK = [['מה דחוף עכשיו?','urgent'],['התוכנית לפי חודשים','plan'],['כמה נשאר בתקציב?','budget'],['מצאו לי צלם','vendors'],['בדקו לי חוזה','contract']];
 
 function chatView(){
   return `<div class="chat">
@@ -754,13 +787,16 @@ function chatView(){
 }
 function initChat(){
   if(!chatState.started){ chatState.started=true;
-    bot(`היי ${esc(NAMES)}, אני המלווה של ${esc(VN)}. אני כאן לעזור לכם עם התקציב, המשימות, הספקים והחוזים, עד ${fd(EVENT)}.<br>במה נתחיל?`) }
+    bot(`היי ${esc(NAMES)}, אני המלווה של ${esc(VN)}. אני דואג שהכול יהיה מוכן בזמן עד ${fd(EVENT)}: מזכיר מה לסגור, עד מתי, ומה הכי דחוף.`);
+    const o=openByUrgency(), late=o.filter(x=>lvl(x)==='late'), now=o.filter(x=>lvl(x)==='now');
+    if(late.length||now.length){ const f=late[0]||now[0]; bot((late.length?'<b>שימו לב:</b> '+late.length+(late.length===1?' משימה עברה':' משימות עברו')+' את תאריך היעד. ':'')+'הדבר הכי דחוף עכשיו: <b>'+esc(f.n)+'</b> ('+esc(dueTxt(f))+').'+(f.why?' '+esc(f.why):'')+'<br>לחצו "מה דחוף עכשיו?" ואסדר לכם את הכול לפי הסדר.') }
+    else if(o[0]) bot('אין כרגע שום דבר דחוף. הדבר הבא: <b>'+esc(o[0].n)+'</b> ('+esc(dueTxt(o[0]))+').') }
   else restoreChat();
 }
 const keep=[];
 function restoreChat(){ const m=$('msgs'); if(!m) return; keep.forEach(n=>m.appendChild(n)); scrollEnd() }
 function stashChat(){ keep.length=0; const m=$('msgs'); if(!m) return; [...m.children].forEach(n=>keep.push(n)) }
-function applyDo(s){ const p=s.split('|'); if(p[0]==='spend'){ const prev=vcat.cam||0; vendorSpent+=+p[1]-prev; vcat.cam=+p[1]; saveState() } else if(p[0]==='vend'){ closeVendor(p[1],decodeURIComponent(p[3]||''),+p[2]) } }
+function applyDo(s){ const p=s.split('|'); if(p[0]==='ics'){ downloadIcs(); return } if(p[0]==='vlist'){ const L={cam:'צלם',dj:'DJ',fl:'פרחים',des:'עיצוב האולם',bar:'אלכוהול ובר'}; setTimeout(()=>S.vend(p[1],L[p[1]]||p[1]),300); return } if(p[0]==='spend'){ const prev=vcat.cam||0; vendorSpent+=+p[1]-prev; vcat.cam=+p[1]; saveState() } else if(p[0]==='vend'){ closeVendor(p[1],decodeURIComponent(p[3]||''),+p[2]) } }
 function sendText(){ const i=$('txt'); const t=i.value.trim(); if(!t||chatState.busy) return; i.value=''; S.free(t) }
 let recT=null;
 function toggleRec(){
@@ -1254,64 +1290,78 @@ const CATS = {all:'הכול', vend:'ספקים', cloth:'בגדים', inv:'הזמ
 const dueAt = f => { const d=new Date(); d.setDate(d.getDate()+Math.round(days*Math.min(1,f))); return d };
 const _p = String(NAMES).split(/\s+/), nameA = _p[0]||'בן/בת זוג', nameB = (_p[1]||'').replace(/^ו/,'')||'בן/בת הזוג';
 const OW = {both:'שניכם', a:nameA, b:nameB, par:'ההורים'};
+/* כל משימה: כמה ימים לפני החתונה צריך לסגור אותה (lead), ולמה. מבוסס על לוחות זמנים מקובלים בישראל */
+const BEF = n => { const x=new Date(EVENT); x.setDate(x.getDate()-n); x.setHours(10,0,0,0); return x };
 const TASKS = [
-  {id:1, n:'סגירת האולם',            c:'org',   due:dueAt(0),   done:1, d:'הושלם עם סגירת התאריך והמקדמה.'},
-  {id:2, n:'לבחור הזמנות',           c:'inv',   due:dueAt(.2),  done:1, d:'עיצוב הזמנות לאורחים.'},
-  {id:3, n:'לסגור צלם',              c:'vend',  due:dueAt(.15), urgent:1, ai:'cam', d:'התאריכים הטובים נתפסים כמה חודשים מראש. כדאי להשוות ולסגור.', cost:'₪ 6–9K'},
-  {id:4, n:'לתאם סיור שני באולם',    c:'org',   due:dueAt(.2),  d:'סיור בשעות הערב, כדי לראות את התאורה.'},
-  {id:5, n:'לסגור DJ',               c:'vend',  due:dueAt(.3),  ai:'dj', d:'אפשר לשמוע דוגמאות ולבחור סגנון.', cost:'₪ 4–6K'},
-  {id:6, n:'לסגור פרחים',            c:'vend',  due:dueAt(.4),  ai:'fl', d:'עיצוב פרחים לחופה ולשולחנות.', cost:'₪ 6–9K'},
-  {id:7, n:'לבחור טבעות',            c:'org',   due:dueAt(.45), d:'כדאי להזמין זמן מראש, כי חלק מהעבודות לוקחות שבועות.'},
-  {id:8, n:'לשלוח הזמנות לאורחים',   c:'inv',   due:dueAt(.5),  d:'שלחו ברשימת הכתובות הסופית.'},
-  {id:9, n:'שמלת כלה',               c:'cloth', due:dueAt(.55), owner:'b', d:'תחשבו על זמן להתאמות.'},
-  {id:10,n:'חליפת חתן',              c:'cloth', due:dueAt(.55), owner:'a', d:'מידות והתאמות.'},
-  {id:11,n:'לבחור תפריט סופי עם האולם',c:'org', due:dueAt(.8),  d:'פגישה קצרה עם איש הקשר באולם.'},
-  {id:12,n:'לאשר כמות סופית',        c:'org',   due:(()=>{const d=new Date(EVENT); d.setDate(d.getDate()-10); return d})(), owner:'par', d:'מספר האורחים הסופי נמסר לאולם עד 10 ימים לפני.'},
-  {id:13,n:'רשימת שירים ל-DJ',       c:'vend',  due:dueAt(.85), d:'שירים חובה ושירים אסורים.'},
-  {id:14,n:'לסגור עיצוב לאולם',      c:'vend',  due:dueAt(.45), ai:'des', d:'עיצוב שולחנות, תאורה ואווירה.', cost:'₪ 6–13K'},
-  {id:15,n:'לסגור בר ואלכוהול',      c:'vend',  due:dueAt(.5),  ai:'bar', d:'בר פתוח או קוקטיילים, בהתאם לכמות האורחים.', cost:'₪ 12–20K'}
+  {id:1, n:'סגירת האולם',            c:'org',   lead:365, done:1, d:'הושלם עם סגירת התאריך והמקדמה.'},
+  {id:2, n:'לבחור הזמנות',           c:'inv',   lead:120, done:1, d:'עיצוב הזמנות לאורחים.', why:'צריך זמן לעיצוב ולהדפסה לפני השליחה.'},
+  {id:3, n:'לסגור צלם',              c:'vend',  lead:270, ai:'cam', d:'כדאי להשוות שניים-שלושה צלמים ולסגור.', why:'צלמים טובים נתפסים 8–10 חודשים מראש, בעיקר בעונה.', cost:'₪ 6–9K'},
+  {id:16,n:'פתיחת תיק נישואין ברבנות',c:'org',  lead:60, hard:45, d:'תעודות זהות עם ספח, 2 תמונות פספורט, וצילום תעודת הנישואין של ההורים. נפתח לפי מקום המגורים.', why:'חובה לפתוח לפחות 45 יום לפני החתונה. אפשר כבר 3 חודשים לפני.'},
+  {id:4, n:'לתאם סיור שני באולם',    c:'org',   lead:150, d:'סיור בשעות הערב, כדי לראות את התאורה.', why:'עדיף לפני שסוגרים עיצוב ותאורה.'},
+  {id:5, n:'לסגור DJ',               c:'vend',  lead:240, ai:'dj', d:'אפשר לשמוע דוגמאות ולבחור סגנון.', why:'DJ מבוקשים נסגרים 8–10 חודשים מראש.', cost:'₪ 4–6K'},
+  {id:9, n:'שמלת כלה',               c:'cloth', lead:210, owner:'b', d:'תחשבו על זמן להתאמות.', why:'תפירה והתאמות לוקחות כמה חודשים.'},
+  {id:14,n:'לסגור עיצוב לאולם',      c:'vend',  lead:180, ai:'des', d:'עיצוב שולחנות, תאורה ואווירה.', why:'מעצבים טובים מתמלאים חצי שנה מראש.', cost:'₪ 6–13K'},
+  {id:6, n:'לסגור פרחים',            c:'vend',  lead:150, ai:'fl', d:'עיצוב פרחים לחופה ולשולחנות.', why:'אפשר לתאם עם העיצוב, אבל לא להשאיר לסוף.', cost:'₪ 6–9K'},
+  {id:7, n:'לבחור טבעות',            c:'org',   lead:120, d:'כדאי להזמין זמן מראש, כי חלק מהעבודות לוקחות שבועות.', why:'הכנה ותיקוני מידה לוקחים כמה שבועות.'},
+  {id:15,n:'לסגור בר ואלכוהול',      c:'vend',  lead:120, ai:'bar', d:'בר פתוח או קוקטיילים, בהתאם לכמות האורחים.', why:'כדאי לסגור כשמספר האורחים כבר ברור בערך.', cost:'₪ 12–20K'},
+  {id:10,n:'חליפת חתן',              c:'cloth', lead:90,  owner:'a', d:'מידות והתאמות.', why:'תפירה ותיקונים לוקחים 4–8 שבועות.'},
+  {id:8, n:'לשלוח הזמנות לאורחים',   c:'inv',   lead:35,  d:'שלחו ברשימת הכתובות הסופית.', why:'כך יש לאורחים זמן לתכנן, ולכם זמן לאישורי הגעה.'},
+  {id:11,n:'לבחור תפריט סופי עם האולם',c:'org', lead:30,  d:'פגישה קצרה עם איש הקשר באולם.', why:'האולם צריך זמן להזמנות ולתכנון המטבח.'},
+  {id:17,n:'לסיים אישורי הגעה',      c:'inv',   lead:14,  d:'לעבור על מי שלא ענה ולהתקשר.', why:'צריך מספר מדויק לפני שמוסרים כמות סופית.'},
+  {id:13,n:'רשימת שירים ל-DJ',       c:'vend',  lead:21,  d:'שירים חובה ושירים אסורים.', why:'ה-DJ צריך זמן להכין את הערב.'},
+  {id:12,n:'לאשר כמות סופית',        c:'org',   lead:10,  hard:10, owner:'par', d:'מספר האורחים הסופי נמסר לאולם עד 10 ימים לפני.', why:'זה התנאי בחוזה עם האולם.'},
+  {id:18,n:'לסיים הושבה',            c:'inv',   lead:7,   d:'שולחנות לפי מי שאישר הגעה.', why:'האולם צריך את סידור השולחנות שבוע לפני.'}
 ];
+TASKS.forEach(x=>{ if(x.lead!=null) x.due=BEF(x.lead) });
 TASKS.forEach(t=>{ if(!t.owner) t.owner='both' });
+const T0D=(()=>{ const d=new Date(); d.setHours(0,0,0,0); return d })();
+const dLeft = x => Math.ceil((new Date(x.due).setHours(0,0,0,0)-T0D)/864e5);
+/* late = עבר תאריך היעד · now = עד שבועיים · soon = עד 45 יום · later = בהמשך */
+const lvl = x => { if(x.done) return 'done'; const d=dLeft(x); return d<0?'late':d<=14?'now':d<=45?'soon':'later' };
+const dueTxt = x => { const d=dLeft(x); return d<0?'באיחור של '+(-d)+' ימים · היה עד '+dshort(x.due):d===0?'היום!':d===1?'עד מחר':d<=14?'עוד '+d+' ימים · עד '+dshort(x.due):'עד '+dshort(x.due) };
+const openByUrgency = () => TASKS.filter(x=>!x.done).sort((a,b)=>a.due-b.due);
+function planRefresh(){ TASKS.forEach(x=>{ const l=lvl(x); if(l==='late'||l==='now') x.urgent=1; else delete x.urgent }) }
 let tfilter='all', nextTid=100, vendorSpent=0, remOn=false;
-const expand={now:false,later:false,done:false};
+const expand={now:false,soon:false,later:false,done:false};
 /* שמירה בדפדפן בלבד (localStorage). שמירה אמיתית בין מכשירים דורשת שרת. */
 const LSK='compApp1';
 (function loadSaved(){ try{ const s=JSON.parse(localStorage.getItem(LSK)||'null'); if(!s) return;
   TASKS.forEach(t=>{ const x=s.t&&s.t[t.id]; if(x){ t.done=x.done?1:0; t.owner=x.owner||t.owner; if(!x.urgent) delete t.urgent } });
   (s.custom||[]).forEach(c=>{ TASKS.push({id:c.id,n:c.n,c:c.c,due:new Date(c.due),d:c.d,owner:c.owner||'both',done:c.done?1:0}); nextTid=Math.max(nextTid,c.id+1) });
   vendorSpent=s.spent||0; remOn=!!s.rem; if(s.bud) BUDGET=s.bud; Object.assign(ALLOC,s.alloc||{}); if(s.gift) GIFT=s.gift; Object.assign(vcat,s.vcat||{}); Object.assign(vclosed,s.vclosed||{}); (s.own||[]).forEach(o=>OWNV.push(o)); if(s.cont){ CONT.length=0; s.cont.forEach(c=>CONT.push(c)) } if(s.guests){ GUESTS.length=0; s.guests.forEach(g=>GUESTS.push(g)) } Object.assign(INV,s.inv||{}); Object.assign(FINAL,s.fin||{}); Object.assign(PAY,s.pay||{}); if(s.bot) Object.assign(BOT,s.bot) }catch(e){} })();
-function saveState(){ vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); syncUp(); try{ localStorage.setItem(LSK,JSON.stringify({t:Object.fromEntries(TASKS.map(t=>[t.id,{done:t.done?1:0,owner:t.owner,urgent:t.urgent?1:0}])),custom:TASKS.filter(t=>t.id>=100).map(t=>({id:t.id,n:t.n,c:t.c,due:+t.due,d:t.d,owner:t.owner,done:t.done?1:0})),spent:vendorSpent,rem:remOn,bud:BUDGET,alloc:ALLOC,gift:GIFT,vcat:vcat,vclosed:vclosed,own:OWNV,cont:CONT,guests:GUESTS,inv:INV,fin:FINAL,bot:BOT,pay:PAY})) }catch(e){} }
+function saveState(){ planRefresh(); vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); syncUp(); try{ localStorage.setItem(LSK,JSON.stringify({t:Object.fromEntries(TASKS.map(t=>[t.id,{done:t.done?1:0,owner:t.owner,urgent:t.urgent?1:0}])),custom:TASKS.filter(t=>t.id>=100).map(t=>({id:t.id,n:t.n,c:t.c,due:+t.due,d:t.d,owner:t.owner,done:t.done?1:0})),spent:vendorSpent,rem:remOn,bud:BUDGET,alloc:ALLOC,gift:GIFT,vcat:vcat,vclosed:vclosed,own:OWNV,cont:CONT,guests:GUESTS,inv:INV,fin:FINAL,bot:BOT,pay:PAY})) }catch(e){} }
 Object.keys(vclosed).forEach(c=>{ if(vcat[c]&&!PAY[c]) mkPay(c,vclosed[c],vcat[c]) });
 Object.keys(PAY).forEach(syncCommit);
 vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); setTimeout(()=>syncUp(true),2500);
 TASKS.forEach(t=>{ if(t.ai&&(vclosed[t.ai]||(PAY[t.ai]&&PAY[t.ai].items.length))&&!t.done){ t.done=1; delete t.urgent } });
+planRefresh();
 const leftNow = () => BUDGET - SPENT - vendorSpent, spentNow = () => SPENT + vendorSpent;
 const tDone = () => TASKS.filter(t=>t.done).length;
 const dshort = d => d.toLocaleDateString('he-IL',{day:'numeric',month:'short'});
 const SPK = '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/></svg>';
 function toast(t){ const e=$('toast'); if(!e) return; e.textContent=t; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('on'),2200) }
-function taskRow(t,i){ return `<div class="tk ${t.done?'done':''}" data-open="${t.id}" style="animation-delay:${i*.04}s"><span class="cb" data-tog="${t.id}"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></span><div class="tt"><b>${esc(t.n)}</b><small>${t.done?'הושלם':'מומלץ עד '+dshort(t.due)}</small></div>${t.ai&&!t.done?`<span class="ai" title="המלווה יכול לעזור">${SPK}</span>`:''}${t.urgent&&!t.done?'<span class="ur">דחוף</span>':''}${t.owner!=='both'?`<span class="ow">${esc(OW[t.owner][0])}</span>`:''}<span class="ct">${CATS[t.c]}</span></div>` }
+function taskRow(t,i){ return `<div class="tk ${t.done?'done':''}" data-open="${t.id}" style="animation-delay:${i*.04}s"><span class="cb" data-tog="${t.id}"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></span><div class="tt"><b>${esc(t.n)}</b><small class="dl ${lvl(t)}">${t.done?'הושלם':dueTxt(t)}</small></div>${t.ai&&!t.done?`<span class="ai" title="המלווה יכול לעזור">${SPK}</span>`:''}${!t.done&&lvl(t)==='late'?'<span class="ur late">באיחור</span>':t.urgent&&!t.done?'<span class="ur">דחוף</span>':''}${t.owner!=='both'?`<span class="ow">${esc(OW[t.owner][0])}</span>`:''}<span class="ct">${CATS[t.c]}</span></div>` }
 function groupHtml(key,h,a,max){ const shown=expand[key]||a.length<=max?a:a.slice(0,max); const more=a.length-shown.length;
   return `<div class="tg2"><h3>${h}<small>${a.length}</small></h3>${a.length?shown.map(taskRow).join(''):'<div class="empty2">אין כאן משימות.</div>'}${more>0?`<button class="more" data-more="${key}">הצגת עוד ${more}</button>`:(expand[key]&&a.length>max?`<button class="more" data-more="${key}">הצגת פחות</button>`:'')}</div>` }
 function remCard(){ const u=TASKS.filter(x=>!x.done).sort((a,b)=>(b.urgent?1:0)-(a.urgent?1:0)||a.due-b.due)[0];
-  return `<div class="rem"><div class="remh"><div><b>תזכורות בוואטסאפ</b><small>על משימות שמתקרבות, בלי הצפה</small></div><button class="sw ${remOn?'on':''}" data-rem aria-label="תזכורות"><i></i></button></div>
+  return `<div class="rem"><div class="remh"><div><b>תזכורות ביומן של הטלפון</b><small>כל תאריכי היעד, עם התראה 3 ימים לפני. עובד גם כשהאפליקציה סגורה</small></div><button class="pill" data-ics>הוספה ליומן</button></div>
+    <div class="remh" style="margin-top:12px"><div><b>תזכורות בוואטסאפ</b><small>על משימות שמתקרבות, בלי הצפה</small></div><button class="sw ${remOn?'on':''}" data-rem aria-label="תזכורות"><i></i></button></div>
     ${remOn&&u?`<div class="remb"><div class="rb">היי ${esc(nameA)} ו${esc(nameB)}, כדאי ${esc(u.n)} השבוע. רוצים שאציג לכם את ספקי ${esc(VN)}?</div><small>דוגמה בלבד: בדמו אין שליחה אמיתית. בגרסה אמיתית ההודעה נשלחת רק אחרי שאישרתם תזכורות.</small></div>`:''}
     <div class="shr"><div><b>שיתוף עם ${esc(nameB)}</b><small>שניכם רואים ומעדכנים את אותה רשימה</small></div><button class="pill" data-share>העתקת קישור</button></div></div>` }
 function tasksView(){
   const list=TASKS.filter(t=>tfilter==='all'||t.c===tfilter).sort((a,b)=>a.due-b.due);
-  const lim=dueAt(.3);
-  const now=list.filter(t=>!t.done&&(t.urgent||t.due<=lim)), later=list.filter(t=>!t.done&&!now.includes(t)), done=list.filter(t=>t.done);
+  const now=list.filter(t=>{ const l=lvl(t); return l==='late'||l==='now' }), soon=list.filter(t=>lvl(t)==='soon'), later=list.filter(t=>lvl(t)==='later'), done=list.filter(t=>t.done);
   const tot=TASKS.length, dn=tDone();
   return `<div class="pg"><div class="thd"><div><p class="eyebrow">המשימות שלכם</p><h1>מה עושים<br>עכשיו</h1></div><button class="addb" data-add aria-label="משימה חדשה"><svg viewBox="0 0 24 24">${CI.plus}</svg></button></div>
     <div class="tsum"><div class="row"><span>הושלמו <b>${dn}</b> מתוך ${tot}</span><span>${tot-dn} נשארו</span></div><div class="bb"><b style="width:${Math.round(dn/tot*100)}%"></b></div></div>
     <div class="fl">${Object.keys(CATS).map(k=>`<button class="${k===tfilter?'on':''}" data-flt="${k}">${CATS[k]}</button>`).join('')}</div>
-    ${groupHtml('now','עכשיו',now,3)}${groupHtml('later','בהמשך',later,3)}${groupHtml('done','הושלם',done,1)}${remCard()}</div>`;
+    <p class="tsort">מסודר לפי תאריך היעד. מה שהכי דחוף למעלה.</p>${groupHtml('now','עכשיו: הכי דחוף',now,4)}${groupHtml('soon','בשבועות הקרובים',soon,3)}${groupHtml('later','בהמשך',later,3)}${groupHtml('done','הושלם',done,1)}${remCard()}</div>`;
 }
 function openSheet(html){ const s=$('sheet'); $('sbox').innerHTML=html; s.classList.add('on') }
 function closeSheet(){ $('sheet').classList.remove('on') }
 function taskSheet(id){ const t=TASKS.find(x=>x.id===id); if(!t) return;
   openSheet(`<h3>${esc(t.n)}</h3><p class="lead">${esc(t.d||'')}</p>
-    <div class="kv"><div><span>קטגוריה</span><b>${CATS[t.c]}</b></div><div><span>מומלץ עד</span><b>${fd(t.due)}</b></div>${t.cost?`<div><span>טווח מחירים</span><b><bdi dir="ltr">${t.cost}</bdi></b></div>`:''}<div><span>סטטוס</span><b>${t.done?'הושלם':t.urgent?'דחוף':'בהמשך'}</b></div>${t.ai&&PAY[t.ai]?`<div><span>שולם</span><b>${fmt(paidOf(t.ai))} מתוך ${fmt(PAY[t.ai].items.reduce((s,x)=>s+x.amt,0))}</b></div>`:''}</div>
+    <div class="kv"><div><span>קטגוריה</span><b>${CATS[t.c]}</b></div><div><span>עד מתי</span><b>${fd(t.due)}${t.done?'':' · '+(dLeft(t)<0?'באיחור':'עוד '+dLeft(t)+' ימים')}</b></div>${t.why?`<div><span>למה עד אז</span><b>${esc(t.why)}</b></div>`:''}${t.hard?`<div><span>מועד אחרון</span><b>${fd(BEF(t.hard))} (חובה)</b></div>`:''}${t.cost?`<div><span>טווח מחירים</span><b><bdi dir="ltr">${t.cost}</bdi></b></div>`:''}<div><span>סטטוס</span><b>${t.done?'הושלם':t.urgent?'דחוף':'בהמשך'}</b></div>${t.ai&&PAY[t.ai]?`<div><span>שולם</span><b>${fmt(paidOf(t.ai))} מתוך ${fmt(PAY[t.ai].items.reduce((s,x)=>s+x.amt,0))}</b></div>`:''}</div>
     <div class="own"><span>מי אחראי</span><div>${Object.keys(OW).map(k=>`<button class="${t.owner===k?'on':''}" data-own="${t.id}|${k}">${esc(OW[k])}</button>`).join('')}</div></div>
     ${t.ai&&!t.done?`<div class="aibox"><div class="cav2">${SPK}</div><div><b>המלווה יכול לעזור</b><small>להציג את ספקי ${esc(VN)} ולסגור, וההתקדמות והתקציב יתעדכנו.</small></div></div><button class="sbtn" data-vend="${t.ai}">הציגו לי ספקים</button>`:''}
     ${t.ai&&t.done?`<button class="sbtn" data-pyaddcat="${t.ai}">רשמתי תשלום</button>`:''}
@@ -1322,7 +1372,7 @@ function addSheet(){ openSheet(`<h3>משימה חדשה</h3><p class="lead">הי
   <label class="fld"><span>קטגוריה</span><select id="nc">${Object.keys(CATS).filter(k=>k!=='all').map(k=>`<option value="${k}">${CATS[k]}</option>`).join('')}</select></label>
   <label class="fld"><span>תאריך יעד (לא חובה)</span><input id="nd" type="date"></label>
   <button class="sbtn" id="nsave">הוספה</button>`) }
-function nowLeft(){ const lim=dueAt(.3); return TASKS.filter(t=>!t.done&&(t.urgent||t.due<=lim)).length }
+function nowLeft(){ return TASKS.filter(t=>{ const l=lvl(t); return l==='late'||l==='now' }).length }
 function celebrate(){ openSheet(`<div class="cele"><div class="burst">${Array.from({length:22},(_,i)=>{ const a=i/22*Math.PI*2, r=70+(i%3)*24; return `<i style="--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r)}px;animation-delay:${(i%5)*.05}s;background:${['#8DB3CB','#FFF1D6','#5E88A3','#fff'][i%4]}"></i>` }).join('')}<span>${SPK}</span></div><h3>כל הכבוד!</h3><p class="lead">סיימתם את כל מה שדחוף. המשימות הבאות מחכות בהמשך.</p><button class="sbtn" data-close>המשך</button></div>`) }
 function reopenVendor(c){ vcat[c]=0; delete vclosed[c]; delete PAY[c]; pushVendors() }
 function reopenAsk(t){ const c=t.ai; openSheet(`<h3>לפתוח מחדש את "${esc(t.n)}"?</h3><p class="lead">יימחקו הספק שסגרתם ו${PAY[c].items.filter(x=>x.paid).length} תשלומים ששולמו (${fmt(paidOf(c))}). התקציב יתעדכן בהתאם.</p><button class="sbtn" data-reopen="${t.id}">כן, לפתוח מחדש</button><button class="sbtn s" data-close>ביטול, להשאיר כמו שזה</button>`) }
@@ -1352,6 +1402,7 @@ document.addEventListener('click',e=>{
   const ow=e.target.closest('[data-own]'); if(ow){ const [id,k]=ow.dataset.own.split('|'); const t=TASKS.find(x=>x.id===+id); if(t){ t.owner=k; saveState(); taskSheet(t.id); refreshTasks() } return }
   const vd=e.target.closest('[data-vend]'); if(vd){ const L={cam:'צלם',dj:'DJ',fl:'פרחים',des:'עיצוב האולם',bar:'אלכוהול ובר'}; toVendors(vd.dataset.vend,L[vd.dataset.vend]); return }
   const hp=e.target.closest('[data-help]'); if(hp){ const t=TASKS.find(x=>x.id===+hp.dataset.help); closeSheet(); tab='ai'; render(); setTimeout(()=>S.free('עזרו לי עם: '+t.n),250); return }
+  if(e.target.closest('[data-ics]')){ downloadIcs(); return }
   if(e.target.closest('[data-rem]')){ remOn=!remOn; saveState(); refreshTasks(); return }
   if(e.target.closest('[data-share]')){ try{ navigator.clipboard.writeText(location.href) }catch(_){} toast('הקישור הועתק (בדמו)'); return }
   const rq=e.target.closest('[data-reopen]'); if(rq){ const t=TASKS.find(x=>x.id===+rq.dataset.reopen); reopenVendor(t.ai); t.done=0; saveState(); closeSheet(); refreshTasks(); toast('נפתח מחדש. התקציב והתשלומים עודכנו'); return }

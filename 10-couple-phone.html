@@ -216,7 +216,8 @@ home:()=>`<div class="pg">
   ${GIFTS.length?`<div class="sec"><div class="sec-h"><h2>ההטבות שלכם</h2><small>${GIFTS.length} הטבות</small></div>
     <div class="card"><div class="gl">${GIFTS.map(g=>`<div><div class="n"><b>${g.n}</b><small>${g.s}</small></div><div class="v"><s>${fmt(g.v)}</s><span class="chip">מתנה</span></div></div>`).join('')}</div></div></div>`:''}
   ${APPROVED?`<div class="valid" style="margin-top:22px"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span><b style="display:block;font-weight:500">אישרתם את ההצעה</b>האולם מאשר קבלת מקדמה, ואז האפליקציה להכנת האירוע נפתחת אצלכם אוטומטית.</span></div>`:`<div class="btns"><button class="btn" data-act="approve">אישור ההצעה ושמירת התאריך</button></div>`}
-  <div class="btns" style="margin-top:${APPROVED?'14':'10'}px"><button class="btn s" data-act="call">דברו עם האולם</button><button class="btn s" data-act="share">שיתוף ההצעה</button></div></div>`,
+  <div class="btns" style="margin-top:${APPROVED?'14':'10'}px"><button class="btn s" data-act="call">דברו עם האולם</button><button class="btn s" data-act="share">שיתוף ההצעה</button></div>
+  <div class="card" style="margin-top:22px;text-align:center"><b style="display:block;font-weight:500">סגרתם עם האולם?</b><p class="note" style="margin:6px 0 14px">האולם ייתן לכם קוד הפעלה. מקלידים אותו כאן והאפליקציה להכנת האירוע נפתחת.</p><button class="btn" data-act="code">יש לי קוד הפעלה</button></div></div>`,
 menu:()=>`<div class="pg"><p class="eyebrow">התפריט שלכם</p><h2 style="margin-bottom:6px">מה כל אורח מקבל</h2><p class="note" style="margin:0 0 18px">כל מה שסוכם, ומה שאפשר לראות בתפריט האולם.</p>
   ${MENU.map(c=>`<div class="acc ${open.has(c.k)?'open':''}" data-acc="${c.k}">
     <div class="acc-h"><div><b>${c.got} ${c.n}</b><small>${c.got>c.base?`<span class="chip" style="margin-left:6px">+${c.got-c.base} ${(S0.menu[c.k]||{}).mode==='paid'?'בתוספת':'מתנה'}</span>`:''}בקטלוג ${c.items.length}</small></div><span class="ar"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></div>
@@ -260,7 +261,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-close]')){ $('sheet').classList.remove('on'); return }
   const x=e.target.closest('[data-act]'); if(!x) return;
   const k=x.dataset.act;
-  if(k==='call') sheet('call'); else if(k==='share') sheet('share'); else if(k==='approve') sheet('approve');
+  if(k==='code'){ try{ parent.openCode() }catch(_){ toast('פתחו את האפליקציה מהקישור של האולם') } }
+  else if(k==='call') sheet('call'); else if(k==='share') sheet('share'); else if(k==='approve') sheet('approve');
   else if(k==='approve-yes'){ try{ localStorage.setItem('coupleApproved','1') }catch(_){} try{ window.parent!==window&&parent.CoupleSync&&parent.CoupleSync.set('approved') }catch(_){} APPROVED=true; $('sheet').classList.remove('on'); render(); toast('ההצעה אושרה ונשלחה לאולם') }
   else if(k==='copy'){ try{navigator.clipboard.writeText(location.href)}catch(_){} $('sheet').classList.remove('on'); toast('הקישור הועתק') }
   else if(k==='wa'){ $('sheet').classList.remove('on'); toast('בדמו לא נשלחה הודעה') }

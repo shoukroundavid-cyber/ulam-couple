@@ -641,15 +641,36 @@ let tab='home';
 
 const CS=(()=>{ try{ const w=(window.parent&&window.parent!==window)?window.parent:window; return w.CoupleSync||null }catch(e){ return null } })();
 const lsGet=k=>{ try{ return localStorage.getItem(k) }catch(e){ return null } }, lsSet=(k,v)=>{ try{ localStorage.setItem(k,v) }catch(e){} };
-const pushVendors=()=>{ try{ const list=Object.keys(vclosed).filter(c=>vclosed[c]).map(c=>({k:c,c:VDEF[c]||c,n:vclosed[c],amt:vcat[c]||0})); sendEvt({evt:'vendors',list}) }catch(e){} };
+/* סנכרון לאולם: ספקים והתקדמות. נשלח רק כשמשהו השתנה (חוסך הודעות בשרת החינמי) */
+let upT=null;
+function syncUp(force){ clearTimeout(upT); upT=setTimeout(()=>{ try{
+  const vl=Object.keys(vclosed).filter(c=>vclosed[c]).map(c=>({k:c,c:VDEF[c]||c,n:vclosed[c],amt:vcat[c]||0})), sv=JSON.stringify(vl);
+  if((force&&vl.length)||sv!==(lsGet('upV')||'[]')){ lsSet('upV',sv); sendEvt({evt:'vendors',list:vl}) }
+  const inv=GUESTS.filter(g=>g.invited!==0).reduce((a,g)=>a+(g.n||1),0), no=GUESTS.filter(g=>g.status==='no').reduce((a,g)=>a+(g.n||1),0);
+  const pr={done:tDone(),tot:TASKS.length,urgent:TASKS.filter(x=>!x.done&&x.urgent).map(x=>x.n).slice(0,3),budget:Math.round(spentNow()/BUDGET*100)||0,rsvp:{inv,yes:yesPeople(),no}}, sp=JSON.stringify(pr);
+  if(force||sp!==lsGet('upP')){ lsSet('upP',sp); sendEvt({evt:'prog',p:pr}) } }catch(e){} }, force?0:2500) }
+const pushVendors=()=>syncUp();
+const VI=()=>{ try{ return JSON.parse(lsGet('venueInfo')||'null') }catch(e){ return null } };
+const pdk=s=>{ const a=String(s||'').split('-'); return new Date(+a[0],(+a[1]||1)-1,+a[2]||1) };
+const myMsgs=()=>{ try{ return JSON.parse(lsGet('myMsgs')||'[]') }catch(e){ return [] } };
 const sendEvt=o=>{ try{ if(CS&&CS.cid()) CS.pub(CS.cid(),Object.assign({from:'couple'},o)) }catch(e){} };
-function hallAsks(){ const menu=lsGet('coupleMenuOk'), fin=lsGet('coupleFinalN'), aM=lsGet('ack_menu_ok'), aF=lsGet('ack_final');
+function hallAsks(){ const vi=VI()||{}, menu=lsGet('coupleMenuOk')||(vi.menuOk?'v':''), fin=lsGet('coupleFinalN')||(vi.final?String(vi.final):''), aM=lsGet('ack_menu_ok')||vi.menuOk, aF=lsGet('ack_final')||vi.final, ask=!fin&&vi.askFinal;
   return `<div class="sec"><div class="sec-h"><h2>מה האולם צריך מכם עכשיו</h2></div><div class="bud">
    <div class="todo"><div><b>אישור התפריט</b><small>${menu?(aM?'נקלט אצל האולם ✓':'נשלח. ממתינים שהאולם יקלוט'):'האולם מחכה לאישור הסופי שלכם'}</small></div>${menu?'<span class="okc">✓</span>':'<button class="btn" data-menuok>אישור</button>'}</div>
-   <div class="todo"><div><b>כמות מוזמנים סופית</b><small>${fin?'שלחתם: '+fin+' אורחים'+(aF?' · נקלט אצל האולם ✓':''):'צריך למסור עד 10 ימים לפני האירוע'}</small></div>${fin?'<span class="okc">✓</span>':'<span class="fz"><input id="finN" type="number" inputmode="numeric" min="1" placeholder="כמה?" aria-label="כמות סופית"><button class="btn" data-finsend>שליחה</button></span>'}</div>
+   <div class="todo"><div><b>כמות מוזמנים סופית</b><small${ask?' style="color:#a2503d;font-weight:500"':''}>${fin?'כמות סופית: '+fin+' אורחים'+(aF?' · נקלט אצל האולם ✓':''):ask?'האולם מבקש את הכמות הסופית'+(vi.finalDue?' עד '+fd(pdk(vi.finalDue)):''):'צריך למסור עד 10 ימים לפני האירוע'}</small></div>${fin?'<span class="okc">✓</span>':'<span class="fz"><input id="finN" type="number" inputmode="numeric" min="1" placeholder="כמה?" aria-label="כמות סופית"><button class="btn" data-finsend>שליחה</button></span>'}</div>
   </div></div>` }
-function dealCard(){ try{ return `<div class="sec"><div class="sec-h"><h2>מה סגרנו</h2></div><div class="bud"><div class="kvx"><div><span>תאריך האירוע</span><b>${fd(EVENT)}</b></div><div><span>מוזמנים</span><b>${C.billable}</b></div><div><span>מחיר שהוסכם</span><b>${fmt(C.total)}</b></div></div></div></div>` }catch(e){ return '' } }
-function contactCard(){ const k=(Offer.V&&Offer.V.contact)||{name:'האולם',role:'',phone:'',whatsapp:''}; return `<div class="sec"><div class="sec-h"><h2>מנהל האירוע שלכם</h2></div><div class="bud" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:120px"><b style="display:block;font-weight:500">${esc(k.name)}</b><small style="color:var(--muted)">${esc(k.role||'')}</small></div><a class="btn" style="text-decoration:none;text-align:center" href="tel:${esc(k.phone)}">התקשרות</a><a class="btn" style="text-decoration:none;text-align:center;background:transparent;color:var(--accent-deep);border:1px solid var(--accent);box-shadow:none" href="https://wa.me/${esc(k.whatsapp)}">וואטסאפ</a></div></div>` }
+function dealCard(){ try{ const vi=VI();
+  if(!vi) return `<div class="sec"><div class="sec-h"><h2>מה סגרנו</h2></div><div class="bud"><div class="kvx"><div><span>תאריך האירוע</span><b>${fd(EVENT)}</b></div><div><span>מוזמנים</span><b>${C.billable}</b></div><div><span>מחיר שהוסכם</span><b>${fmt(C.total)}</b></div></div></div></div>`;
+  const L=vi.lines||[], sch=vi.sched||[];
+  return `<div class="sec"><div class="sec-h"><h2>מה סגרנו עם האולם</h2><small>מתעדכן מהאולם</small></div><div class="bud"><div class="kvx"><div><span>תאריך האירוע</span><b>${fd(pdk(vi.date))}</b></div><div><span>מוזמנים (התחייבות)</span><b>${vi.guests}</b></div><div><span>סכום מוסכם</span><b>${fmt(vi.agreed)}</b></div><div><span>שולם עד עכשיו</span><b>${fmt(vi.paid)}</b></div><div><span>יתרה</span><b>${vi.bal>0?fmt(vi.bal):'הכול שולם ✓'}</b></div></div>
+   ${vi.nxt?`<div class="todo" style="margin-top:10px"><div><b>התשלום הבא: ${fmt(vi.nxt.amt)}</b><small>${esc(vi.nxt.n)}${vi.nxt.due?' · עד '+fd(pdk(vi.nxt.due)):''}</small></div></div>`:''}
+   ${L.length>1?`<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--muted);font-size:.85rem">כל התשלומים לאולם</summary>${L.map(x=>`<div class="todo"><div><b>${esc(x[0])}</b><small>${fmt(x[1])}${x[3]?' · עד '+fd(pdk(x[3])):''}</small></div><span class="okc" style="${x[2]>=x[1]?'':'opacity:.25'}">${x[2]>=x[1]?'✓':'·'}</span></div>`).join('')}</details>`:''}</div></div>
+   ${sch.length?`<div class="sec"><div class="sec-h"><h2>הלו״ז של הערב</h2><small>מהאולם</small></div><div class="bud">${sch.map(s=>`<div class="todo"><div><b>${esc(s[0])}</b><small>${esc(s[1])}</small></div></div>`).join('')}</div></div>`:''}` }catch(e){ return '' } }
+function contactCard(){ const k=(Offer.V&&Offer.V.contact)||{name:'האולם',role:'',phone:'',whatsapp:''}; const M=myMsgs().slice(-3).reverse(); return msgBox(M)+`<div class="sec"><div class="sec-h"><h2>מנהל האירוע שלכם</h2></div><div class="bud" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:120px"><b style="display:block;font-weight:500">${esc(k.name)}</b><small style="color:var(--muted)">${esc(k.role||'')}</small></div><a class="btn" style="text-decoration:none;text-align:center" href="tel:${esc(k.phone)}">התקשרות</a><a class="btn" style="text-decoration:none;text-align:center;background:transparent;color:var(--accent-deep);border:1px solid var(--accent);box-shadow:none" href="https://wa.me/${esc(k.whatsapp)}">וואטסאפ</a></div></div>` }
+function msgBox(M){ return `<div class="sec"><div class="sec-h"><h2>שאלה או בקשה לאולם</h2></div><div class="bud">
+   <textarea id="msgT" rows="2" maxlength="500" placeholder="למשל: אפשר להוסיף שולחן לילדים?" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;background:var(--paper,#fff);color:inherit;resize:vertical"></textarea>
+   <div style="display:flex;justify-content:flex-start;margin-top:8px"><button class="btn" data-msgsend>שליחה לאולם</button></div>
+   ${M.map(m=>`<div class="todo"><div><b style="white-space:pre-wrap;font-weight:400">${esc(m.t)}</b><small>${lsGet('ack_msg_'+m.id)?'נקלט אצל האולם ✓':'נשלח. ממתינים שהאולם יקלוט'}</small></div></div>`).join('')}</div></div>` }
 const demoPill=()=>'<div class="demopill">תצוגה לדוגמה. בגרסה המלאה זה מחובר לשירות אמיתי.</div>';
 function home(){
   const wk=Math.floor(days/7), mo=Math.floor(days/30.44);
@@ -1259,10 +1280,10 @@ const LSK='compApp1';
   TASKS.forEach(t=>{ const x=s.t&&s.t[t.id]; if(x){ t.done=x.done?1:0; t.owner=x.owner||t.owner; if(!x.urgent) delete t.urgent } });
   (s.custom||[]).forEach(c=>{ TASKS.push({id:c.id,n:c.n,c:c.c,due:new Date(c.due),d:c.d,owner:c.owner||'both',done:c.done?1:0}); nextTid=Math.max(nextTid,c.id+1) });
   vendorSpent=s.spent||0; remOn=!!s.rem; if(s.bud) BUDGET=s.bud; Object.assign(ALLOC,s.alloc||{}); if(s.gift) GIFT=s.gift; Object.assign(vcat,s.vcat||{}); Object.assign(vclosed,s.vclosed||{}); (s.own||[]).forEach(o=>OWNV.push(o)); if(s.cont){ CONT.length=0; s.cont.forEach(c=>CONT.push(c)) } if(s.guests){ GUESTS.length=0; s.guests.forEach(g=>GUESTS.push(g)) } Object.assign(INV,s.inv||{}); Object.assign(FINAL,s.fin||{}); Object.assign(PAY,s.pay||{}); if(s.bot) Object.assign(BOT,s.bot) }catch(e){} })();
-function saveState(){ vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); setTimeout(()=>{ if(Object.keys(vclosed).length) pushVendors() },2500); try{ localStorage.setItem(LSK,JSON.stringify({t:Object.fromEntries(TASKS.map(t=>[t.id,{done:t.done?1:0,owner:t.owner,urgent:t.urgent?1:0}])),custom:TASKS.filter(t=>t.id>=100).map(t=>({id:t.id,n:t.n,c:t.c,due:+t.due,d:t.d,owner:t.owner,done:t.done?1:0})),spent:vendorSpent,rem:remOn,bud:BUDGET,alloc:ALLOC,gift:GIFT,vcat:vcat,vclosed:vclosed,own:OWNV,cont:CONT,guests:GUESTS,inv:INV,fin:FINAL,bot:BOT,pay:PAY})) }catch(e){} }
+function saveState(){ vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); syncUp(); try{ localStorage.setItem(LSK,JSON.stringify({t:Object.fromEntries(TASKS.map(t=>[t.id,{done:t.done?1:0,owner:t.owner,urgent:t.urgent?1:0}])),custom:TASKS.filter(t=>t.id>=100).map(t=>({id:t.id,n:t.n,c:t.c,due:+t.due,d:t.d,owner:t.owner,done:t.done?1:0})),spent:vendorSpent,rem:remOn,bud:BUDGET,alloc:ALLOC,gift:GIFT,vcat:vcat,vclosed:vclosed,own:OWNV,cont:CONT,guests:GUESTS,inv:INV,fin:FINAL,bot:BOT,pay:PAY})) }catch(e){} }
 Object.keys(vclosed).forEach(c=>{ if(vcat[c]&&!PAY[c]) mkPay(c,vclosed[c],vcat[c]) });
 Object.keys(PAY).forEach(syncCommit);
-vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); setTimeout(()=>{ if(Object.keys(vclosed).length) pushVendors() },2500);
+vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); setTimeout(()=>syncUp(true),2500);
 TASKS.forEach(t=>{ if(t.ai&&(vclosed[t.ai]||(PAY[t.ai]&&PAY[t.ai].items.length))&&!t.done){ t.done=1; delete t.urgent } });
 const leftNow = () => BUDGET - SPENT - vendorSpent, spentNow = () => SPENT + vendorSpent;
 const tDone = () => TASKS.filter(t=>t.done).length;
@@ -1357,10 +1378,15 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-tab],[dat
 const q=new URLSearchParams(location.search).get('tab'); if(q&&TITLE[q]) tab=q;
 render();
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-msgsend]')){ const tx=(($('msgT')||{}).value||'').trim(); if(!tx){ toast('כתבו מה תרצו לשאול'); return } const id=Date.now().toString(36); const L=myMsgs(); L.push({id,t:tx,at:Date.now()}); lsSet('myMsgs',JSON.stringify(L.slice(-20))); sendEvt({evt:'msg',id,t:tx}); render(); toast('ההודעה נשלחה לאולם'); return }
   if(e.target.closest('[data-menuok]')){ lsSet('coupleMenuOk',String(Date.now())); sendEvt({evt:'menu_ok'}); render(); toast('האישור נשלח לאולם'); return }
   if(e.target.closest('[data-finsend]')){ const n=Math.round(+($('finN')||{}).value); if(!(n>0)){ toast('כתבו כמה אורחים יגיעו'); return } lsSet('coupleFinalN',String(n)); sendEvt({evt:'final',n}); render(); toast('הכמות נשלחה לאולם'); return }
 });
-let lastAck=''; setInterval(()=>{ const a=(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_final')||''); if(a!==lastAck){ lastAck=a; if(tab==='home'&&(lsGet('coupleMenuOk')||lsGet('coupleFinalN'))) render() } },3000);
+let lastAck=''; const ackSig=()=>(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_final')||'')+'|'+(lsGet('venueInfo')||'')+'|'+myMsgs().map(m=>lsGet('ack_msg_'+m.id)?1:0).join('');
+/* האולם שינה תאריך או כמות: מעדכנים את האפליקציה כולה */
+function venueDateSync(){ const vi=VI(); if(!vi||!vi.date) return false; try{ const st=Offer.state(); if(st.date!==vi.date){ const k='dsync_'+vi.date; if(sessionStorage.getItem(k)) return false; sessionStorage.setItem(k,'1'); Offer.set(s=>{ s.date=vi.date; if(vi.guests) s.guests=vi.guests }); location.reload(); return true } }catch(e){} return false }
+lastAck=ackSig(); venueDateSync();
+setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; const ae=document.activeElement; if(tab==='home'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
 </script>
 </body>
 </html>

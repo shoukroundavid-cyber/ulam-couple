@@ -610,6 +610,8 @@ a.pill{text-decoration:none}
 .ivtap.r{right:0}.ivtap.l{left:0}
 .ivtap.ivlast{bottom:130px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 
+.bk{border:0;background:none;color:var(--accent-deep);font:500 .9rem var(--sans);padding:6px 0;margin:2px 0 10px;cursor:pointer}
+.hh1{margin:0 0 4px;font:300 2.2rem/1.15 var(--serif)}
 /* ===== עיצוב v2: נקי ורך יותר (2.12.2026) =====
    טקסט משני כהה יותר (ניגודיות 5.5:1 במקום 3.9:1), בלי ריווח אותיות בעברית,
    כפתורים בלי הילה כחולה, כרטיסים בלי מסגרת ועם צל עדין אחד. */
@@ -628,7 +630,16 @@ a.pill{text-decoration:none}
 .coach.late,.coach.now{border:1px solid transparent}
 .coach.late{background:linear-gradient(180deg,#fff3ee,var(--paper) 55%)}
 .coach.now{background:linear-gradient(180deg,#fff8ec,var(--paper) 55%)}
-.coach .cr{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;margin:0!important;padding:11px 2px!important}
+.todo>div:first-child{flex:1;min-width:0}
+.todo .btn{width:auto;flex:none;margin:0;padding:10px 20px;font-size:.9rem}
+.todo .fz{display:flex;gap:8px;align-items:center;flex:none}
+.todo .fz input{width:76px}
+.tl2{border-color:transparent;box-shadow:0 1px 2px rgba(40,35,20,.05),0 10px 28px -16px rgba(40,35,20,.18);padding:14px 16px;border-radius:20px}
+.tl2:hover{border-color:transparent;box-shadow:0 1px 2px rgba(40,35,20,.06),0 14px 30px -14px rgba(40,35,20,.26)}
+.tl2 .ti2{width:42px;height:42px;border-radius:14px;background:var(--accent-soft)}
+.tl2 .ti2 svg{stroke:var(--accent-deep);width:21px;height:21px}
+.tl2 b{font:500 1rem/1.3 var(--sans)}
+.tools{display:grid;gap:10px}.coach .cr{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;margin:0!important;padding:11px 2px!important}
 .sec{margin-top:28px}
 </style>
 <script src="venue.config.js"></script>
@@ -669,7 +680,7 @@ const TABS = [['home','בית'],['budget','תקציב'],['ai','המלווה'],['
 const PLAN = ['tasks','vendors']; let lastPlan='tasks';
 const isOn = k => k===tab || (k==='plan'&&PLAN.includes(tab)) || (k==='home'&&SUBS.includes(tab)) || (k==='rsvp'&&tab==='seating');
 const planSeg = k => `<div class="pseg"><button class="${k==='tasks'?'on':''}" data-tab="tasks">משימות</button><button class="${k==='vendors'?'on':''}" data-tab="vendors">ספקים</button></div>`;
-const TITLE = {contracts:'סורק חוזים',rsvp:'אישורי הגעה',seating:'הושבה',budget:'התקציב שלכם',tasks:'המשימות שלכם',vendors:'הספקים',ai:'המלווה של '+VN};
+const TITLE = {hall:'האולם שלכם',contracts:'סורק חוזים',rsvp:'אישורי הגעה',seating:'הושבה',budget:'התקציב שלכם',tasks:'המשימות שלכם',vendors:'הספקים',ai:'המלווה של '+VN};
 let tab='home';
 
 const CS=(()=>{ try{ const w=(window.parent&&window.parent!==window)?window.parent:window; return w.CoupleSync||null }catch(e){ return null } })();
@@ -678,15 +689,15 @@ const lsGet=k=>{ try{ return localStorage.getItem(k) }catch(e){ return null } },
 let upT=null;
 function syncUp(force){ clearTimeout(upT); upT=setTimeout(()=>{ try{
   const vl=Object.keys(vclosed).filter(c=>vclosed[c]).map(c=>({k:c,c:VDEF[c]||c,n:vclosed[c],amt:vcat[c]||0})), sv=JSON.stringify(vl);
-  if((force&&vl.length)||sv!==(lsGet('upV')||'[]')){ lsSet('upV',sv); sendEvt({evt:'vendors',list:vl}) }
+  if((force&&vl.length)||sv!==(lsGet('upV')||'[]')){ sendEvt({evt:'vendors',list:vl}).then(ok=>{ if(ok) lsSet('upV',sv); else setTimeout(()=>syncUp(),20000) }) }
   const inv=GUESTS.filter(g=>g.invited!==0).reduce((a,g)=>a+(g.n||1),0), no=GUESTS.filter(g=>g.status==='no').reduce((a,g)=>a+(g.n||1),0);
   const pr={done:tDone(),tot:TASKS.length,urgent:TASKS.filter(x=>!x.done&&x.urgent).map(x=>x.n).slice(0,3),budget:Math.round(spentNow()/BUDGET*100)||0,rsvp:{inv,yes:yesPeople(),no},late:TASKS.filter(x=>lvl(x)==='late').length}, sp=JSON.stringify(pr);
-  if(force||sp!==lsGet('upP')){ lsSet('upP',sp); sendEvt({evt:'prog',p:pr}) } }catch(e){} }, force?0:2500) }
+  if(force||sp!==lsGet('upP')){ sendEvt({evt:'prog',p:pr}).then(ok=>{ if(ok) lsSet('upP',sp); else setTimeout(()=>syncUp(),20000) }) } }catch(e){} }, force?0:2500) }
 const pushVendors=()=>syncUp();
 const VI=()=>{ try{ return JSON.parse(lsGet('venueInfo')||'null') }catch(e){ return null } };
 const pdk=s=>{ const a=String(s||'').split('-'); return new Date(+a[0],(+a[1]||1)-1,+a[2]||1) };
 const myMsgs=()=>{ try{ return JSON.parse(lsGet('myMsgs')||'[]') }catch(e){ return [] } };
-const sendEvt=o=>{ try{ if(CS&&CS.cid()) CS.pub(CS.cid(),Object.assign({from:'couple'},o)) }catch(e){} };
+const sendEvt=o=>{ try{ if(CS&&CS.cid()) return CS.pub(CS.cid(),Object.assign({from:'couple'},o)) }catch(e){} return Promise.resolve(false) };
 function hallAsks(){ const vi=VI()||{}, menu=lsGet('coupleMenuOk')||(vi.menuOk?'v':''), fin=lsGet('coupleFinalN')||(vi.final?String(vi.final):''), aM=lsGet('ack_menu_ok')||vi.menuOk, aF=lsGet('ack_final')||vi.final, ask=!fin&&vi.askFinal;
   return `<div class="sec"><div class="sec-h"><h2>מה האולם צריך מכם עכשיו</h2></div><div class="bud">
    <div class="todo"><div><b>אישור התפריט</b><small>${menu?(aM?'נקלט אצל האולם ✓':'נשלח. ממתינים שהאולם יקלוט'):'האולם מחכה לאישור הסופי שלכם'}</small></div>${menu?'<span class="okc">✓</span>':'<button class="btn" data-menuok>אישור</button>'}</div>
@@ -720,6 +731,15 @@ function icsFile(){ const z=n=>String(n).padStart(2,'0'), dt=d=>d.getFullYear()+
   L.push(ev('wedding-'+dt(EVENT),new Date(EVENT),'החתונה שלנו 💍',VN,['-P7D','-P1D'])); L.push('END:VCALENDAR'); return L.join('\r\n') }
 function downloadIcs(){ try{ const b=new Blob([icsFile()],{type:'text/calendar;charset=utf-8'}), u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download='wedding-reminders.ics'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(u); a.remove() },2000);
   openSheet(`<h3>התזכורות מוכנות</h3><p class="lead">נפתח קובץ יומן עם ${openByUrgency().length} תאריכי יעד ותאריך החתונה. אשרו "הוספה ליומן", והטלפון יזכיר לכם 3 ימים לפני כל תאריך ובבוקר של היום, גם כשהאפליקציה סגורה.</p><p class="lead" style="font-size:.85rem">באייפון: "הוסף הכול". באנדרואיד: בחרו את יומן Google.</p><button class="sbtn" data-close>הבנתי</button>`) }catch(e){ toast('לא הצלחנו ליצור את קובץ היומן') } }
+/* האולם: יש משהו שהאולם מחכה לו מהזוג? */
+function hallPending(){ const vi=VI()||{}; return !(lsGet('coupleMenuOk')||vi.menuOk) || !(lsGet('coupleFinalN')||vi.final) }
+function hallSub(){ const vi=VI(); const unread=myMsgs().filter(m=>!lsGet('ack_msg_'+m.id)).length;
+  if(vi&&vi.nxt) return 'התשלום הבא: '+fmt(vi.nxt.amt)+(vi.nxt.due?' עד '+fd(pdk(vi.nxt.due)):'');
+  if(vi&&vi.bal<=0) return 'הכול שולם ✓ · חוזה, לו״ז ושאלות לאולם';
+  return 'מה סגרנו, תשלומים, לו״ז ושאלות לאולם'+(unread?' · '+unread+' הודעות ממתינות':'') }
+function hallView(){ return `<div class="pg"><button class="bk" data-go="home">‹ חזרה לבית</button>
+  <p class="eyebrow">האולם שלכם</p><h1 class="hh1">${esc(VN)}</h1>
+  ${hallPending()?hallAsks():''}${dealCard()}${contactCard()}</div>` }
 const demoPill=()=>'<div class="demopill">תצוגה לדוגמה. בגרסה המלאה זה מחובר לשירות אמיתי.</div>';
 function home(){
   const wk=Math.floor(days/7), mo=Math.floor(days/30.44);
@@ -734,15 +754,11 @@ function home(){
         <div class="cdt"><span>עד החתונה</span><b>${fd(EVENT)}</b><div class="pills"><em>${wk} שבועות</em><em>${mo} חודשים</em></div></div></div>
       <div class="prog"><div class="row"><span>הושלמו ${tDone()} מתוך ${TASKS.length} משימות</span><em>${TASKS.length-tDone()} נשארו</em></div><div class="bb"><b style="--w:${Math.round(tDone()/TASKS.length*100)}%"></b></div></div>
     </div>
-    ${coachCard()}${hallAsks()}${dealCard()}${contactCard()}
-    <div class="sec"><div class="sec-h"><h2>המשימות הבאות</h2><small>${nts.length>1?'החליקו לעוד':''}</small></div>
-      <div class="tcar">${nts.map((n,i)=>`<div class="next"><span class="tag"><i></i>${!n.id?'':lvl(n)==='late'?'באיחור':lvl(n)==='now'?'דחוף עכשיו':i===0?'המשימה הבאה':'אחר כך'}</span><h3>${esc(n.n)}</h3><p>${esc(n.d||'')}</p>
-        <div class="meta"><span>${n.id?esc(dueTxt(n)):''}</span>${n.cost?`<span>טווח מחירים <b><bdi dir="ltr">${n.cost}</bdi></b></span>`:''}</div>
-        <button class="btn" data-go="ai"><svg viewBox="0 0 24 24">${IC.ai}</svg>שאלו את המלווה</button></div>`).join('')}</div></div>
-    ${(()=>{ const n=paySum().next; if(!n) return ''; const d=daysTo(n.due); if(d>30) return ''; return `<div class="sec"><div class="sec-h"><h2>תשלום קרוב</h2></div><button class="tl2" data-go="budget"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg></span><span class="tx"><b>${esc(n.name)} · ${esc(n.n)}: ${fmt(n.amt)}</b><small>${payWhen(n)}</small></span>${CHEV}</button></div>` })()}
-    <div class="sec"><div class="sec-h"><h2>התקציב בקצרה</h2><small>${pct}% נוצל</small></div>
-      <div class="bud"><div class="row"><small>נשאר</small><small>מתוך ${fmt(BUDGET)}</small></div><div class="big" id="bl">0</div><div class="bb"><b style="--w:${pct}%"></b></div></div></div>
-    <div class="sec"><div class="sec-h"><h2>כלים לתכנון</h2></div><div class="tools">
+    ${coachCard()}${hallPending()?hallAsks():''}
+    <div class="sec"><div class="sec-h"><h2>קיצורים</h2></div><div class="tools">
+      <button class="tl2" data-go="hall"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span><span class="tx"><b>האולם שלכם</b><small>${esc(hallSub())}</small></span>${CHEV}</button>
+      ${(()=>{ const n=paySum().next; if(!n) return ''; const d=daysTo(n.due); if(d>30) return ''; return `<button class="tl2" data-go="budget"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg></span><span class="tx"><b>תשלום קרוב לספק: ${fmt(n.amt)}</b><small>${esc(n.name)} · ${payWhen(n)}</small></span>${CHEV}</button>` })()}
+      <button class="tl2" data-go="budget"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3.2 5 1.4 5 3.3-2.2 3-5 3-5-1.1-5-3"/></svg></span><span class="tx"><b>התקציב</b><small>נשארו ${fmt(leftNow())} · ${pct}% נוצל</small></span>${CHEV}</button>
       <button class="tl2" data-go="contracts"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg></span><span class="tx"><b>סורק חוזים</b><small>${CONT.length} חוזים נסרקו · בדקו לפני שחותמים</small></span>${CHEV}</button>
       <button class="tl2" data-go="seating"><span class="ti2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="4" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/></svg></span><span class="tx"><b>הושבה</b><small>הושבו ${seated()} מתוך ${yesPeople()} אורחים</small></span>${CHEV}</button>
     </div></div>
@@ -1441,7 +1457,7 @@ function render(){
   if(tab!=='ai' && $('msgs')) stashChat();
   $('tabs').innerHTML = TABS.map(t=>`<button class="tb ${t[0]==='ai'?'ai':''} ${isOn(t[0])?'on':''}" data-tab="${t[0]}">${t[0]==='ai'?`<span class="ico"><svg viewBox="0 0 24 24">${IC.ai}</svg>${tab==='ai'?'':'<i class="badge"></i>'}</span>`:`<svg viewBox="0 0 24 24">${IC[t[0]]}</svg>`}${t[1]}</button>`).join('');
   $('view').className = (tab==='ai'||(tab==='rsvp'&&INTRO.on)) ? 'chatmode' : '';
-  $('view').innerHTML = tab==='home' ? home() : tab==='ai' ? chatView() : tab==='tasks' ? planSeg('tasks')+tasksView() : tab==='budget' ? budgetView() : tab==='vendors' ? planSeg('vendors')+vendorsView() : tab==='contracts' ? contractsView() : tab==='rsvp' ? rsvpView() : tab==='seating' ? seatingView() : stub(tab); $('view').scrollTop = 0; $('view').onscroll = tab==='home' ? homeScroll : null;
+  $('view').innerHTML = tab==='home' ? home() : tab==='hall' ? hallView() : tab==='ai' ? chatView() : tab==='tasks' ? planSeg('tasks')+tasksView() : tab==='budget' ? budgetView() : tab==='vendors' ? planSeg('vendors')+vendorsView() : tab==='contracts' ? contractsView() : tab==='rsvp' ? rsvpView() : tab==='seating' ? seatingView() : stub(tab); $('view').scrollTop = 0; $('view').onscroll = tab==='home' ? homeScroll : null;
   if(tab==='ai') initChat();
   if(tab==='rsvp'&&INTRO.on) introShow(INTRO.i);
   if(tab==='home'){ count($('dn'),days,n=>Math.round(n),1200,300); count($('bl'),leftNow(),fmt,1200,400) }
@@ -1458,7 +1474,7 @@ let lastAck=''; const ackSig=()=>(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_fina
 /* האולם שינה תאריך או כמות: מעדכנים את האפליקציה כולה */
 function venueDateSync(){ const vi=VI(); if(!vi||!vi.date) return false; try{ const st=Offer.state(); if(st.date!==vi.date){ const k='dsync_'+vi.date; if(sessionStorage.getItem(k)) return false; sessionStorage.setItem(k,'1'); Offer.set(s=>{ s.date=vi.date; if(vi.guests) s.guests=vi.guests }); location.reload(); return true } }catch(e){} return false }
 lastAck=ackSig(); venueDateSync();
-setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; const ae=document.activeElement; if(tab==='home'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
+setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; const ae=document.activeElement; if((tab==='home'||tab==='hall')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
 </script>
 </body>
 </html>

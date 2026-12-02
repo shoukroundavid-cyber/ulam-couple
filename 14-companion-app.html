@@ -609,6 +609,27 @@ a.pill{text-decoration:none}
 .ivtap{position:absolute;top:0;bottom:0;width:36%;z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ivtap.r{right:0}.ivtap.l{left:0}
 .ivtap.ivlast{bottom:130px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* ===== עיצוב v2: נקי ורך יותר (2.12.2026) =====
+   טקסט משני כהה יותר (ניגודיות 5.5:1 במקום 3.9:1), בלי ריווח אותיות בעברית,
+   כפתורים בלי הילה כחולה, כרטיסים בלי מסגרת ועם צל עדין אחד. */
+:root{--muted:#5F656E;--line:#ECE6DB}
+.eyebrow{letter-spacing:0;font-size:12.5px;font-weight:500}
+
+.fld span,.own>span,.incl span,.act small,.vrec small,.next .tag,.pyh,.iv-inv small{letter-spacing:0}
+.fld span,.own>span,.incl span{font-size:12px}
+.btn,.sbtn,.payb{box-shadow:0 1px 2px rgba(20,38,61,.14),0 4px 12px -6px rgba(20,38,61,.28)}
+.sbtn.s,.sbtn:disabled{box-shadow:none}
+.btn:active,.sbtn:active,.payb:active{transform:scale(.985)}
+.addb{box-shadow:0 4px 12px -4px rgba(20,38,61,.35)}
+.bud,.next,.tk,.coach{border-color:transparent;box-shadow:0 1px 2px rgba(40,35,20,.05),0 10px 28px -16px rgba(40,35,20,.18)}
+.tk{margin-bottom:10px}
+.night{box-shadow:0 16px 36px -16px rgba(20,38,61,.5)}
+.coach.late,.coach.now{border:1px solid transparent}
+.coach.late{background:linear-gradient(180deg,#fff3ee,var(--paper) 55%)}
+.coach.now{background:linear-gradient(180deg,#fff8ec,var(--paper) 55%)}
+.coach .cr{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;margin:0!important;padding:11px 2px!important}
+.sec{margin-top:28px}
 </style>
 <script src="venue.config.js"></script>
 <script src="offer.js"></script>

@@ -480,6 +480,27 @@ a.pill{text-decoration:none}
 @keyframes halo{50%{opacity:.45}}
 .tbg.nofit{opacity:.35}
 .tbg.full .tc{fill:#F1F7F3;stroke:#9cc5ad}
+.gact3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.gact3 button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:var(--paper);border-radius:18px;padding:12px 6px;font:500 .82rem var(--sans);color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(40,35,20,.05),0 10px 24px -16px rgba(40,35,20,.18)}
+.gact3 svg{width:22px;height:22px;fill:none;stroke:var(--accent-deep);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gnud{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;border:0;text-align:start;font:inherit;color:inherit;cursor:pointer;background:linear-gradient(180deg,#fff8ec,var(--paper));border-radius:18px;padding:13px 14px;box-shadow:0 1px 2px rgba(40,35,20,.05),0 10px 24px -16px rgba(40,35,20,.18)}
+.gnud .tx{flex:1;min-width:0}.gnud b{display:block;font-weight:500}.gnud small{color:var(--muted);font-size:.78rem}.gnud .dot{width:9px;height:9px;border-radius:50%;background:#d39a3a;flex:none}.gnud>svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.8}
+.vfl button em{font-style:normal;opacity:.6;margin-inline-start:2px;font-size:.85em}
+.glist2{margin-top:12px;background:var(--paper);border-radius:20px;padding:4px 14px;box-shadow:0 1px 2px rgba(40,35,20,.05),0 10px 28px -16px rgba(40,35,20,.18)}
+.g2{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:11px 0;text-align:start;font:inherit;color:inherit;cursor:pointer}
+.g2+.g2{border-top:1px solid var(--line)}
+.g2 .tx{flex:1;min-width:0}.g2 b{display:block;font-weight:500;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g2 small{display:block;color:var(--muted);font-size:.78rem;margin-top:1px}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:500 .85rem var(--sans);letter-spacing:0}
+.av.sd-a{background:#E3EDF3;color:#2f5873}.av.sd-b{background:#F6E6EA;color:#8a4a5c}.av.lg{width:54px;height:54px;font-size:1.1rem}
+.fin2{margin-top:16px;background:var(--paper);border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(40,35,20,.05),0 10px 28px -16px rgba(40,35,20,.18)}
+.fin2 .fh{display:flex;align-items:center;gap:12px}.fin2 .fh>div{flex:1;min-width:0}.fin2 .fh b{display:block;font:400 1.1rem var(--serif)}.fin2 .fh small{color:var(--muted);font-size:.8rem}
+.fin2 .fm{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fin2 .fm span{background:var(--cream);border-radius:12px;padding:7px 11px;font-size:.8rem;color:var(--muted)}.fin2 .fm b{font:500 1rem var(--sans);color:var(--ink);margin-inline-end:5px}
+.fin2 .btn2{flex:none;white-space:nowrap}
+.gsh{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.gin{display:block;width:100%;border:0;border-bottom:1px solid transparent;background:none;font:400 1.45rem var(--serif);color:var(--ink);padding:2px 0;outline:0}
+.gin:focus{border-bottom-color:var(--accent)}.gin.sm{font:300 .95rem var(--sans);color:var(--muted);direction:ltr;text-align:right}
+.step{display:flex;align-items:center;gap:14px}.step button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font:400 1.3rem var(--sans);color:var(--ink);cursor:pointer;padding:0}.step b{font:400 1.4rem var(--serif);min-width:24px;text-align:center}
+.gdel{display:block;margin:12px auto 0;border:0;background:none;color:#a2503d;font:500 .88rem var(--sans);cursor:pointer;padding:6px}
 .sstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .sstat>div{background:var(--paper);border-radius:18px;padding:12px 12px 10px;box-shadow:0 1px 2px rgba(40,35,20,.05),0 10px 24px -16px rgba(40,35,20,.18)}
 .sstat b{display:block;font:300 1.7rem/1 var(--serif);color:var(--ink)}.sstat b small{font:400 .8rem var(--sans);color:var(--muted);margin-inline-start:2px}
@@ -932,26 +953,41 @@ const sideOf = g => g.side || (g.id%2?'a':'b');
 const yesPeople = () => GUESTS.filter(g=>g.status==='yes').reduce((a,g)=>a+g.n,0);
 const yesSide = s => GUESTS.filter(g=>g.status==='yes'&&sideOf(g)===s).reduce((a,g)=>a+g.n,0);
 let gfilt='all';
+let gq='', gside='all';
+const gInit = nm => { const w=String(nm).replace(/^משפחת\s+/,'').trim().split(/\s+/).filter(x=>x!=='ו'); const a=(w[0]||'?')[0], b=w[1]?w[1].replace(/^ו/,'')[0]:''; return a+(b||'') };
+const pplOf = st => GUESTS.filter(g=>g.status===st).reduce((a,g)=>a+g.n,0);
+const mealsBy = () => { const by={}; GUESTS.filter(g=>g.status==='yes').forEach(g=>by[g.meal]=(by[g.meal]||0)+g.n); return by };
 function guestsView(){
-  const yes=yesPeople(), no=GUESTS.filter(g=>g.status==='no').reduce((a,g)=>a+g.n,0), pend=GUESTS.filter(g=>g.status==='pending').length, tot=GUESTS.reduce((a,g)=>a+g.n,0);
+  const yes=yesPeople(), no=pplOf('no'), pendG=GUESTS.filter(g=>g.status==='pending'), pend=pendG.length, tot=GUESTS.reduce((a,g)=>a+g.n,0);
   const answered=GUESTS.filter(g=>g.status!=='pending').length, pct=GUESTS.length?Math.round(answered/GUESTS.length*100):0;
-  const list=GUESTS.filter(g=>gfilt==='all'||g.group===gfilt||g.status===gfilt||('side'+sideOf(g))===gfilt);
-  return `<div class="pg"><div class="thd"><div><p class="eyebrow">אישורי הגעה והזמנות</p><h1>מי מגיע<br>לחתונה</h1></div><button class="addb" data-gadd aria-label="הוספת מוזמן"><svg viewBox="0 0 24 24">${CI.plus}</svg></button></div>
+  const q=gq.trim(), list=GUESTS.filter(g=>(gfilt==='all'||g.status===gfilt||g.group===gfilt)&&(gside==='all'||sideOf(g)===gside)&&(!q||g.name.indexOf(q)>=0||String(g.phone).indexOf(q)>=0));
+  const cnt=k=>GUESTS.filter(g=>g.status===k).length, F=[['all','הכול',GUESTS.length],['yes','מגיעים',cnt('yes')],['pending','לא ענו',pend],['no','לא מגיעים',cnt('no')],['fam','משפחה'],['fr','חברים'],['wk','עבודה']];
+  const by=mealsBy(), special=Object.keys(by).filter(k=>k!=='reg'&&by[k]);
+  const fs=FINAL.sent, fAck=lsGet('ack_final');
+  return `<div class="pg"><div class="thd"><div><p class="eyebrow">אישורי הגעה והזמנות</p><h1>מי מגיע<br>לחתונה</h1></div></div>
     <div class="night bn"><div class="stars">${STARS}</div><div class="row2"><span>אישרו הגעה</span><span>${GUESTS.length} מוזמנים · ${tot} אנשים</span></div><div class="bigb">${yes} <small>אנשים</small></div><div class="seg"><b style="width:${pct}%"></b></div><div class="row2"><span>לא מגיעים ${no} · לא ענו ${pend}</span><span>${pct}% ענו</span></div>
       <div class="sides"><div class="sd a"><i></i><span>צד החתן</span><b>${yesSide('a')}</b></div><div class="sd b"><i></i><span>צד הכלה</span><b>${yesSide('b')}</b></div></div></div>
-    <div class="gact"><button class="gb" data-gimport><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>ייבוא מאנשי קשר</button><button class="gb" data-ginv><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 8 9 6 9-6"/></svg>הזמנה ושליחה</button></div>
-    <div class="fl vfl">${[['all','הכול'],['sidea','צד החתן'],['sideb','צד הכלה'],['fam','משפחה'],['fr','חברים'],['wk','עבודה'],['pending','לא ענו']].map(k=>`<button class="${gfilt===k[0]?'on':''}" data-gflt="${k[0]}">${k[1]}</button>`).join('')}</div>
-    <div class="glist">${list.map(g=>`<div class="gr s-${sideOf(g)}" data-gopen="${g.id}"><div class="gn"><b>${esc(g.name)}</b><small>${SIDES[sideOf(g)]} · ${GROUPS[g.group]} · ${g.n} ${g.n===1?'אדם':'אנשים'}${g.meal!=='reg'?' · '+MEALS[g.meal]:''}</small></div><span class="gs ${g.status}">${STAT[g.status]}</span></div>`).join('')||'<div class="empty2">אין מוזמנים בקבוצה הזו.</div>'}</div>
-    <div class="fin"><div><b>מספר סופי לאולם</b><small>${FINAL.sent?'נשלח ב-'+new Date(FINAL.when).toLocaleDateString('he-IL',{day:'numeric',month:'short'})+': '+FINAL.people+' אנשים':'כמות מוזמנים וארוחות, מעדכנים את האולם בזמן'}</small></div><button class="btn2 dk" data-gfinal>${FINAL.sent?'עדכון':'העברה לאולם'}</button></div>
+    <div class="gact3"><button data-gadd><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>הוספה</button><button data-gimport><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>מאנשי קשר</button><button data-ginv><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 8 9 6 9-6"/></svg>הזמנה ושליחה</button></div>
+    ${pend?`<button class="gnud" data-isend><span class="dot now"></span><span class="tx"><b>${pend} מוזמנים עוד לא ענו</b><small>שליחת תזכורת בוואטסאפ, אחד אחד או עם הבוט</small></span>${CHEV}</button>`:''}
+    <div class="trf" style="margin-top:16px"><input id="gq" value="${esc(q)}" placeholder="חיפוש לפי שם או טלפון" autocomplete="off"><div class="seg3">${[['all','הכול'],['a','חתן'],['b','כלה']].map(x=>`<button class="${gside===x[0]?'on':''}" data-gside="${x[0]}">${x[1]}</button>`).join('')}</div></div>
+    <div class="fl vfl">${F.map(k=>`<button class="${gfilt===k[0]?'on':''}" data-gflt="${k[0]}">${k[1]}${k[2]!=null?' <em>'+k[2]+'</em>':''}</button>`).join('')}</div>
+    <div class="glist2">${list.map(g=>`<button class="g2" data-gopen="${g.id}"><span class="av sd-${sideOf(g)}">${esc(gInit(g.name))}</span><span class="tx"><b>${esc(g.name)}</b><small>${g.n} ${g.n===1?'אדם':'אנשים'} · ${GROUPS[g.group]}${g.meal!=='reg'?' · '+MEALS[g.meal]:''}${g.status==='yes'&&g.table!=null?' · שולחן '+(g.table+1):''}</small></span><span class="gs ${g.status}">${STAT[g.status]}</span></button>`).join('')||'<div class="empty2">'+(q?'לא נמצא מוזמן בשם הזה.':'אין מוזמנים בקבוצה הזו.')+'</div>'}</div>
+    <div class="fin2"><div class="fh"><div><b>מספר סופי לאולם</b><small>${fs?'נשלח ב-'+new Date(FINAL.when).toLocaleDateString('he-IL',{day:'numeric',month:'short'})+': '+FINAL.people+' אנשים'+(fAck?' · נקלט אצל האולם ✓':' · ממתין שהאולם יקלוט'):'כמה מגיעים וכמה ארוחות מיוחדות. מעדכנים את האולם עד 10 ימים לפני'}</small></div><button class="btn2 dk" data-gfinal>${fs?'עדכון':'שליחה לאולם'}</button></div>
+      <div class="fm"><span><b>${yes}</b>מגיעים</span>${special.map(k=>`<span><b>${by[k]}</b>${MEALS[k]}</span>`).join('')}</div></div>
     ${yes>0?`<button class="sbtn" data-go="seating" style="margin-top:12px">להושבה (${yes} אנשים)</button>`:''}</div>`;
 }
+/* חלון מוזמן: עריכת שם וטלפון, כמה אנשים, סטטוס, ארוחה, תזכורת, ושולחן */
 function gSheet(id){ const g=GUESTS.find(x=>x.id===id); if(!g) return;
-  openSheet(`<h3>${esc(g.name)}</h3><p class="lead">${SIDES[sideOf(g)]} · ${GROUPS[g.group]} · ${g.phone}. בדמו אפשר לעדכן ידנית, ובגרסה אמיתית האורח עונה בקישור.</p>
-    <div class="own"><span>צד</span><div>${Object.keys(SIDES).map(k=>`<button class="${sideOf(g)===k?'on':''}" data-gsd="${g.id}|${k}">${SIDES[k]}</button>`).join('')}</div></div>
+  const wa='https://wa.me/972'+String(g.phone).replace(/\D/g,'').replace(/^0/,'')+'?text='+encodeURIComponent('היי '+g.name+', תזכורת קטנה מ'+nameA+' ו'+nameB+': נשמח שתאשרו הגעה לחתונה ב-'+fd(EVENT)+'. אפשר לענות כאן: [קישור לאישור הגעה]');
+  openSheet(`<div class="gsh"><span class="av lg sd-${sideOf(g)}">${esc(gInit(g.name))}</span><div style="flex:1;min-width:0"><input class="gin" id="gnm" data-gedit="${g.id}|name" value="${esc(g.name)}" aria-label="שם"><input class="gin sm" id="gph" data-gedit="${g.id}|phone" value="${esc(g.phone)}" inputmode="tel" aria-label="טלפון"></div></div>
+    ${g.status==='yes'&&g.table!=null?`<p class="lead" style="margin:6px 0 0">יושבים בשולחן ${g.table+1}</p>`:''}
     <div class="own"><span>סטטוס</span><div>${Object.keys(STAT).map(k=>`<button class="${g.status===k?'on':''}" data-gst="${g.id}|${k}">${STAT[k]}</button>`).join('')}</div></div>
-    <div class="own"><span>כמה אנשים</span><div>${[1,2,3,4,5,6].map(k=>`<button class="${g.n===k?'on':''}" data-gn="${g.id}|${k}">${k}</button>`).join('')}</div></div>
-    <div class="own"><span>סוג ארוחה</span><div>${Object.keys(MEALS).map(k=>`<button class="${g.meal===k?'on':''}" data-gm="${g.id}|${k}">${MEALS[k]}</button>`).join('')}</div></div>
-    <button class="sbtn s" data-gdel="${g.id}">הסרת מוזמן</button><button class="sbtn" data-close>סגירה</button>`) }
+    <div class="own"><span>כמה אנשים</span><div class="step"><button data-gstep="${g.id}|-1" aria-label="פחות">−</button><b>${g.n}</b><button data-gstep="${g.id}|1" aria-label="יותר">+</button></div></div>
+    <div class="own"><span>צד</span><div>${Object.keys(SIDES).map(k=>`<button class="${sideOf(g)===k?'on':''}" data-gsd="${g.id}|${k}">${SIDES[k]}</button>`).join('')}</div></div>
+    <div class="own"><span>קבוצה</span><div>${Object.keys(GROUPS).map(k=>`<button class="${g.group===k?'on':''}" data-ggr="${g.id}|${k}">${GROUPS[k]}</button>`).join('')}</div></div>
+    ${g.status!=='no'?`<div class="own"><span>סוג ארוחה</span><div>${Object.keys(MEALS).map(k=>`<button class="${g.meal===k?'on':''}" data-gm="${g.id}|${k}">${MEALS[k]}</button>`).join('')}</div></div>`:''}
+    ${g.status==='pending'?`<a class="sbtn s" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${wa}">תזכורת בוואטסאפ</a>`:''}
+    <button class="sbtn" data-close>סיום</button><button class="gdel" data-gdel="${g.id}">הסרת המוזמן מהרשימה</button>`) }
 function gAddSheet(){ openSheet(`<h3>מוזמן חדש</h3><label class="fld"><span>שם</span><input id="gn1" placeholder="למשל: משפחת כהן"></label><label class="fld"><span>טלפון (לא חובה)</span><input id="gp1" inputmode="tel"></label>
   <label class="fld"><span>צד</span><select id="gs1">${Object.keys(SIDES).map(k=>`<option value="${k}">${SIDES[k]}</option>`).join('')}</select></label>
   <label class="fld"><span>קבוצה</span><select id="gg1">${Object.keys(GROUPS).map(k=>`<option value="${k}">${GROUPS[k]}</option>`).join('')}</select></label><label class="fld"><span>כמה אנשים</span><input id="gc1" type="number" min="1" value="2"></label><button class="sbtn" id="gsave">הוספה</button>`) }
@@ -967,7 +1003,7 @@ function sendSheet(){ const msg=g=>`היי ${g.name}, אנחנו ${nameA} ו${na
     <p class="vnote">דמו: הקישור לאישור הגעה הוא מקום שמור, ודף האישור לאורחים טרם נבנה.</p><button class="sbtn s" data-close>סגירה</button>`) }
 function finalSheet(){ const yes=GUESTS.filter(g=>g.status==='yes'), by={}; yes.forEach(g=>by[g.meal]=(by[g.meal]||0)+g.n);
   openSheet(`<h3>מספר סופי לאולם</h3><p class="lead">זה מה שיישלח ל${esc(VN)}. תוכלו לעדכן שוב אחרי כל שינוי.</p><div class="kv"><div><span>מגיעים</span><b>${yesPeople()} אנשים</b></div><div><span>צד החתן</span><b>${yesSide('a')}</b></div><div><span>צד הכלה</span><b>${yesSide('b')}</b></div>${Object.keys(by).map(k=>`<div><span>ארוחה ${MEALS[k]}</span><b>${by[k]}</b></div>`).join('')}</div>
-    <button class="sbtn" data-fdo>שליחה לאולם</button><button class="sbtn s" data-close>ביטול</button>`) }
+    <p class="vnote">ארוחות מיוחדות נכנסות אצל האולם ישר לתפריט של האירוע.</p><button class="sbtn" data-fdo>שליחה לאולם</button><button class="sbtn s" data-close>ביטול</button>`) }
 /* --- הושבה: סקיצת האולם ב-2D (המיקומים מוגדרים ב-venue.config.js) --- */
 const DEF_LAYOUT = (()=>{ const tb=[]; for(let r=0;r<4;r++) for(let c=0;c<3;c++) tb.push([28+c*24,61+r*21.5]); return {w:100,h:146,stage:{x:25,y:4,w:50,h:10,label:'במה'},dance:{x:28,y:20,w:44,h:28,label:'רחבת ריקודים'},bar:{x:4,y:58,w:12,h:42,label:'בר'},entrance:{x:38,y:139,w:24,h:5,label:'כניסה'},tables:tb} })();
 const SEATCFG = Object.assign({tables:12,seats:10}, Offer.V.seating||{});
@@ -1057,9 +1093,13 @@ document.addEventListener('click',e=>{
   const go=e.target.closest('[data-gopen]'); if(go){ gSheet(+go.dataset.gopen); return }
   const gs=e.target.closest('[data-gst]'); if(gs){ const [i,k]=gs.dataset.gst.split('|'); const g=GUESTS.find(x=>x.id===+i); g.status=k; if(k!=='yes') g.table=null; saveState(); gSheet(g.id); refreshTool(); return }
   const gsd=e.target.closest('[data-gsd]'); if(gsd){ const [i,k]=gsd.dataset.gsd.split('|'); const g=GUESTS.find(x=>x.id===+i); g.side=k; saveState(); gSheet(g.id); refreshTool(); return }
+  const gst2=e.target.closest('[data-gstep]'); if(gst2){ const [i,d]=gst2.dataset.gstep.split('|'); const g=GUESTS.find(x=>x.id===+i); const nn=Math.max(1,Math.min(20,g.n+(+d))); if(nn===g.n) return; g.n=nn; if(g.table!=null&&used(g.table)>SEAT.seats){ g.table=null; toast('השולחן התמלא, '+g.name+' חזרו לרשימת ההושבה') } saveState(); gSheet(g.id); refreshTool(); return }
+  const ggr=e.target.closest('[data-ggr]'); if(ggr){ const [i,k]=ggr.dataset.ggr.split('|'); const g=GUESTS.find(x=>x.id===+i); g.group=k; saveState(); gSheet(g.id); refreshTool(); return }
+  const gsi=e.target.closest('[data-gside]'); if(gsi){ gside=gsi.dataset.gside; refreshTool(); return }
   const gn=e.target.closest('[data-gn]'); if(gn){ const [i,k]=gn.dataset.gn.split('|'); const g=GUESTS.find(x=>x.id===+i); g.n=+k; g.table=null; saveState(); gSheet(g.id); refreshTool(); return }
   const gm=e.target.closest('[data-gm]'); if(gm){ const [i,k]=gm.dataset.gm.split('|'); const g=GUESTS.find(x=>x.id===+i); g.meal=k; saveState(); gSheet(g.id); refreshTool(); return }
-  const gd=e.target.closest('[data-gdel]'); if(gd){ const i=GUESTS.findIndex(x=>x.id===+gd.dataset.gdel); if(i>=0) GUESTS.splice(i,1); saveState(); closeSheet(); refreshTool(); return }
+  const gd=e.target.closest('[data-gdel]'); if(gd){ const g=GUESTS.find(x=>x.id===+gd.dataset.gdel); if(!g) return; openSheet(`<h3>להסיר את ${esc(g.name)}?</h3><p class="lead">${g.n} ${g.n===1?'אדם':'אנשים'} יורדים מהרשימה, מהספירה ומההושבה.</p><button class="sbtn" style="background:#a2503d" data-gdel2="${g.id}">כן, להסיר</button><button class="sbtn s" data-gopen="${g.id}">ביטול</button>`); return }
+  const gd2=e.target.closest('[data-gdel2]'); if(gd2){ const i=GUESTS.findIndex(x=>x.id===+gd2.dataset.gdel2); if(i>=0) GUESTS.splice(i,1); saveState(); closeSheet(); refreshTool(); toast('המוזמן הוסר'); return }
   if(e.target.closest('[data-gadd]')){ gAddSheet(); return }
   if(e.target.closest('#gsave')){ const n=$('gn1').value.trim(); if(!n){ $('gn1').focus(); return } GUESTS.push({id:Date.now()%1e8,name:n,phone:$('gp1').value.trim()||'0500000000',group:$('gg1').value,side:$('gs1').value,n:Math.max(1,+$('gc1').value||1),status:'pending',meal:'reg',invited:0,table:null}); saveState(); closeSheet(); refreshTool(); return }
   if(e.target.closest('[data-gimport]')){ const add=(n,t,i)=>GUESTS.push({id:Date.now()%1e8+i,name:n,phone:t,group:'fr',side:'a',n:1,status:'pending',meal:'reg',invited:0,table:null});
@@ -1069,7 +1109,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-isend]')){ sendSheet(); return }
   const ish=e.target.closest('[data-ishare]'); if(ish){ const g=GUESTS.find(x=>x.id===+ish.dataset.ishare); const t=`היי ${g.name}, אנחנו ${nameA} ו${nameB} ומתחתנים ב-${fd(EVENT)} ב${VN}! נשמח שתאשרו הגעה כאן: [קישור לאישור הגעה]`; try{ navigator.share({files:[invFile],text:t}).catch(()=>{}) }catch(_){ } return }
   if(e.target.closest('[data-gfinal]')){ finalSheet(); return }
-  if(e.target.closest('[data-fdo]')){ FINAL.sent=1; FINAL.when=Date.now(); FINAL.people=yesPeople(); lsSet('coupleFinalN',String(FINAL.people)); try{ localStorage.removeItem('ack_final') }catch(_){} sendEvt({evt:'final',n:FINAL.people}); saveState(); closeSheet(); refreshTool(); toast('✓ נשלח ל'+VN+': '+FINAL.people+' אנשים'); return }
+  if(e.target.closest('[data-fdo]')){ FINAL.sent=1; FINAL.when=Date.now(); FINAL.people=yesPeople(); lsSet('coupleFinalN',String(FINAL.people)); try{ localStorage.removeItem('ack_final') }catch(_){} sendEvt({evt:'final',n:FINAL.people,meals:mealsBy()}); saveState(); closeSheet(); refreshTool(); toast('✓ נשלח ל'+VN+': '+FINAL.people+' אנשים'); return }
   if(e.target.closest('[data-gauto]')){ autoSeat(); return }
   if(e.target.closest('[data-gclear]')){ openSheet(`<h3>לנקות את כל ההושבה?</h3><p class="lead">כל האורחים יחזרו לרשימת הממתינים. אפשר להושיב שוב בלחיצה על "הושבה אוטומטית".</p><button class="sbtn" data-gclear2>כן, לנקות</button><button class="sbtn s" data-close>ביטול</button>`); return }
   if(e.target.closest('[data-gclear2]')){ GUESTS.forEach(g=>g.table=null); selG=null; saveState(); closeSheet(); refreshSeating(); toast('ההושבה נוקתה'); return }
@@ -1377,7 +1417,8 @@ document.addEventListener('click',e=>{
     saveState(); closeSheet(); refreshBudget(); toast(paid?'✓ התשלום נרשם':'התשלום נוסף לרשימה'); return }
   const ak=e.target.closest('[data-ask]'); if(ak){ tab='ai'; render(); setTimeout(()=>{ S[ak.dataset.ask]() },250); return }
 });
-document.addEventListener('input',e=>{ if(e.target.id==='seatQ'){ seatQ=e.target.value; const p=e.target.selectionStart; refreshSeating(); const i=$('seatQ'); if(i){ i.focus(); try{ i.setSelectionRange(p,p) }catch(_){} } return } if(e.target.id==='gift'){ GIFT=+e.target.value; saveState(); const sp=document.activeElement; const y=$('view').scrollTop; $('view').innerHTML=budgetView(); $('view').scrollTop=y; const g=$('gift'); if(g){ g.focus() } } });
+document.addEventListener('change',e=>{ const ed=e.target.closest&&e.target.closest('[data-gedit]'); if(!ed) return; const [i,k]=ed.dataset.gedit.split('|'); const g=GUESTS.find(x=>x.id===+i); if(!g) return; const v=e.target.value.trim(); if(!v&&k==='name'){ e.target.value=g.name; return } g[k]=v; saveState(); refreshTool(); toast('נשמר') });
+document.addEventListener('input',e=>{ if(e.target.id==='gq'){ gq=e.target.value; const p=e.target.selectionStart; refreshTool(); const i=$('gq'); if(i){ i.focus(); try{ i.setSelectionRange(p,p) }catch(_){} } return } if(e.target.id==='seatQ'){ seatQ=e.target.value; const p=e.target.selectionStart; refreshSeating(); const i=$('seatQ'); if(i){ i.focus(); try{ i.setSelectionRange(p,p) }catch(_){} } return } if(e.target.id==='gift'){ GIFT=+e.target.value; saveState(); const sp=document.activeElement; const y=$('view').scrollTop; $('view').innerHTML=budgetView(); $('view').scrollTop=y; const g=$('gift'); if(g){ g.focus() } } });
 
 /* ===== משימות (הדגמה: הרשימה והתאריכים נוצרים לפי התאריך שנסגר; השמירה היא בדפדפן בלבד) ===== */
 const CATS = {all:'הכול', vend:'ספקים', cloth:'בגדים', inv:'הזמנות', org:'ארגון'};
@@ -1531,7 +1572,7 @@ let lastAck=''; const ackSig=()=>(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_fina
 /* האולם שינה תאריך או כמות: מעדכנים את האפליקציה כולה */
 function venueDateSync(){ const vi=VI(); if(!vi||!vi.date) return false; try{ const st=Offer.state(); if(st.date!==vi.date){ const k='dsync_'+vi.date; if(sessionStorage.getItem(k)) return false; sessionStorage.setItem(k,'1'); Offer.set(s=>{ s.date=vi.date; if(vi.guests) s.guests=vi.guests }); location.reload(); return true } }catch(e){} return false }
 lastAck=ackSig(); venueDateSync();
-setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; const ae=document.activeElement; if(tab==='seating'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshSeating(); return } if((tab==='home'||tab==='hall')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
+setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; const ae=document.activeElement; if(tab==='rsvp'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshTool(); return } if(tab==='seating'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshSeating(); return } if((tab==='home'||tab==='hall')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
 </script>
 </body>
 </html>

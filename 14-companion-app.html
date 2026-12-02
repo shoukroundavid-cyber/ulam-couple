@@ -688,6 +688,27 @@ a.pill{text-decoration:none}
 .tl2 b{font:500 1rem/1.3 var(--sans)}
 .tools{display:grid;gap:10px}.coach .cr{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;margin:0!important;padding:11px 2px!important}
 .sec{margin-top:28px}
+
+/* ===== עיצוב v3: רמה מקצועית (נגישות, קריאות, תחושת פרימיום) =====
+   1. טקסט רגיל במשקל 400 במקום 300 (קריא יותר בטלפון)
+   2. טבעת פוקוס למקלדת, ותמיכה ב"הפחתת תנועה"
+   3. מספרים ברוחב קבוע, פס גלילה דק, משוב לחיצה עדין
+   4. נגיעת זהב שמפניה בכרטיסים הכהים */
+:root{--gold:#C9A46A;--gold-soft:rgba(201,164,106,.22);--ease:cubic-bezier(.2,.7,.2,1)}
+body{font-weight:400;font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--accent-soft);color:var(--ink)}
+*{scrollbar-width:thin;scrollbar-color:rgba(35,38,43,.18) transparent}
+*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-thumb{background:rgba(35,38,43,.18);border-radius:8px}*::-webkit-scrollbar-track{background:transparent}
+:where(button,a,input,select,textarea,summary,[tabindex],[role="button"]):focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+:where(button,[role="button"],a.btn,.pill):not([disabled]):active{filter:brightness(.95)}
+:where(button,a,[role="button"],[data-open],[data-gopen],[data-tbl]){cursor:pointer;-webkit-tap-highlight-color:transparent}
+button[disabled],.btn[disabled]{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.pill{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pill svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.night{box-shadow:0 16px 36px -16px rgba(20,38,61,.5),inset 0 0 0 1px var(--gold-soft)}
+.night .row2 span:first-child,.night .cdt>span{color:#E3CFA8}
+.ic16{width:16px;height:16px;flex:none;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-inline-end:6px}
 </style>
 <script src="venue.config.js"></script>
 <script src="offer.js"></script>
@@ -785,7 +806,7 @@ function hallSub(){ const vi=VI(); const unread=myMsgs().filter(m=>!lsGet('ack_m
   if(vi&&vi.bal<=0) return 'הכול שולם ✓ · חוזה, לו״ז ושאלות לאולם';
   return 'מה סגרנו, תשלומים, לו״ז ושאלות לאולם'+(unread?' · '+unread+' הודעות ממתינות':'') }
 const syncBad=()=>{ try{ const H=(CS&&CS.health)||{}; return H.n>=2&&H.fail>H.ok }catch(e){ return false } };
-const syncNote=()=>syncBad()?'<div class="snote">⚠ אין כרגע חיבור לאולם. מה שתשלחו נשמר, וייצא לבד כשהחיבור יחזור.</div>':'';
+const syncNote=()=>syncBad()?'<div class="snote"><svg class="ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>אין כרגע חיבור לאולם. מה שתשלחו נשמר, וייצא לבד כשהחיבור יחזור.</div>':'';
 function hallView(){ return `<div class="pg">${BACK}${syncNote()}
   <p class="eyebrow">האולם שלכם</p><h1 class="hh1">${esc(VN)}</h1>
   ${hallPending()?hallAsks():''}${dealCard()}${contactCard()}</div>` }
@@ -838,7 +859,7 @@ function later(fn,ms){ setTimeout(()=>{ if($('msgs')) fn() },ms) }
 function reply(html,ms,after){ chatState.busy=true; const t=bot('<span class="dots"><i></i><i></i><i></i></span>'); later(()=>{ if(t) t.remove(); const b=bot(html); chatState.busy=false; if(after) after(b) },ms||1100) }
 
 const S = {
-  urgent:()=>{ me('מה דחוף עכשיו?'); const o=openByUrgency(); if(!o.length){ reply('סיימתם את כל המשימות. נשאר רק ליהנות 🎉'); return }
+  urgent:()=>{ me('מה דחוף עכשיו?'); const o=openByUrgency(); if(!o.length){ reply('סיימתם את כל המשימות. נשאר רק ליהנות.'); return }
     const late=o.filter(x=>lvl(x)==='late'), now=o.filter(x=>lvl(x)==='now'), top=(late.length||now.length)?[...late,...now].slice(0,3):o.slice(0,2), f=top[0];
     const li=top.map(x=>'<li><b>'+esc(x.n)+'</b> · '+esc(dueTxt(x))+(x.why?'<br><small style="color:var(--muted)">'+esc(x.why)+'</small>':'')+'</li>').join('');
     reply((late.length?'יש '+late.length+' דברים שעבר תאריך היעד שלהם. לפי הסדר, הכי חשוב עכשיו:':now.length?'בשבועיים הקרובים כדאי לסגור:':'אין שום דבר דחוף כרגע. הדברים הבאים בתור:')+'<ol style="margin:6px 0 0;padding-inline-start:18px">'+li+'</ol>'+(f.ai?actCard(esc(f.n),'אציג לכם את ספקי '+esc(VN)+' בתחום, עם מחירים ותקציב.','הציגו לי ספקים','מציג ספקים…',null,'vlist|'+f.ai):actCard(esc(f.n),esc(dueTxt(f)),'פתיחת המשימה','',f.id)),1200) },
@@ -1041,7 +1062,7 @@ function seatingView(){
   return `<div class="pg">${BACKR}<div class="thd"><div><p class="eyebrow">הושבה</p><h1>סידור<br>השולחנות</h1></div></div>
     <div class="sstat"><div><b>${sd}<small>/${yes}</small></b><span>הושבו</span></div><div><b>${fullN}<small>/${SEAT.tables}</small></b><span>שולחנות מלאים</span></div><div><b>${free}</b><span>מקומות פנויים</span></div></div>
     <div class="bb" style="margin-top:10px"><b style="width:${yes?Math.round(sd/yes*100):0}%"></b></div>
-    <div class="stools"><button class="pill" data-gauto>✦ הושבה אוטומטית</button><button class="pill" data-gclear>ניקוי</button><button class="pill ${sentOk?'okp':''}" data-gsend>${SEAT_SENT()?(sentOk?'נשלח לאולם ✓':'נשלח, ממתין לאולם'):'שליחה לאולם'}</button></div>
+    <div class="stools"><button class="pill" data-gauto><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/></svg>הושבה אוטומטית</button><button class="pill" data-gclear>ניקוי</button><button class="pill ${sentOk?'okp':''}" data-gsend>${SEAT_SENT()?(sentOk?'נשלח לאולם ✓':'נשלח, ממתין לאולם'):'שליחה לאולם'}</button></div>
     <div class="tray" data-tray><div class="trh"><small>${un.length?(sel?'בחרתם את <b>'+esc(sel.name)+'</b> ('+sel.n+'). הקישו על שולחן מסומן':'ממתינים להושבה: '+un.reduce((a,g)=>a+g.n,0)+' אורחים. גררו לשולחן, או הקישו על אורח ואז על שולחן'):'כולם הושבו ✓'}</small>${sel?'<button class="lnk2" data-gc="'+sel.id+'">ביטול</button>':''}</div>
      ${un.length>6?`<div class="trf"><input id="seatQ" value="${esc(q)}" placeholder="חיפוש אורח" autocomplete="off"><div class="seg3">${[['all','הכול'],['a','חתן'],['b','כלה']].map(s=>`<button class="${seatSide===s[0]?'on':''}" data-sside="${s[0]}">${s[1]}</button>`).join('')}</div></div>`:''}
      <div class="chips2">${list.map(g=>chip(g)).join('')||(un.length?'<small>אין תוצאות</small>':'')}</div></div>
@@ -1478,7 +1499,7 @@ const tDone = () => TASKS.filter(t=>t.done).length;
 const dshort = d => d.toLocaleDateString('he-IL',{day:'numeric',month:'short'});
 const SPK = '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/></svg>';
 function toast(t){ const e=$('toast'); if(!e) return; e.textContent=t; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('on'),2200) }
-function taskRow(t,i){ return `<div class="tk ${t.done?'done':''}" data-open="${t.id}" style="animation-delay:${i*.04}s"><span class="cb" data-tog="${t.id}"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></span><div class="tt"><b>${esc(t.n)}</b><small class="dl ${lvl(t)}">${t.done?'הושלם':dueTxt(t)}</small></div>${t.ai&&!t.done?`<span class="ai" title="המלווה יכול לעזור">${SPK}</span>`:''}${!t.done&&lvl(t)==='late'?'<span class="ur late">באיחור</span>':t.urgent&&!t.done?'<span class="ur">דחוף</span>':''}${t.owner!=='both'?`<span class="ow">${esc(OW[t.owner][0])}</span>`:''}<span class="ct">${CATS[t.c]}</span></div>` }
+function taskRow(t,i){ return `<div class="tk ${t.done?'done':''}" data-open="${t.id}" style="animation-delay:${i*.04}s"><span class="cb" data-tog="${t.id}"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></span><div class="tt"><b>${esc(t.n)}</b><small class="dl ${lvl(t)}">${t.done?'הושלם':dueTxt(t)}</small></div>${t.ai&&!t.done?`<span class="ai" title="המלווה יכול לעזור">${SPK}</span>`:''}${t.owner!=='both'?`<span class="ow">${esc(OW[t.owner][0])}</span>`:''}<span class="ct">${CATS[t.c]}</span></div>` }
 function groupHtml(key,h,a,max){ const shown=expand[key]||a.length<=max?a:a.slice(0,max); const more=a.length-shown.length;
   return `<div class="tg2"><h3>${h}<small>${a.length}</small></h3>${a.length?shown.map(taskRow).join(''):'<div class="empty2">אין כאן משימות.</div>'}${more>0?`<button class="more" data-more="${key}">הצגת עוד ${more}</button>`:(expand[key]&&a.length>max?`<button class="more" data-more="${key}">הצגת פחות</button>`:'')}</div>` }
 function remCard(){ const u=TASKS.filter(x=>!x.done).sort((a,b)=>(b.urgent?1:0)-(a.urgent?1:0)||a.due-b.due)[0];

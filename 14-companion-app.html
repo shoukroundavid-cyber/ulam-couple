@@ -732,13 +732,13 @@ let tab='home';
 const CS=(()=>{ try{ const w=(window.parent&&window.parent!==window)?window.parent:window; return w.CoupleSync||null }catch(e){ return null } })();
 const lsGet=k=>{ try{ return localStorage.getItem(k) }catch(e){ return null } }, lsSet=(k,v)=>{ try{ localStorage.setItem(k,v) }catch(e){} };
 /* סנכרון לאולם: ספקים והתקדמות. נשלח רק כשמשהו השתנה (חוסך הודעות בשרת החינמי) */
-let upT=null;
+let upT=null, upD=20000; /* אחרי כישלון: 20 שניות, ואז כפול בכל פעם עד 5 דקות */
 function syncUp(force){ clearTimeout(upT); upT=setTimeout(()=>{ try{
   const vl=Object.keys(vclosed).filter(c=>vclosed[c]).map(c=>({k:c,c:VDEF[c]||c,n:vclosed[c],amt:vcat[c]||0})), sv=JSON.stringify(vl);
-  if((force&&vl.length)||sv!==(lsGet('upV')||'[]')){ sendEvt({evt:'vendors',list:vl}).then(ok=>{ if(ok) lsSet('upV',sv); else setTimeout(()=>syncUp(),20000) }) }
+  if((force&&vl.length)||sv!==(lsGet('upV')||'[]')){ sendEvt({evt:'vendors',list:vl}).then(ok=>{ if(ok){ lsSet('upV',sv); upD=20000 } else { setTimeout(()=>syncUp(),upD); upD=Math.min(300000,upD*2) } }) }
   const inv=GUESTS.filter(g=>g.invited!==0).reduce((a,g)=>a+(g.n||1),0), no=GUESTS.filter(g=>g.status==='no').reduce((a,g)=>a+(g.n||1),0);
   const pr={done:tDone(),tot:TASKS.length,urgent:TASKS.filter(x=>!x.done&&x.urgent).map(x=>x.n).slice(0,3),budget:Math.round(spentNow()/BUDGET*100)||0,rsvp:{inv,yes:yesPeople(),no},late:TASKS.filter(x=>lvl(x)==='late').length}, sp=JSON.stringify(pr);
-  if(force||sp!==lsGet('upP')){ sendEvt({evt:'prog',p:pr}).then(ok=>{ if(ok) lsSet('upP',sp); else setTimeout(()=>syncUp(),20000) }) } }catch(e){} }, force?0:2500) }
+  if(force||sp!==lsGet('upP')){ sendEvt({evt:'prog',p:pr}).then(ok=>{ if(ok){ lsSet('upP',sp); upD=20000 } else { setTimeout(()=>syncUp(),upD); upD=Math.min(300000,upD*2) } }) } }catch(e){} }, force?0:2500) }
 const pushVendors=()=>syncUp();
 const VI=()=>{ try{ return JSON.parse(lsGet('venueInfo')||'null') }catch(e){ return null } };
 const pdk=s=>{ const a=String(s||'').split('-'); return new Date(+a[0],(+a[1]||1)-1,+a[2]||1) };

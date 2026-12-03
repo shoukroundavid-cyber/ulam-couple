@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
+<style>:root{--shadow-sm:0 1px 2px rgba(40,35,20,.06);--shadow-md:0 1px 2px rgba(40,35,20,.05),0 10px 28px -16px rgba(40,35,20,.18);--shadow-lg:0 2px 6px rgba(40,35,20,.06),0 18px 40px -18px rgba(40,35,20,.28);--shadow-btn:0 1px 2px rgba(20,38,61,.14),0 4px 12px -6px rgba(20,38,61,.28)}
+
 :root{color-scheme:light;--cream:#FAF7F2;--paper:#fff;--ink:#23262B;--muted:#7C8189;--line:#E6DFD2;--accent:#5E88A3;--accent-deep:#46687F;--accent-soft:#E7EFF4;--night:#14263d;--serif:'Frank Ruhl Libre',Georgia,serif;--sans:'Heebo',system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
@@ -16,13 +17,13 @@ body{background:var(--cream);color:var(--ink);font:300 16px/1.6 var(--sans)}
 #frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:var(--cream)}
 .scr{position:fixed;inset:0;z-index:45;background:var(--cream);display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(28px + env(safe-area-inset-top,0px)) 26px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;overflow-y:auto}
 .scr.on{display:flex}
-.logo{width:76px;height:76px;border-radius:22px;box-shadow:0 14px 34px rgba(20,38,61,.28);margin-bottom:22px}
+.logo{width:76px;height:76px;border-radius:22px;box-shadow:var(--shadow-lg);margin-bottom:22px}
 h1{margin:0;font:300 2.2rem/1.15 var(--serif);text-wrap:balance}
 .lead{margin:12px auto 0;max-width:30ch;color:var(--muted);font-size:1rem}
-.btn{display:block;width:100%;max-width:340px;border:0;border-radius:999px;padding:16px;background:var(--accent);color:#fff;font:500 1rem var(--sans);cursor:pointer;box-shadow:0 10px 26px rgba(94,136,163,.32);margin-top:26px}
+.btn{display:block;width:100%;max-width:340px;border:0;border-radius:999px;padding:16px;background:var(--accent);color:#fff;font:500 1rem var(--sans);cursor:pointer;box-shadow:var(--shadow-btn);margin-top:26px}
 .btn.s{background:transparent;color:var(--accent-deep);border:1px solid var(--accent);box-shadow:none;margin-top:12px}
 .lnk{margin-top:18px;border:0;background:none;color:var(--accent-deep);font:400 .9rem var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.vf{position:relative;width:min(72vw,270px);height:min(72vw,270px);margin-top:26px;border-radius:28px;overflow:hidden;background:#101c2c;display:grid;place-items:center;box-shadow:0 18px 40px rgba(20,38,61,.22);isolation:isolate;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.vf{position:relative;width:min(72vw,270px);height:min(72vw,270px);margin-top:26px;border-radius:28px;overflow:hidden;background:#101c2c;display:grid;place-items:center;box-shadow:var(--shadow-lg);isolation:isolate;-webkit-transform:translateZ(0);transform:translateZ(0)}
 .vf video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;background:#000;opacity:0;z-index:0;-webkit-transform:translateZ(0)}
 .vf.on video{opacity:1}
 .vf .ph{color:#5c7a92}
@@ -49,7 +50,7 @@ h1{margin:0;font:300 2.2rem/1.15 var(--serif);text-wrap:balance}
 #ov p{color:#9fb7cc;margin:12px 0 0}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 #dm{position:fixed;left:10px;top:calc(8px + env(safe-area-inset-top,0px));z-index:40;border:0;border-radius:999px;background:rgba(20,38,61,.55);color:#fff;font:400 .66rem var(--sans);padding:5px 10px;cursor:pointer;backdrop-filter:blur(6px)}
-#hc{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;border:0;border-radius:999px;background:var(--night);color:#fff;font:500 .9rem var(--sans);padding:12px 22px;box-shadow:0 8px 22px rgba(20,38,61,.35);cursor:pointer}
+#hc{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;border:0;border-radius:999px;background:var(--night);color:#fff;font:500 .9rem var(--sans);padding:12px 22px;box-shadow:var(--shadow-btn);cursor:pointer}
 #sh{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;background:rgba(35,38,43,.45)}
 #sh.on{display:flex}
 #sh .box{width:100%;background:var(--cream);border-radius:30px 30px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom,0px))}
@@ -59,9 +60,9 @@ h1{margin:0;font:300 2.2rem/1.15 var(--serif);text-wrap:balance}
 
 /* ===== עיצוב v2 ===== */
 :root{--muted:#5F656E;--line:#ECE6DB}
-.btn{box-shadow:0 1px 2px rgba(20,38,61,.14),0 4px 12px -6px rgba(20,38,61,.28)}
+.btn{box-shadow:var(--shadow-btn)}
 .btn.s{box-shadow:none}
-.logo{box-shadow:0 10px 26px -10px rgba(20,38,61,.45)}
+.logo{box-shadow:var(--shadow-btn)}
 
 /* ===== עיצוב v3: רמה מקצועית (נגישות, קריאות, תחושת פרימיום) =====
    1. טקסט רגיל במשקל 400 במקום 300 (קריא יותר בטלפון)

@@ -710,6 +710,16 @@ button[disabled],.btn[disabled]{opacity:.45;cursor:not-allowed}
 .night{box-shadow:0 16px 36px -16px rgba(20,38,61,.5),inset 0 0 0 1px var(--gold-soft)}
 .night .row2 span:first-child,.night .cdt>span{color:#E3CFA8}
 .ic16{width:16px;height:16px;flex:none;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-inline-end:6px}
+
+/* ===== עיצוב "הילה": רקע חם וזכוכית (כמו צד האולם) ===== */
+:root{--paper:rgba(255,255,255,.9)}
+.app{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .28  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),radial-gradient(60% 45% at 92% 0%,rgba(214,176,112,.40),transparent 70%),radial-gradient(55% 45% at 0% 14%,rgba(94,136,163,.28),transparent 70%),radial-gradient(70% 50% at 80% 100%,rgba(20,38,61,.14),transparent 72%),radial-gradient(60% 50% at 22% 72%,rgba(255,252,246,.95),transparent 70%),linear-gradient(170deg,#F8F2E8,#EEE3D1)}
+:is(.bud,.next,.tk,.tl2,.glist2,.fin2,.coach,.sstat>div,.gact3 button,.tray,.gnud,.card,.gcard,.cr,.act,.vc){backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-color:rgba(255,255,255,.85)}
+.hhd{background:rgba(248,242,232,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tabs{background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+@keyframes hrise{from{opacity:0;transform:perspective(1100px) rotateX(9deg) translateY(14px);filter:blur(9px)}to{opacity:1;transform:none;filter:none}}
+.anim .in{animation:hrise .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 50ms)}
+@media (prefers-reduced-transparency:reduce){:root{--paper:#fff}*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 </style>
 <script src="venue.config.js"></script>
 <script src="offer.js"></script>
@@ -1581,6 +1591,7 @@ function render(){
   $('tabs').innerHTML = TABS.map(t=>`<button class="tb ${t[0]==='ai'?'ai':''} ${isOn(t[0])?'on':''}" data-tab="${t[0]}">${t[0]==='ai'?`<span class="ico"><svg viewBox="0 0 24 24">${IC.ai}</svg>${tab==='ai'?'':'<i class="badge"></i>'}</span>`:`<svg viewBox="0 0 24 24">${IC[t[0]]}</svg>`}${t[1]}</button>`).join('');
   $('view').className = (tab==='ai'||(tab==='rsvp'&&INTRO.on)) ? 'chatmode' : '';
   $('view').innerHTML = tab==='home' ? home() : tab==='hall' ? hallView() : tab==='ai' ? chatView() : tab==='tasks' ? planSeg('tasks')+tasksView() : tab==='budget' ? budgetView() : tab==='vendors' ? planSeg('vendors')+vendorsView() : tab==='contracts' ? contractsView() : tab==='rsvp' ? rsvpView() : tab==='seating' ? seatingView() : stub(tab); $('view').scrollTop = 0; $('view').onscroll = tab==='home' ? homeScroll : null;
+  if(window._lt!==tab&&!(typeof INTRO!=='undefined'&&INTRO.on)&&tab!=='ai'){ window._lt=tab; const v=$('view'); [...v.querySelectorAll('.pg > *')].slice(0,12).forEach((el,i)=>{ el.classList.add('in'); el.style.setProperty('--i',i) }); v.classList.remove('anim'); void v.offsetWidth; v.classList.add('anim'); clearTimeout(window._at); window._at=setTimeout(()=>v.classList.remove('anim'),1400) }
   if(tab==='ai') initChat();
   if(tab==='rsvp'&&INTRO.on) introShow(INTRO.i);
   if(tab==='home'){ count($('dn'),days,n=>Math.round(n),1200,300); count($('bl'),leftNow(),fmt,1200,400) }

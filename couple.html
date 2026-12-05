@@ -104,11 +104,36 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 :where(.day:not(.off),.opt,.kc,.sw,.it,.mi,.cp,.pk,.chip):active{transform:scale(.97);transition:transform 160ms var(--ease-out)}
 /* קישורי טקסט: אזור לחיצה של 44 פיקסלים לפחות (נגישות) */
 .lnk{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;margin-top:6px}
+
+/* ===== Benham לכל המסכים: מסכי כניסה על צילום האולם ===== */
+:root{--ph0:url("img/exterior-night.jpg");--ph1:url("img/hall-chandeliers.jpg");--ph2:url("img/chuppah-flowers.jpg");--ph3:url("img/garden-lights.jpg")}
+.scr{background:#0b1626;color:#fff;isolation:isolate}
+.scr::before{content:"";position:fixed;inset:-4%;z-index:-1;background:linear-gradient(180deg,rgba(11,22,38,.6),rgba(11,22,38,.32) 38%,rgba(11,22,38,.9)),var(--ph0) center/cover;animation:kbc 16s ease-out both}
+#codeScr::before{background:linear-gradient(180deg,rgba(11,22,38,.6),rgba(11,22,38,.35) 38%,rgba(11,22,38,.9)),var(--ph1) center/cover}
+#recScr::before{background:linear-gradient(180deg,rgba(11,22,38,.6),rgba(11,22,38,.35) 38%,rgba(11,22,38,.9)),var(--ph3) center/cover}
+@keyframes kbc{from{transform:scale(1.08)}to{transform:scale(1)}}
+.scr h1{color:#fff;font:300 2.6rem/1.1 var(--serif);text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.scr h1::after{content:"";display:block;width:56px;height:1px;background:#C9A46A;margin:16px auto 0}
+.scr .lead{color:#EDE5D6;text-shadow:0 1px 12px rgba(0,0,0,.3)}
+.scr .st{color:#D5DDE6}.scr .st.err{color:#FFB49C}.scr .st.ok{color:#A6E6C0}
+.scr .btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.85);border-radius:2px;box-shadow:none;font-weight:400;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s ease,color .25s ease,transform 160ms var(--ease-out)}
+@media (hover:hover){.scr .btn:hover{background:#fff;color:#14263d}}
+.scr .lnk{color:#E6C98F}
+.scr .paste input{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;box-shadow:none}
+.scr .paste input::placeholder{color:rgba(255,255,255,.62)}
+.scr .hint{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#E8E1D4;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.scr .logo{box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.scr .vf{border:1px solid rgba(255,255,255,.25)}
+.scr.on>*{animation:scrIn .9s var(--ease-out) both}
+.scr.on>*:nth-child(2){animation-delay:.08s}.scr.on>*:nth-child(3){animation-delay:.16s}.scr.on>*:nth-child(n+4){animation-delay:.24s}
+@keyframes scrIn{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
+#ov{background:linear-gradient(180deg,rgba(11,22,38,.45),rgba(11,22,38,.85)),var(--ph2) center/cover}
+#ov h1{font-weight:300;font-size:3rem;text-shadow:0 2px 24px rgba(0,0,0,.4)}#ov p{color:#EDE5D6}
 </style>
-<script>window.APPV="202612051747"</script>
-<script src="venue.config.js?v=202612051747"></script>
-<script src="offer.js?v=202612051747"></script>
-<script src="sync.js?v=202612051747"></script>
+<script>window.APPV="202612051801"</script>
+<script src="venue.config.js?v=202612051801"></script>
+<script src="offer.js?v=202612051801"></script>
+<script src="sync.js?v=202612051801"></script>
 </head>
 <body>
 
@@ -296,5 +321,6 @@ CoupleSync.role('couple'); if(CoupleSync.cid()) CoupleSync.start();
 CoupleSync.on(route);
 route();
 </script>
+<script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
 </body>
 </html>

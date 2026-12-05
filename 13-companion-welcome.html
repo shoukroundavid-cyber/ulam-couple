@@ -308,9 +308,20 @@ body{font-weight:400;font-variant-numeric:lining-nums tabular-nums;-webkit-font-
 :where(button,a,[role="button"],[data-open],[data-gopen],[data-tbl]){cursor:pointer;-webkit-tap-highlight-color:transparent}
 button[disabled],.btn[disabled]{opacity:.45;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== Benham לכל המסכים: שקפי הפתיחה והסיום על צילום ===== */
+:root{--ph0:url("img/exterior-night.jpg");--ph1:url("img/hall-chandeliers.jpg");--ph2:url("img/chuppah-flowers.jpg");--ph3:url("img/garden-lights.jpg")}
+.night:not(.n2)::before{content:"";position:absolute;inset:-3%;background:linear-gradient(180deg,rgba(11,22,38,.6),rgba(11,22,38,.45) 35%,rgba(11,22,38,.72) 60%,rgba(11,22,38,.94)),var(--ph2) center 35%/cover;animation:kbw 14s ease-out both}
+.night:not(.n2):has(.live)::before{background:linear-gradient(180deg,rgba(11,22,38,.62),rgba(11,22,38,.3) 30%,rgba(11,22,38,.62) 50%,rgba(11,22,38,.9)),var(--ph0) center/cover}
+@keyframes kbw{from{transform:scale(1.1)}to{transform:scale(1)}}
+.night:not(.n2) .stars,.night:not(.n2) .lights{display:none}
+.night:not(.n2) .chup{visibility:hidden}
+.night:not(.n2) .names{text-shadow:0 2px 26px rgba(0,0,0,.4)}
+.night:not(.n2) .eyebrow,.night:not(.n2) .when,.night:not(.n2) .lbl2{color:#F1E6D2;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.night.n2::before{content:"";position:absolute;inset:-10%;background:var(--ph1) center/cover;filter:blur(26px) saturate(1.1);opacity:.3;pointer-events:none}
 </style>
-<script src="venue.config.js?v=202612051747"></script>
-<script src="offer.js?v=202612051747"></script>
+<script src="venue.config.js?v=202612051801"></script>
+<script src="offer.js?v=202612051801"></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -518,5 +529,6 @@ const hold=on=>{ $('app').classList.toggle('paused',on); if(on) clearTimeout(tim
 ['tapR','tapL'].forEach(id=>{ const el=$(id); el.addEventListener('pointerdown',()=>{ el._t=setTimeout(()=>{ el._h=1; hold(true) },280) }); el.addEventListener('pointerup',()=>{ clearTimeout(el._t); if(el._h){ el._h=0; hold(false); el._swallow=1; setTimeout(()=>el._swallow=0,50) } }) ; el.addEventListener('click',e=>{ if(el._swallow){ e.stopImmediatePropagation() } },true) });
 show(new URLSearchParams(location.search).has('s') ? +new URLSearchParams(location.search).get('s') : 0);
 </script>
+<script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
 </body>
 </html>

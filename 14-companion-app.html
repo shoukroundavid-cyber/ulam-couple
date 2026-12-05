@@ -751,9 +751,23 @@ button[disabled],.btn[disabled]{opacity:.45;cursor:not-allowed}
 /* אזורי לחיצה של 44 פיקסלים לפחות */
 .more{min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 0}
 .sw::after{content:"";position:absolute;inset:-9px -6px;border-radius:14px}
+
+/* ===== Benham לכל המסכים: צילום האולם בכרטיס הספירה, בעמוד האולם ומאחורי הזכוכית ===== */
+:root{--ph0:url("img/exterior-night.jpg");--ph1:url("img/hall-chandeliers.jpg");--ph2:url("img/chuppah-flowers.jpg");--ph3:url("img/garden-lights.jpg")}
+body::before{content:"";position:fixed;inset:-8%;z-index:-1;background:var(--ph1) center/cover;filter:blur(28px) saturate(1.1);opacity:.2;pointer-events:none}
+@media (prefers-reduced-transparency:reduce){body::before{display:none}}
+.night.ph{background:linear-gradient(180deg,rgba(11,22,38,.3),rgba(11,22,38,.62) 45%,rgba(11,22,38,.92)),var(--ph0) center 55%/cover}
+.night.ph .stars{display:none}
+.vhero{position:relative;height:210px;margin:4px 0 6px;border-radius:26px;overflow:hidden;display:flex;align-items:flex-end;padding:0 22px 20px;color:#fff;box-shadow:var(--shadow-lg)}
+.vhero .vi{position:absolute;inset:0;background:var(--ph1) center/cover;animation:kbv 14s ease-out both}
+.vhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,38,.05) 25%,rgba(11,22,38,.82))}
+.vhero .vt{position:relative;z-index:1}
+.vhero .eyebrow{color:#E6C98F;margin:0 0 4px}.vhero .hh1{color:#fff;margin:0;text-shadow:0 2px 22px rgba(0,0,0,.35)}
+@keyframes kbv{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.vhero .vi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612051747"></script>
-<script src="offer.js?v=202612051747"></script>
+<script src="venue.config.js?v=202612051801"></script>
+<script src="offer.js?v=202612051801"></script>
 </head>
 <body>
 <div class="app">
@@ -850,7 +864,7 @@ function hallSub(){ const vi=VI(); const unread=myMsgs().filter(m=>!lsGet('ack_m
 const syncBad=()=>{ try{ const H=(CS&&CS.health)||{}; return H.n>=2&&H.fail>H.ok }catch(e){ return false } };
 const syncNote=()=>syncBad()?'<div class="snote"><svg class="ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>אין כרגע חיבור לאולם. מה שתשלחו נשמר, וייצא לבד כשהחיבור יחזור.</div>':'';
 function hallView(){ return `<div class="pg">${BACK}${syncNote()}
-  <p class="eyebrow">האולם שלכם</p><h1 class="hh1">${esc(VN)}</h1>
+  <div class="vhero"><div class="vi"></div><div class="vt"><p class="eyebrow">האולם שלכם</p><h1 class="hh1">${esc(VN)}</h1></div></div>
   ${hallPending()?hallAsks():''}${dealCard()}${contactCard()}</div>` }
 const demoPill=()=>'<div class="demopill">תצוגה לדוגמה. בגרסה המלאה זה מחובר לשירות אמיתי.</div>';
 function home(){
@@ -861,7 +875,7 @@ function home(){
   let nts=openByUrgency().slice(0,5); if(!nts.length) nts=[{n:'הכול הושלם',d:'אין משימות פתוחות כרגע.',due:EVENT}];
   return `<div class="pg">
     <div class="hhd" id="hhd"><p class="hi" id="hi">היי ${NAMES}</p><p class="hsub" id="hsub">הכול בדרך לחתונה שלכם</p></div>
-    <div class="night" style="margin-top:12px"><div class="stars">${STARS}</div>
+    <div class="night ph" style="margin-top:12px"><div class="stars">${STARS}</div>
       <div class="cdrow"><div class="ring"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="46"/><circle class="fg" cx="52" cy="52" r="46" style="--off:${off}"/></svg><div><b id="dn">0</b><small>ימים</small></div></div>
         <div class="cdt"><span>עד החתונה</span><b>${fd(EVENT)}</b><div class="pills"><em>${wk} שבועות</em><em>${mo} חודשים</em></div></div></div>
       <div class="prog"><div class="row"><span>הושלמו ${tDone()} מתוך ${TASKS.length} משימות</span><em>${TASKS.length-tDone()} נשארו</em></div><div class="bb"><b style="--w:${Math.round(tDone()/TASKS.length*100)}%"></b></div></div>
@@ -1649,5 +1663,6 @@ function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel);
   if(L&&!ind._live){ ind.style.transition='none'; set(L); void ind.offsetWidth; ind.style.transition='' } ind._live=1; set(g); window['_ind'+key]=g }
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.h-hero,.night'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%') },{passive:true});
 </script>
+<script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
 </body>
 </html>

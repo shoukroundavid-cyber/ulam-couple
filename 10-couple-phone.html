@@ -211,9 +211,20 @@ button[disabled],.btn[disabled]{opacity:.45;cursor:not-allowed}
 :is(.bud,.next,.tk,.tl2,.glist2,.fin2,.coach,.card,.offer,.acc,.pay){box-shadow:var(--shadow-md),var(--glass-hi)}
 .sheet .box{background:linear-gradient(180deg,rgba(252,249,244,.94),rgba(248,243,235,.9));backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 -10px 40px -12px rgba(20,38,61,.25),var(--glass-hi)}
 .sheet .box::before{content:"";display:block;width:40px;height:5px;border-radius:99px;background:rgba(35,38,43,.18);margin:-10px auto 14px}
+
+/* ===== Benham: תמונת פתיחה בראש ההצעה ===== */
+.hero{position:relative;margin:-4px -20px 18px;height:250px;overflow:hidden;border-radius:0 0 28px 28px;color:#fff;display:flex;align-items:flex-end;padding:0 22px 22px}
+.hero .hi{position:absolute;inset:0;background:url("img/chuppah-flowers.jpg") center 40%/cover;animation:kenb 14s ease-out both}
+@keyframes kenb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,38,.05) 30%,rgba(11,22,38,.78) 100%)}
+.hero .ht{position:relative;z-index:1}
+.hero .eyebrow{color:#E6C98F;margin:0 0 6px}
+.hero .names{color:#fff;margin:0;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero .sub{color:#E8DFD0;margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.hero .hi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612051731"></script>
-<script src="offer.js?v=202612051731"></script>
+<script src="venue.config.js?v=202612051747"></script>
+<script src="offer.js?v=202612051747"></script>
 </head>
 <body>
 <div class="app">
@@ -271,7 +282,7 @@ const upRows = Offer.UPS.filter(u=>S0.ups.indexOf(u.id)>=0).map(u=>`<div class="
 let APPROVED=false; try{ APPROVED=localStorage.getItem('coupleApproved')==='1' }catch(e){}
 const V = {
 home:()=>`<div class="pg">
-  <p class="eyebrow">ההצעה שלכם</p><h1 class="names">${NAMES}</h1><p class="sub">${WD}, ${fd(EVENT)} · עוד ${days} ימים</p>
+  <div class="hero"><div class="hi" style="${(Offer.V&&Offer.V.photos&&Offer.V.photos[2])?`background-image:url(${Offer.V.photos[2]})`:''}"></div><div class="ht"><p class="eyebrow">ההצעה שלכם</p><h1 class="names">${NAMES}</h1><p class="sub">${WD}, ${fd(EVENT)} · עוד ${days} ימים</p></div></div>
   <div class="offer"><span class="lbl">מחיר ההצעה</span>${SAVE?'<div class="was" id="was"></div>':''}<div class="now" id="now"></div>${SAVE?`<span class="sv">חיסכון של ${fmt(SAVE)}</span>`:'<span class="sv">כולל הכול, ללא עלויות נסתרות</span>'}
     <div class="rows"><div><span>מקדמה לשמירת התאריך</span><b>${fmt(DEP)}</b></div><div><span>תשלום סופי עד ${fd(FINDATE)}</span><b>${fmt(FIN)}</b></div></div></div>
   <div class="sec"><div class="sec-h"><h2>מה סוכם</h2></div>

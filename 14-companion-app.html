@@ -766,8 +766,8 @@ body::before{content:"";position:fixed;inset:-8%;z-index:-1;background:var(--ph1
 @keyframes kbv{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.vhero .vi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612172039"></script>
-<script src="offer.js?v=202612172039"></script>
+<script src="venue.config.js?v=202612172049"></script>
+<script src="offer.js?v=202612172049"></script>
 </head>
 <body>
 <div class="app">
@@ -812,10 +812,10 @@ const lsGet=k=>{ try{ return localStorage.getItem(k) }catch(e){ return null } },
 /* סנכרון לאולם: ספקים והתקדמות. נשלח רק כשמשהו השתנה (חוסך הודעות בשרת החינמי) */
 let upT=null, upD=20000; /* אחרי כישלון: 20 שניות, ואז כפול בכל פעם עד 5 דקות */
 function syncUp(force){ clearTimeout(upT); upT=setTimeout(()=>{ try{
-  const vl=Object.keys(vclosed).filter(c=>vclosed[c]).map(c=>({k:c,c:VDEF[c]||c,n:vclosed[c],amt:vcat[c]||0})), sv=JSON.stringify(vl);
+  const vl=Object.keys(vclosed).filter(c=>vclosed[c]).map(c=>({k:c,c:VDEF[c]||c,n:vclosed[c]})), sv=JSON.stringify(vl);
   if((force&&vl.length)||sv!==(lsGet('upV')||'[]')){ sendEvt({evt:'vendors',list:vl}).then(ok=>{ if(ok){ lsSet('upV',sv); upD=20000 } else { setTimeout(()=>syncUp(),upD); upD=Math.min(300000,upD*2) } }) }
   const inv=GUESTS.filter(g=>g.invited!==0).reduce((a,g)=>a+(g.n||1),0), no=GUESTS.filter(g=>g.status==='no').reduce((a,g)=>a+(g.n||1),0);
-  const pr={done:tDone(),tot:TASKS.length,urgent:TASKS.filter(x=>!x.done&&x.urgent).map(x=>x.n).slice(0,3),budget:Math.round(spentNow()/BUDGET*100)||0,rsvp:{inv,yes:yesPeople(),no},late:TASKS.filter(x=>lvl(x)==='late').length}, sp=JSON.stringify(pr);
+  const pr={done:tDone(),tot:TASKS.length,urgent:TASKS.filter(x=>!x.done&&x.urgent).map(x=>x.n).slice(0,3),rsvp:{inv,yes:yesPeople(),no},late:TASKS.filter(x=>lvl(x)==='late').length}, sp=JSON.stringify(pr);
   if(force||sp!==lsGet('upP')){ sendEvt({evt:'prog',p:pr}).then(ok=>{ if(ok){ lsSet('upP',sp); upD=20000 } else { setTimeout(()=>syncUp(),upD); upD=Math.min(300000,upD*2) } }) } }catch(e){} }, force?0:2500) }
 const pushVendors=()=>syncUp();
 const VI=()=>{ try{ return JSON.parse(lsGet('venueInfo')||'null') }catch(e){ return null } };

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#FAF7F2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="האולם">
 <title>האולם</title>
@@ -131,11 +131,12 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 #ov{background:linear-gradient(180deg,rgba(11,22,38,.45),rgba(11,22,38,.85)),var(--ph2) center/cover}
 #ov h1{font-weight:500;font-size:3rem;text-shadow:0 2px 24px rgba(0,0,0,.4)}#ov p{color:#EDE5D6}
 </style>
-<script>window.APPV="202612201316"</script>
-<script src="venue.config.js?v=202612201316"></script>
-<script src="offer.js?v=202612201316"></script>
-<script src="sync.js?v=202612201316"></script>
-<link rel="stylesheet" href="entry-couple.css?v=202612201316">
+<script>window.APPV="202612201440"</script>
+<script src="venue.config.js?v=202612201440"></script>
+<script src="offer.js?v=202612201440"></script>
+<script src="firebase.config.js?v=202612201440"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
+<script src="sync.js?v=202612201440"></script><script src="cloud.js?v=202612201440"></script>
+<link rel="stylesheet" href="entry-couple.css?v=202612201440">
 </head>
 <body>
 
@@ -214,7 +215,7 @@ function route(){
 function link(pack,cid){
   try{ const st=Offer.unpack(pack); Offer.set(s=>Object.assign(s,st)); }
   catch(e){ say('הקוד לא תקין. נסו לסרוק שוב.','err'); return false }
-  lset(LK,'1'); if(CoupleSync.get()==='none') CoupleSync.setLocal('proposal'); if(cid){ CoupleSync.setCid(cid); CoupleSync.pub(cid,{s:'proposal',joined:1,from:'couple'}) }
+  lset(LK,'1'); if(CoupleSync.get()==='none') CoupleSync.setLocal('proposal'); if(cid){ CoupleSync.setCid(cid); CoupleSync.pubTry(cid,{s:'proposal',joined:1,from:'couple'}) }
   stopCam(); route(); return true;
 }
 function handle(text){
@@ -268,7 +269,7 @@ async function activateCode(){
     let m=null; for(let i=0;i<4&&!m;i++){ if(i) await new Promise(r=>setTimeout(r,1500)); const ms=await CoupleSync.fetchMsgs(code); m=ms.filter(x=>x.from==='venue'&&x.pack).pop() }
     if(!m){ cs('הקוד לא נמצא. בדקו שהאולם לחץ "הפעלה", ונסו שוב.','err'); b.disabled=false; return }
     cs('הקוד אושר ✓','ok');
-    mode=''; if(link(m.pack,code)){ if(m.s==='closed'){ CoupleSync.setLocal('closed'); CoupleSync.pub(code,{ack:'closed',from:'couple'}) } }
+    mode=''; if(link(m.pack,code)){ if(m.s==='closed'){ CoupleSync.setLocal('closed'); CoupleSync.pubTry(code,{ack:'closed',from:'couple'}) } }
     else b.disabled=false;
   }catch(e){ cs('אין חיבור לאינטרנט. נסו שוב.','err'); b.disabled=false }
 }

@@ -1,8 +1,12 @@
-/* כניסה והצעה בצד הזוג: מנטה */
-html:root{--deep:#557C70!important;--mid:#83ADA0;--accent:#557C70!important;--accent-deep:#557C70!important;--accent-soft:#EEF3EC!important;--night:#557C70!important;--cream:#FBF7F0!important;--line:#F0E8DA!important;--edge:#F0E8DA;--gold:#83ADA0!important;--serif:'Noto Serif Hebrew',serif!important;--sans:'Assistant',system-ui,sans-serif!important}
-body{font-family:'Assistant',system-ui,sans-serif!important}
-h1,h2,h3,.vn{font-family:'Noto Serif Hebrew',serif!important;font-weight:600!important;color:var(--deep)}
+/* כניסה והצעה בצד הזוג: ירוק עמוק */
+html:root{--deep:#1F5246!important;--mid:#2F6B5C;--accent:#1F5246!important;--accent-deep:#1F5246!important;--accent-soft:#EEF3EC!important;--night:#1F5246!important;--cream:#FBF7F0!important;--line:#F0E8DA!important;--edge:#F0E8DA;--gold:#2F6B5C!important;--serif:'IBM Plex Sans Hebrew',system-ui,sans-serif!important;--sans:'IBM Plex Sans Hebrew',system-ui,sans-serif!important}
+body{font-family:'IBM Plex Sans Hebrew',system-ui,sans-serif!important}
+h1,h2,h3,.vn{font-family:'Suez One',serif!important;font-weight:400!important;color:var(--deep)}
 .btn{border-radius:8px!important;box-shadow:none!important;font-weight:700}
 .btn:not(.s){background:var(--deep)!important;border-color:var(--deep)!important;color:#fff!important}
 .btn.s{background:transparent!important;color:var(--deep)!important;border:1px solid var(--deep)!important}
 .card,.box,.tk,.sc,.cp{border-radius:12px!important;box-shadow:none!important;border-color:var(--edge)!important}
+html:root{--ink:#14201C!important;--muted:#46524D!important}
+h1,.vn{font-family:'Suez One',serif!important;font-weight:400!important}
+
+.offer .now{font-weight:700!important}

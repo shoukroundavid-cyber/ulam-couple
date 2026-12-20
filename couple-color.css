@@ -1,5 +1,5 @@
-/* צד הזוג: מנטה על רקע שמנת */
-html:root[data-k]{--mid:#83ADA0;--deep:#557C70!important;--soft2:#CDE3DB!important;--pale:#E6F1ED;--ground:#FBF7F0!important;--edge:#F0E8DA!important;--tint:#EEF3EC!important;
+/* צד הזוג: ירוק עמוק על רקע שמנת */
+html:root[data-k]{--mid:#2F6B5C;--deep:#1F5246!important;--soft2:#CDE3DB!important;--pale:#E6F1ED;--ground:#FBF7F0!important;--edge:#F0E8DA!important;--tint:#EEF3EC!important;
 --bar:var(--deep)!important;--metal:var(--soft2)!important;--btn:var(--deep)!important;--accent:var(--deep)!important;--accent-deep:var(--deep)!important;--accent-soft:var(--tint)!important;--night:var(--deep)!important;--night2:var(--deep)!important;--go:var(--deep)!important;--cream:var(--ground)!important;--line:var(--edge)!important;--gold:var(--deep)!important}
 html:root[data-k] body{background:var(--ground)!important}
 html:root[data-k] header.bar{background:var(--ground)!important;border-bottom:1px solid var(--edge)!important}
@@ -17,3 +17,19 @@ html:root[data-k] nav.tabs{border-top:1px solid var(--edge)!important}
 html:root[data-k] .btn,html:root[data-k] .pill{border-color:var(--edge)}
 html:root[data-k] .card,html:root[data-k] .coach,html:root[data-k] .tiles button,html:root[data-k] .rsvp-d,html:root[data-k] .bud,html:root[data-k] nav.tabs{background:#FFFCF6!important}
 html:root[data-k] .dn-c .tr{stroke:#EDE4D5}html:root[data-k] .vhero h1,html:root[data-k] .vhero .hh1{color:#fff!important}
+
+/* כתב ברור: גופן אחר, כהה ומודגש */
+html:root[data-k]{--deep:#1F5246!important;--mid:#2F6B5C!important;--ink:#14201C!important;--muted:#46524D!important;--accent:#1F5246!important;--accent-deep:#1F5246!important;--serif:'IBM Plex Sans Hebrew',system-ui,sans-serif!important;--sans:'IBM Plex Sans Hebrew',system-ui,sans-serif!important}
+html:root[data-k] body{font-family:var(--sans)!important;font-weight:500;color:var(--ink)}
+html:root[data-k] :is(h2,h3,b,strong,button,input,select,textarea,.tiles button,.rsvp-d){font-family:var(--sans)!important}
+html:root[data-k] :is(h1,.hhd .hi,.hi,.vn){font-family:'Suez One',serif!important;font-weight:400!important}
+html:root[data-k] .hhd .hi{font-size:2.1rem!important}
+html:root[data-k] :is(b,strong,h2,h3){font-weight:700!important}
+html:root[data-k] .tiles span,html:root[data-k] .rsvp-d li,html:root[data-k] .dn-c>div small{font-size:.86rem;font-weight:600;color:var(--ink)}
+html:root[data-k] nav.tabs .tb{color:#46524D!important;font-weight:600}
+html:root[data-k] nav.tabs .tb.on{color:var(--deep)!important;font-weight:700}
+
+html:root[data-k] .ivs .ivin .h2w{font-family:'Suez One',serif!important;font-weight:400!important}
+html:root[data-k] :is(.big,.bigb,.ring b,.cdt b){font-weight:700!important}
+html:root[data-k] nav.tabs .tb{font-size:11.5px!important}
+html:root[data-k] .night .pills em{background:#ffffff1c!important}

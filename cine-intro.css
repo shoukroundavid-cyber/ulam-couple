@@ -10,7 +10,7 @@
 #app .bar{position:relative;z-index:12}
 #app .bar .vn,#app .skip{color:#fff!important}
 #app .foot{position:absolute;left:0;right:0;bottom:0;z-index:12}
-#app .btn{background:#fff!important;color:#2F5148!important;font-weight:600}
+#app .btn{background:#fff!important;color:#1F5246!important;font-weight:600}
 #app .hint{color:rgba(255,255,255,.75)!important}
 #app .night{border-radius:0!important;background:#05090B!important;padding:78px 24px 92px!important;justify-content:flex-end}
 #app .night::before{content:""!important;position:absolute!important;inset:0!important;filter:none!important;opacity:1!important;animation:cine-zoom 11s ease-out both!important;
@@ -56,9 +56,9 @@
 .ivs:has(.ivp i:nth-child(6).done) .ivbody{--shot:url(img/chuppah-flowers.jpg)}
 .ivs .ivin{position:relative;padding-top:48px!important}
 .ivs .ivin .eyebrow{color:rgba(255,255,255,.8)!important}
-.ivs .ivin .h2w{font-family:'Frank Ruhl Libre',serif!important;font-weight:300!important;font-size:2.5rem!important;line-height:1.05;color:#fff!important}
+.ivs .ivin .h2w{font-family:'Suez One',serif!important;font-weight:400!important;font-size:2.5rem!important;line-height:1.05;color:#fff!important}
 .ivs .ivin .ivl{color:rgba(255,255,255,.88)!important}
-.ivs .payb{background:#fff!important;color:#2F5148!important}
+.ivs .payb{background:#fff!important;color:#1F5246!important}
 
 @keyframes cine-zoom{from{transform:scale(1.16)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){ #app .night::before,.ivs .ivbody::before{animation:none!important} }
@@ -70,3 +70,12 @@
 
 /* שאריות זהוב במסך האולם */
 .vhero .eyebrow{color:rgba(255,255,255,.88)!important}
+
+/* הסברים: כתב מודגש */
+#app{font-family:'IBM Plex Sans Hebrew',sans-serif;font-weight:500}
+#app .night .names,#app .night .h2w,#app .bar .vn{font-family:'Suez One',serif!important;font-weight:400!important}
+#app .night .names{font-size:3.7rem!important}
+#app .night .h2w{font-size:2.5rem!important}
+.ivs .ivin .h2w{font-size:2.2rem!important}
+
+#app .night .names[style]{font-size:2.1rem!important;overflow-wrap:normal!important;word-break:normal!important}

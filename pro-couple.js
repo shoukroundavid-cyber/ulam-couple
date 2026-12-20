@@ -23,7 +23,7 @@
       tile(key('אישורי'),yes,'אישרו הגעה')+
       tile(key('משימות'),tDone()+'<small>/'+TASKS.length+'</small>','משימות נסגרו')+
       tile(key('משימות'),late,'באיחור',late?'warn':'')+'</div>'+
-      '<button class="rsvp-d" data-go="'+key('אישורי')+'"><div class="dn-c"><svg viewBox="0 0 140 140" aria-hidden="true"><circle class="tr" r="52" cx="70" cy="70"/><g transform="rotate(-90 70 70)">'+arcs+'</g></svg><div><b>'+Math.round((yes+no)/(all||1)*100)+'%</b><small>ענו</small></div></div>'+
+      '<button class="rsvp-d" data-go="'+key('אישורי')+'"><div class="dn-c"><svg viewBox="0 0 140 140" aria-hidden="true"><circle class="tr" r="52" cx="70" cy="70"/><g transform="rotate(-90 70 70)">'+arcs+'</g></svg><div><b>'+Math.round(GUESTS.filter(g=>g.status==='yes'||g.status==='no').length/(GUESTS.length||1)*100)+'%</b><small>ענו</small></div></div>'+
       '<ul>'+parts.map(p=>'<li><i style="background:'+p[2]+'"></i>'+p[0]+'<b>'+p[1]+'</b></li>').join('')+'</ul></button>');
     const pg=card.closest('.pg')||document.body;
     pg.classList.toggle('go',entering);

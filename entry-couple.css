@@ -1,0 +1,8 @@
+/* כניסה והצעה בצד הזוג: מנטה */
+html:root{--deep:#557C70!important;--mid:#83ADA0;--accent:#557C70!important;--accent-deep:#557C70!important;--accent-soft:#EEF3EC!important;--night:#557C70!important;--cream:#FBF7F0!important;--line:#F0E8DA!important;--edge:#F0E8DA;--gold:#83ADA0!important;--serif:'Noto Serif Hebrew',serif!important;--sans:'Assistant',system-ui,sans-serif!important}
+body{font-family:'Assistant',system-ui,sans-serif!important}
+h1,h2,h3,.vn{font-family:'Noto Serif Hebrew',serif!important;font-weight:600!important;color:var(--deep)}
+.btn{border-radius:8px!important;box-shadow:none!important;font-weight:700}
+.btn:not(.s){background:var(--deep)!important;border-color:var(--deep)!important;color:#fff!important}
+.btn.s{background:transparent!important;color:var(--deep)!important;border:1px solid var(--deep)!important}
+.card,.box,.tk,.sc,.cp{border-radius:12px!important;box-shadow:none!important;border-color:var(--edge)!important}

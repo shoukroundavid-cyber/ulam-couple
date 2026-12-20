@@ -1,0 +1,46 @@
+/* שכבת עיצוב בלבד לאפליקציית הזוג: רשימות, קווים דקים, פס תחתון רגיל */
+:root:root{--cream:#F2F2F4;--sand:#ECECEF;--paper:#fff;--ink:#17191A;--muted:#6E7276;--line:#E3E3E7;--accent:#1F5C4C;--accent-deep:#1F5C4C;--accent-soft:#E6EFEB;--night:#1C332D;--night2:#1C332D;--gold:#1F5C4C;--go:#D4553A;
+--serif:'Assistant',system-ui,sans-serif;--sans:'Assistant',system-ui,sans-serif;--shadow-sm:none;--shadow-md:none;--shadow-lg:none;--shadow-btn:none}
+html:root body{background:#F2F2F4!important;font-family:var(--sans)!important}
+body::before,body::after,.tind,.night::before,.night::after{display:none!important}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
+main,.pg{background:none!important}
+header.bar{background:#fff!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+header .av{background:var(--night)!important;color:#fff!important}
+h1,h2,h3,b,strong{font-family:var(--sans)!important;letter-spacing:0!important}
+.hhd{background:none!important;box-shadow:none!important;border:0!important}
+.hhd .hi{font-weight:800!important;font-size:1.9rem!important}
+
+/* ספירה לאחור: כרטיס לבן שטוח */
+.night,.night.ph{background:#fff!important;color:var(--ink)!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+.night *{color:var(--ink)!important}
+.night .ring{display:flex;align-items:center;justify-content:center}
+.night .ring svg{display:none!important}
+.night .ring b{font-size:3.4rem!important;font-weight:800!important;color:var(--accent)!important;line-height:1}
+.night .pills em{background:#F2F2F4!important;border:0!important;border-radius:6px!important}
+
+/* קבוצות רשימה */
+.card,.coach,.bud,.sec>.card,.sheet .box{background:#fff!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+.row,.ch,.todo{background:none!important;border-radius:0!important;box-shadow:none!important}
+.ch .cav2,.coach .cav2{background:var(--night)!important;border-radius:8px!important}
+.btn,.pill,button.cr,input,select,textarea,.tools button{box-shadow:none!important}
+.btn,.pill{border-radius:8px!important;font-weight:700}
+button.cr{border-radius:0!important}
+.btn.pri,.btn.primary,.btn.gold{background:var(--go)!important;border-color:var(--go)!important;color:#fff!important}
+.tools button{border-radius:10px!important;border:0!important;background:#fff!important}
+
+/* פס תחתון רגיל */
+nav.tabs{background:#fff!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
+nav.tabs .tb{background:none!important;box-shadow:none!important;color:#8A8E92!important;transform:none!important;margin-top:0!important}
+nav.tabs .tb.on{color:var(--accent)!important;font-weight:700}
+nav.tabs .tb .ico,nav.tabs .tb.ai .ico{background:none!important;box-shadow:none!important;width:auto!important;height:24px!important;margin:0 auto!important;transform:none!important;color:inherit!important;border:0!important}
+nav.tabs .tb.ai svg{color:inherit!important}
+
+/* גוברים על צבעי האולם שנקבעים מתוך venue.config */
+html:root{--accent:#1F5C4C!important;--accent-deep:#1F5C4C!important;--accent-soft:#E6EFEB!important;--cream:#F2F2F4!important;--ink:#17191A!important;--serif:'Assistant',system-ui,sans-serif!important;--sans:'Assistant',system-ui,sans-serif!important}
+.app{background:none!important}
+.hi,.vn{font-family:var(--sans)!important;font-weight:800!important}
+.night .prog{background:none!important}
+.night .prog .bb{background:#E6E6EA!important}
+.night .prog .bb>*{background:var(--accent)!important}
+.night .stars{display:none!important}

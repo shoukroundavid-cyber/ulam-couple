@@ -1,0 +1,19 @@
+/* צד הזוג: מנטה על רקע שמנת */
+html:root[data-k]{--mid:#83ADA0;--deep:#557C70!important;--soft2:#CDE3DB!important;--pale:#E6F1ED;--ground:#FBF7F0!important;--edge:#F0E8DA!important;--tint:#EEF3EC!important;
+--bar:var(--deep)!important;--metal:var(--soft2)!important;--btn:var(--deep)!important;--accent:var(--deep)!important;--accent-deep:var(--deep)!important;--accent-soft:var(--tint)!important;--night:var(--deep)!important;--night2:var(--deep)!important;--go:var(--deep)!important;--cream:var(--ground)!important;--line:var(--edge)!important;--gold:var(--deep)!important}
+html:root[data-k] body{background:var(--ground)!important}
+html:root[data-k] header.bar{background:var(--ground)!important;border-bottom:1px solid var(--edge)!important}
+html:root[data-k] header.bar .vn{color:var(--deep)!important}
+html:root[data-k] header.bar .av{background:var(--tint)!important;color:var(--deep)!important}
+html:root[data-k] .night,html:root[data-k] .night.ph{background:var(--mid)!important;box-shadow:none!important}
+html:root[data-k] .night *,html:root[data-k] .night .ring b{color:#fff!important}
+html:root[data-k] .night .ring svg .bg{stroke:#ffffff40!important}
+html:root[data-k] .night .ring svg .fg,html:root[data-k] .night svg .fg{stroke:#fff!important}
+html:root[data-k] .night .pills em,html:root[data-k] .night .prog .bb{background:#ffffff2e!important}
+html:root[data-k] .night .bb b,html:root[data-k] .night .prog .bb>*{background:#fff!important}
+html:root[data-k] .bb b{background:var(--deep)}
+html:root[data-k] h1,html:root[data-k] .hi,html:root[data-k] .sec-h h2{color:var(--deep)!important}
+html:root[data-k] nav.tabs{border-top:1px solid var(--edge)!important}
+html:root[data-k] .btn,html:root[data-k] .pill{border-color:var(--edge)}
+html:root[data-k] .card,html:root[data-k] .coach,html:root[data-k] .tiles button,html:root[data-k] .rsvp-d,html:root[data-k] .bud,html:root[data-k] nav.tabs{background:#FFFCF6!important}
+html:root[data-k] .dn-c .tr{stroke:#EDE4D5}html:root[data-k] .vhero h1,html:root[data-k] .vhero .hh1{color:#fff!important}

@@ -1,0 +1,72 @@
+/* סגנון קולנועי להסברים: צילום על כל המסך, תנועה איטית, כותרות גדולות. בלי זהב */
+
+/* ===== הסבר ההפעלה (ברוכים הבאים) ===== */
+#app{background:#05090B}
+#app .stage{position:absolute!important;inset:0}
+#app .slide{padding:0!important}
+#app .prog{position:relative;z-index:12}
+#app .prog i{background:rgba(255,255,255,.3)!important}
+#app .prog i b{background:#fff!important}
+#app .bar{position:relative;z-index:12}
+#app .bar .vn,#app .skip{color:#fff!important}
+#app .foot{position:absolute;left:0;right:0;bottom:0;z-index:12}
+#app .btn{background:#fff!important;color:#2F5148!important;font-weight:600}
+#app .hint{color:rgba(255,255,255,.75)!important}
+#app .night{border-radius:0!important;background:#05090B!important;padding:78px 24px 92px!important;justify-content:flex-end}
+#app .night::before{content:""!important;position:absolute!important;inset:0!important;filter:none!important;opacity:1!important;animation:cine-zoom 11s ease-out both!important;
+  background:linear-gradient(180deg,rgba(5,9,11,.55),rgba(5,9,11,.05) 26%,rgba(5,9,11,.55) 58%,rgba(5,9,11,.95)),var(--shot) center/cover!important}
+#app .night .stars,#app .night .lights,#app .night .chup,#app .night .grain{display:none!important}
+#app:has(.prog i:nth-child(1).run) .night{--shot:url(img/chuppah-flowers.jpg)}
+#app:has(.prog i:nth-child(2).run) .night{--shot:url(img/grand-hall.jpg)}
+#app:has(.prog i:nth-child(3).run) .night{--shot:url(img/candles-table.jpg)}
+#app:has(.prog i:nth-child(4).run) .night{--shot:url(img/hall-chandeliers.jpg)}
+#app:has(.prog i:nth-child(5).run) .night{--shot:url(img/champagne-bar.jpg)}
+#app:has(.prog i:nth-child(6).run) .night{--shot:url(img/garden-lights.jpg)}
+#app .night.n2{justify-content:flex-end;overflow:hidden}
+#app .night.n2 .eyebrow{margin-top:0!important}
+#app .night .eyebrow,#app .night .when,#app .night .lbl2,#app .night small,#app .night .fine{color:rgba(255,255,255,.82)!important}
+#app .night .names{font-size:4.2rem!important;line-height:1;margin-bottom:10px}
+#app .night .h2w{font-size:2.9rem!important;line-height:1.02;margin-bottom:16px}
+#app .night .cell{background:none!important;border:0!important;border-radius:0!important;backdrop-filter:none!important}
+#app .night .cell+.cell{border-inline-start:1px solid rgba(255,255,255,.22)!important}
+#app .night .cells{gap:0!important;border-top:1px solid rgba(255,255,255,.28);padding-top:6px}
+#app .night .bless{margin-top:14px!important}
+#app .night .bless div{background:none!important;border:0!important;padding:0!important}
+#app .night .smart,#app .night .cl{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.2)!important;color:#fff!important}
+#app .night .smart i,#app .night .cl i{background:#A9D9CB!important;box-shadow:0 0 10px #A9D9CB!important}
+#app .night .bb b{background:#A9D9CB!important}
+#app .night .bring .fg,#app .night .ring3 .fg{stroke:#A9D9CB!important}
+#app .night .smart{margin-top:12px!important}
+
+/* ===== הסבר אישורי ההגעה ===== */
+.ivs{padding:0!important}
+.ivs .ivp{position:absolute;left:8px;right:8px;top:8px;z-index:6}
+.ivs .ivp i{background:rgba(255,255,255,.3)!important}
+.ivs .ivp i b{background:#fff!important}
+.ivs .ivskip{color:#fff!important;top:22px!important;left:20px!important}
+.ivs .ivbody{margin:0!important;border-radius:0!important;background:#05090B!important}
+.ivs .ivbody::before{content:"";position:absolute;inset:0;animation:cine-zoom 11s ease-out both;
+  background:linear-gradient(180deg,rgba(5,9,11,.7),rgba(5,9,11,.45) 30%,rgba(5,9,11,.72) 62%,rgba(5,9,11,.95)),var(--shot,url(img/champagne-bar.jpg)) center/cover}
+.ivs .ivbody .stars{display:none!important}
+.ivs:has(.ivp i:nth-child(1).run) .ivbody{--shot:url(img/champagne-bar.jpg)}
+.ivs:has(.ivp i:nth-child(2).run) .ivbody{--shot:url(img/candles-table.jpg)}
+.ivs:has(.ivp i:nth-child(3).run) .ivbody{--shot:url(img/garden-lights.jpg)}
+.ivs:has(.ivp i:nth-child(4).run) .ivbody{--shot:url(img/exterior-night.jpg)}
+.ivs:has(.ivp i:nth-child(5).run) .ivbody{--shot:url(img/hall-chandeliers.jpg)}
+.ivs:has(.ivp i:nth-child(6).done) .ivbody{--shot:url(img/chuppah-flowers.jpg)}
+.ivs .ivin{position:relative;padding-top:48px!important}
+.ivs .ivin .eyebrow{color:rgba(255,255,255,.8)!important}
+.ivs .ivin .h2w{font-family:'Frank Ruhl Libre',serif!important;font-weight:300!important;font-size:2.5rem!important;line-height:1.05;color:#fff!important}
+.ivs .ivin .ivl{color:rgba(255,255,255,.88)!important}
+.ivs .payb{background:#fff!important;color:#2F5148!important}
+
+@keyframes cine-zoom{from{transform:scale(1.16)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){ #app .night::before,.ivs .ivbody::before{animation:none!important} }
+/* הכותרת הארוכה בשקופית האחרונה: בלי לשבור מילה */
+#app .night .names[style]{font-size:2.7rem!important}
+/* בלי זהוב גם בסימוני ההמתנה */
+.ivs .iv-row:not(.single) i{border-color:rgba(255,255,255,.55)!important}
+.ivs .iv-row em:not(.ok){color:rgba(255,255,255,.78)!important}
+
+/* שאריות זהוב במסך האולם */
+.vhero .eyebrow{color:rgba(255,255,255,.88)!important}

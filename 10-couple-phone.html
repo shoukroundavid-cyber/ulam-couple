@@ -45,6 +45,12 @@ h2{font:500 1.45rem/1.2 var(--serif);margin:0}
 .kv b{font:500 .98rem var(--sans);text-align:left}
 .chip{display:inline-block;font:500 .82rem var(--sans);color:#fff;background:var(--accent-deep);border-radius:999px;padding:4px 11px;white-space:nowrap}
 .chip.paid{background:var(--ink)}
+.bk>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.bk>div:first-child{border-top:0}
+.bk .n small{display:block;color:var(--muted);font-size:.82rem}
+.bk .tot{font-weight:600;border-top:2px solid var(--ink);margin-top:4px}
+.bk .m{color:var(--muted)}
+.tl{margin:14px 0 0;padding:0 18px 0 0;color:var(--muted);font-size:.88rem;line-height:1.7}
 /* מידע על האולם */
 .fac>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
 .fac>div:first-child{border-top:0}
@@ -236,9 +242,9 @@ button[disabled],.btn[disabled]{opacity:.45;cursor:not-allowed}
 .hero .sub{color:#E8DFD0;margin:6px 0 0}
 @media (prefers-reduced-motion:reduce){.hero .hi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612211705"></script>
-<script src="offer.js?v=202612211705"></script>
-<link rel="stylesheet" href="entry-couple.css?v=202612211705">
+<script src="venue.config.js?v=202612211707"></script>
+<script src="offer.js?v=202612211707"></script>
+<link rel="stylesheet" href="entry-couple.css?v=202612211707">
 </head>
 <body>
 <div class="app">
@@ -267,6 +273,17 @@ const NOW = C.total, WAS = C.original, SAVE = C.gift;
 const REQ = (C.req||[]);
 const FAC = (Offer.FAC||[]).filter(f=>f&&f.name);
 const facCls = v => /לא קיים|לא כלול/.test(v)?'no':/בתשלום/.test(v)?'pay':'';
+const TR = (Offer.V&&Offer.V.terms)||{};
+const INCL = FAC.filter(f=>/^(כלול|חינם)$/.test(f.v||''));
+const BK = () => `<div class="sec"><div class="sec-h"><h2>פירוט כספי</h2><small>${TR.vat||''}</small></div><div class="card"><div class="bk">
+  <div><div class="n"><b>${C.billable} מוזמנים × ${fmt(C.ppFinal)}</b><small>${C.kash?'כשרות '+C.kash.name+' · ':''}מחיר מנה</small></div><b>${fmt(C.food)}</b></div>
+  ${C.adj.filter(a=>a.mode==='paid').map(a=>`<div><div class="n"><b>${a.name}</b>${a.sub?`<small>${a.sub}</small>`:''}</div><b>${fmt(a.value)}</b></div>`).join('')}
+  ${C.adj.filter(a=>a.mode==='gift').map(a=>`<div><div class="n"><b>${a.name}</b></div><b class="m"><s>${fmt(a.value)}</s> מתנה</b></div>`).join('')}
+  ${INCL.map(f=>`<div><div class="n"><b>${f.name}</b></div><b class="m">כלול</b></div>`).join('')}
+  <div class="tot"><div class="n"><b>סה"כ לתשלום${TR.vat?' '+TR.vat:''}</b></div><b>${fmt(C.total)}</b></div>
+  <div><div class="n"><b>מקדמה ${Offer.DEP_PCT}%</b><small>לשמירת התאריך</small></div><b>${fmt(C.dep)}</b></div>
+  <div><div class="n"><b>יתרה לתשלום</b><small>עד ${fd(C.finDate)}</small></div><b>${fmt(C.fin)}</b></div></div>
+  <ul class="tl"><li>מחיר מוזמן נוסף: ${fmt(C.ppFinal)} למוזמן.</li>${[TR.reserve,'שעה נוספת: '+fmt(Offer.HOUR_PRICE)+'. '+(TR.extraHour||'').replace(/^שעה נוספת:[^.]*\.\s*/,''),TR.methods,TR.installments,TR.indexed,'מועד אחרון לתשלום היתרה: '+fd(C.finDate)+'.'].filter(Boolean).map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`;
 const GIFTS = C.adj.filter(a=>a.mode==='gift').map(a=>({n:a.name,s:a.sub||a.group,v:a.value}));
 const DEP = C.dep, FIN = C.fin, FINDATE = C.finDate;
 const CT = (Offer.V.contact)||{name:"האולם",role:"",phone:"",whatsapp:""};
@@ -330,6 +347,7 @@ venue:()=>`<div class="pg"><h2 style="margin-bottom:6px">מה יש באולם</h
   ${FAC.length?`<div class="card"><div class="fac">${FAC.map(f=>`<div><div class="n"><b>${f.name}</b>${f.note?`<small>${f.note}</small>`:''}</div>${f.v?`<span class="ft ${facCls(f.v)}">${f.v}</span>`:''}</div>`).join('')}</div></div>`:'<p class="note">האולם עוד לא הוסיף מידע.</p>'}
   <div class="btns" style="margin-top:18px"><button class="btn s" data-act="call">יש לכם שאלה? דברו עם האולם</button></div></div>`,
 pay:()=>`<div class="pg"><h2 style="margin-bottom:16px">לוח תשלומים</h2>
+  ${BK()}
   <div class="pays"><div class="pay first"><div class="w">מקדמה · בשמירת התאריך</div><div class="a">${fmt(DEP)}</div><div class="d">${Offer.DEP_PCT}% מסכום ההצעה</div></div>
   <div class="pay"><div class="w">תשלום סופי</div><div class="a">${fmt(FIN)}</div><div class="d">עד ${fd(FINDATE)}</div></div></div>
   <div class="valid"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>ההצעה תקפה כל עוד התאריך לא נתפס על ידי זוג אחר.</span></div>

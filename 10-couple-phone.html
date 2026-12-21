@@ -45,6 +45,18 @@ h2{font:500 1.45rem/1.2 var(--serif);margin:0}
 .kv b{font:500 .98rem var(--sans);text-align:left}
 .chip{display:inline-block;font:500 .82rem var(--sans);color:#fff;background:var(--accent-deep);border-radius:999px;padding:4px 11px;white-space:nowrap}
 .chip.paid{background:var(--ink)}
+/* מידע על האולם */
+.fac>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.fac>div:first-child{border-top:0}
+.fac .n{min-width:0}
+.fac .n b{display:block;font-weight:500}
+.fac .n small{display:block;color:var(--muted);font-size:.84rem;line-height:1.45;margin-top:2px}
+.ft{flex:none;font:500 .8rem var(--sans);border-radius:999px;padding:5px 11px;white-space:nowrap;background:var(--accent-soft);color:var(--accent-deep)}
+.ft.pay{background:#F6EBD9;color:#7A5416}
+.ft.no{background:#EEEDEA;color:#6B6F76}
+.req>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.req>div:first-child{border-top:0}
+.req .n small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
 .chip.soft{background:var(--accent-soft);color:var(--accent-deep)}
 
 /* בית: הצעה נקייה */
@@ -224,9 +236,9 @@ button[disabled],.btn[disabled]{opacity:.45;cursor:not-allowed}
 .hero .sub{color:#E8DFD0;margin:6px 0 0}
 @media (prefers-reduced-motion:reduce){.hero .hi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612211605"></script>
-<script src="offer.js?v=202612211605"></script>
-<link rel="stylesheet" href="entry-couple.css?v=202612211605">
+<script src="venue.config.js?v=202612211701"></script>
+<script src="offer.js?v=202612211701"></script>
+<link rel="stylesheet" href="entry-couple.css?v=202612211701">
 </head>
 <body>
 <div class="app">
@@ -252,6 +264,9 @@ const C = Offer.calc(), S0 = Offer.state();
 const EVENT = C.d, TODAY = new Date();
 const days = Math.max(0,Math.ceil((EVENT-TODAY)/864e5)), months = days/30.44;
 const NOW = C.total, WAS = C.original, SAVE = C.gift;
+const REQ = (C.req||[]);
+const FAC = (Offer.FAC||[]).filter(f=>f&&f.name);
+const facCls = v => /לא קיים|לא כלול/.test(v)?'no':/בתשלום/.test(v)?'pay':'';
 const GIFTS = C.adj.filter(a=>a.mode==='gift').map(a=>({n:a.name,s:a.sub||a.group,v:a.value}));
 const DEP = C.dep, FIN = C.fin, FINDATE = C.finDate;
 const CT = (Offer.V.contact)||{name:"האולם",role:"",phone:"",whatsapp:""};
@@ -270,6 +285,7 @@ const TABS = [
   ['home','הצעה','<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/>'],
   ['menu','תפריט','<path d="M6 3v8a3 3 0 0 0 3 3v7M9 3v6M12 3v6M18 3c-2 2-3 5-3 8h3v10"/>'],
   ['hours','שעות','<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>'],
+  ['venue','האולם','<path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5"/>'],
   ['pay','תשלום','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>'],
   ['notes','הערות','<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>']
 ];
@@ -293,6 +309,8 @@ home:()=>`<div class="pg">
       <div><span>מוזמנים</span><b>${C.billable}</b></div>
       <div><span>כשרות</span><b>${C.kash?C.kash.name:'—'}</b></div>
       <div><span>שעות</span><b>${S0.hours.start} – ${S0.hours.end}</b></div></div></div></div>
+  ${REQ.length?`<div class="sec"><div class="sec-h"><h2>הגברה ובר</h2><small>כלול במחיר</small></div>
+    <div class="card"><div class="req">${REQ.map(a=>`<div><div class="n"><b>${a.name}</b><small>${a.sub}</small></div><b>${fmt(a.value)}</b></div>`).join('')}</div></div></div>`:''}
   ${GIFTS.length?`<div class="sec"><div class="sec-h"><h2>ההטבות שלכם</h2><small>${GIFTS.length} הטבות</small></div>
     <div class="card"><div class="gl">${GIFTS.map(g=>`<div><div class="n"><b>${g.n}</b><small>${g.s}</small></div><div class="v"><s>${fmt(g.v)}</s><span class="chip">מתנה</span></div></div>`).join('')}</div></div></div>`:''}
   ${APPROVED?`<div class="valid" style="margin-top:22px"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span><b style="display:block;font-weight:500">אישרתם את ההצעה</b>האולם מאשר קבלת מקדמה, ואז האפליקציה להכנת האירוע נפתחת אצלכם אוטומטית.</span></div>`:`<div class="btns"><button class="btn" data-act="approve">אישור ההצעה ושמירת התאריך</button></div>`}
@@ -308,6 +326,9 @@ hours:()=>`<div class="pg"><h2 style="margin-bottom:22px">שעות ואפשרו�
     <div class="ev"><i></i><div class="t">${S0.hours.chup}</div><b>חופה</b><small>תחילת הטקס</small></div>
     <div class="ev"><i></i><div class="t">${S0.hours.end}</div><b>סיום</b><small>${durTxt} שעות ${C.extraH&&S0.hours.extraMode?`<span class="chip${S0.hours.extraMode==='paid'?' paid':''}" style="margin-right:4px">${S0.hours.extraMode==='gift'?'שעה במתנה':'שעה בתוספת'}</span>`:''}</small></div></div></div>
   <div class="sec"><div class="sec-h"><h2>אפשרויות נוספות</h2></div><div class="card">${(optRows+upRows)||'<p class="note" style="margin:16px 0">לא נבחרו אפשרויות נוספות.</p>'}</div></div></div>`,
+venue:()=>`<div class="pg"><h2 style="margin-bottom:6px">מה יש באולם</h2><p class="note" style="margin:0 0 18px">כל מה שחשוב לדעת על המקום, לפני שסוגרים.</p>
+  ${FAC.length?`<div class="card"><div class="fac">${FAC.map(f=>`<div><div class="n"><b>${f.name}</b>${f.note?`<small>${f.note}</small>`:''}</div>${f.v?`<span class="ft ${facCls(f.v)}">${f.v}</span>`:''}</div>`).join('')}</div></div>`:'<p class="note">האולם עוד לא הוסיף מידע.</p>'}
+  <div class="btns" style="margin-top:18px"><button class="btn s" data-act="call">יש לכם שאלה? דברו עם האולם</button></div></div>`,
 pay:()=>`<div class="pg"><h2 style="margin-bottom:16px">לוח תשלומים</h2>
   <div class="pays"><div class="pay first"><div class="w">מקדמה · בשמירת התאריך</div><div class="a">${fmt(DEP)}</div><div class="d">${Offer.DEP_PCT}% מסכום ההצעה</div></div>
   <div class="pay"><div class="w">תשלום סופי</div><div class="a">${fmt(FIN)}</div><div class="d">עד ${fd(FINDATE)}</div></div></div>

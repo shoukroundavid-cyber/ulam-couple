@@ -45,6 +45,14 @@ h2{font:500 1.45rem/1.2 var(--serif);margin:0}
 .kv b{font:500 .98rem var(--sans);text-align:left}
 .chip{display:inline-block;font:500 .82rem var(--sans);color:#fff;background:var(--accent-deep);border-radius:999px;padding:4px 11px;white-space:nowrap}
 .chip.paid{background:var(--ink)}
+.qh{display:grid;gap:0;font-size:.9rem}
+.qh>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.qh>div:first-child{border-top:0}
+.qh span{color:var(--muted)}
+.qh b{font-weight:500;text-align:left}
+.qh .hd{display:block;border:0;padding:0 0 10px}
+.qh .hd b{display:block;font:400 1.2rem var(--serif)}
+.qh .hd small{display:block;color:var(--muted);line-height:1.5}
 .bk>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .bk>div:first-child{border-top:0}
 .bk .n small{display:block;color:var(--muted);font-size:.82rem}
@@ -242,9 +250,9 @@ button[disabled],.btn[disabled]{opacity:.45;cursor:not-allowed}
 .hero .sub{color:#E8DFD0;margin:6px 0 0}
 @media (prefers-reduced-motion:reduce){.hero .hi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612211707"></script>
-<script src="offer.js?v=202612211707"></script>
-<link rel="stylesheet" href="entry-couple.css?v=202612211707">
+<script src="venue.config.js?v=202612211710"></script>
+<script src="offer.js?v=202612211710"></script>
+<link rel="stylesheet" href="entry-couple.css?v=202612211710">
 </head>
 <body>
 <div class="app">
@@ -275,6 +283,17 @@ const FAC = (Offer.FAC||[]).filter(f=>f&&f.name);
 const facCls = v => /לא קיים|לא כלול/.test(v)?'no':/בתשלום/.test(v)?'pay':'';
 const TR = (Offer.V&&Offer.V.terms)||{};
 const INCL = FAC.filter(f=>/^(כלול|חינם)$/.test(f.v||''));
+const MT = S0.meta||{no:'—',ver:1,at:Date.now()}, BZ=(Offer.V&&Offer.V.business)||{};
+const ISS = new Date(MT.at), EXP = new Date(MT.at+(TR.priceValidDays||14)*864e5), HOLD = new Date(MT.at+(TR.holdDays||7)*864e5);
+const QH = () => `<div class="sec"><div class="sec-h"><h2>פרטי ההצעה</h2><small>${MT.no}</small></div><div class="card"><div class="qh">
+  <div class="hd"><b>${BZ.legal||Offer.V.name||'האולם'}</b><small>${[BZ.address,BZ.id].filter(Boolean).join(' · ')}</small></div>
+  <div><span>איש קשר באולם</span><b>${CT.name}${CT.role?', '+CT.role:''} · <span dir="ltr" style="color:inherit">${CT.phone}</span></b></div>
+  <div><span>מוכן עבור</span><b>${NAMES}${S0.couple.phone?' · <span dir="ltr">'+S0.couple.phone+'</span>':''}</b></div>
+  <div><span>מספר הצעה · גרסה</span><b><span dir="ltr">${MT.no}</span> · גרסה ${MT.ver}</b></div>
+  <div><span>הופקה</span><b>${fd(ISS)}</b></div>
+  <div><span>תוקף המחיר עד</span><b>${fd(EXP)}</b></div>
+  <div><span>שמירת התאריך</span><b>${fd(EVENT)} שמור עד ${fd(HOLD)}</b></div></div>
+  <p class="note" style="margin:12px 0 0">תוקף המחיר ושמירת התאריך הם שני דברים נפרדים: המחיר תקף עד התאריך שלמעלה, והתאריך נשמר לכם עד שהוא מסומן שמור, ורק מקדמה סוגרת אותו סופית.</p></div></div>`;
 const BK = () => `<div class="sec"><div class="sec-h"><h2>פירוט כספי</h2><small>${TR.vat||''}</small></div><div class="card"><div class="bk">
   <div><div class="n"><b>${C.billable} מוזמנים × ${fmt(C.ppFinal)}</b><small>${C.kash?'כשרות '+C.kash.name+' · ':''}מחיר מנה</small></div><b>${fmt(C.food)}</b></div>
   ${C.adj.filter(a=>a.mode==='paid').map(a=>`<div><div class="n"><b>${a.name}</b>${a.sub?`<small>${a.sub}</small>`:''}</div><b>${fmt(a.value)}</b></div>`).join('')}
@@ -320,6 +339,7 @@ home:()=>`<div class="pg">
   <div class="hero"><div class="hi" style="${(Offer.V&&Offer.V.photos&&Offer.V.photos[2])?`background-image:url(${Offer.V.photos[2]})`:''}"></div><div class="ht"><p class="eyebrow">ההצעה שלכם</p><h1 class="names">${NAMES}</h1><p class="sub">${WD}, ${fd(EVENT)} · עוד ${days} ימים</p></div></div>
   <div class="offer"><span class="lbl">מחיר ההצעה</span>${SAVE?'<div class="was" id="was"></div>':''}<div class="now" id="now"></div>${SAVE?`<span class="sv">חיסכון של ${fmt(SAVE)}</span>`:'<span class="sv">כולל הכול, ללא עלויות נסתרות</span>'}
     <div class="rows"><div><span>מקדמה לשמירת התאריך</span><b>${fmt(DEP)}</b></div><div><span>תשלום סופי עד ${fd(FINDATE)}</span><b>${fmt(FIN)}</b></div></div></div>
+  ${QH()}
   <div class="sec"><div class="sec-h"><h2>מה סוכם</h2></div>
     <div class="card"><div class="kv">
       <div><span>תאריך</span><b>${WD} · ${fd(EVENT)}</b></div>
@@ -350,7 +370,7 @@ pay:()=>`<div class="pg"><h2 style="margin-bottom:16px">לוח תשלומים</h
   ${BK()}
   <div class="pays"><div class="pay first"><div class="w">מקדמה · בשמירת התאריך</div><div class="a">${fmt(DEP)}</div><div class="d">${Offer.DEP_PCT}% מסכום ההצעה</div></div>
   <div class="pay"><div class="w">תשלום סופי</div><div class="a">${fmt(FIN)}</div><div class="d">עד ${fd(FINDATE)}</div></div></div>
-  <div class="valid"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>ההצעה תקפה כל עוד התאריך לא נתפס על ידי זוג אחר.</span></div>
+  <div class="valid"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>המחיר תקף עד ${fd(EXP)}. התאריך שמור עד ${fd(HOLD)}, ורק מקדמה סוגרת אותו סופית.</span></div>
   <div class="sec"><div class="sec-h"><h2>ביטול ושינוי תאריך</h2></div>
     <div class="cx"><div class="cxr h"><span>זמן לפני האירוע</span><span>ביטול</span><span>שינוי תאריך</span></div>
     ${ROWS.map((r,i)=>`<div class="cxr ${i===CUR?'cur':''}"><span>${r.l}${i===CUR?'<span class="here">כאן</span>':''}</span><b>${r.c}%</b><b>${r.d?r.d+'%':'ללא עלות'}</b></div>`).join('')}</div>

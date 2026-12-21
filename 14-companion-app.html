@@ -767,14 +767,14 @@ body::before{content:"";position:fixed;inset:-8%;z-index:-1;background:var(--ph1
 @keyframes kbv{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.vhero .vi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612211707"></script>
-<script src="offer.js?v=202612211707"></script>
-<link rel="stylesheet" href="skin-couple.css?v=202612211707">
-<link rel="stylesheet" href="skin-lux.css?v=202612211707">
+<script src="venue.config.js?v=202612211710"></script>
+<script src="offer.js?v=202612211710"></script>
+<link rel="stylesheet" href="skin-couple.css?v=202612211710">
+<link rel="stylesheet" href="skin-lux.css?v=202612211710">
 <script>document.documentElement.dataset.c=new URLSearchParams(location.search).get('c')||'petrol'</script>
-<link rel="stylesheet" href="pro.css?v=202612211707">
-<link rel="stylesheet" href="cine-intro.css?v=202612211707">
-<link rel="stylesheet" href="couple-color.css?v=202612211707">
+<link rel="stylesheet" href="pro.css?v=202612211710">
+<link rel="stylesheet" href="cine-intro.css?v=202612211710">
+<link rel="stylesheet" href="couple-color.css?v=202612211710">
 <script>document.documentElement.dataset.k='mint'</script>
 </head>
 <body>
@@ -1670,6 +1670,6 @@ function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel);
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.h-hero,.night'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%') },{passive:true});
 </script>
 <script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
-<script src="pro-couple.js?v=202612211707"></script>
+<script src="pro-couple.js?v=202612211710"></script>
 </body>
 </html>

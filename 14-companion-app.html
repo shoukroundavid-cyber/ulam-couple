@@ -161,6 +161,7 @@ main.chatmode{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .inp{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px 12px;position:relative}
 .inp input{flex:1;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:12px 16px;font:500 .95rem var(--sans);color:var(--ink);outline:0;transition:.2s}
 .inp input:focus{border-color:var(--accent);box-shadow:var(--shadow-btn)}
+.ib2[hidden]{display:none!important}
 .ib2{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:.2s}
 .ib2:hover{border-color:var(--accent);background:var(--accent-soft)}
 .ib2 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -783,14 +784,14 @@ body::before{content:"";position:fixed;inset:-8%;z-index:-1;background:var(--ph1
 @keyframes kbv{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.vhero .vi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612241656"></script>
-<script src="offer.js?v=202612241656"></script>
-<link rel="stylesheet" href="skin-couple.css?v=202612241656">
-<link rel="stylesheet" href="skin-lux.css?v=202612241656">
+<script src="venue.config.js?v=202612241800"></script>
+<script src="offer.js?v=202612241800"></script>
+<link rel="stylesheet" href="skin-couple.css?v=202612241800">
+<link rel="stylesheet" href="skin-lux.css?v=202612241800">
 <script>document.documentElement.dataset.c=new URLSearchParams(location.search).get('c')||'petrol'</script>
-<link rel="stylesheet" href="pro.css?v=202612241656">
-<link rel="stylesheet" href="cine-intro.css?v=202612241656">
-<link rel="stylesheet" href="couple-color.css?v=202612241656">
+<link rel="stylesheet" href="pro.css?v=202612241800">
+<link rel="stylesheet" href="cine-intro.css?v=202612241800">
+<link rel="stylesheet" href="couple-color.css?v=202612241800">
 <script>document.documentElement.dataset.k='mint'</script>
 </head>
 <body>
@@ -832,6 +833,9 @@ const TITLE = {hall:'האולם שלכם',contracts:'סורק חוזים',rsvp:'
 let tab='home';
 
 const CS=(()=>{ try{ const w=(window.parent&&window.parent!==window)?window.parent:window; return w.CoupleSync||null }catch(e){ return null } })();
+/* זוג אמיתי (מחובר עם קוד מהאולם): מתחילים ריק, בלי מוזמנים וחוזים לדוגמה, ובלי כלים שעוד לא מחוברים לשירות אמיתי.
+   לתצוגה מלאה עם נתוני דוגמה פותחים את couple.html?demo */
+const LIVE=(()=>{ try{ let s=location.search; try{ s+=parent.location.search }catch(e){} return !!(CS&&CS.cid&&CS.cid())&&!/[?&]demo/.test(s) }catch(e){ return false } })();
 const lsGet=k=>{ try{ return localStorage.getItem(k) }catch(e){ return null } }, lsSet=(k,v)=>{ try{ localStorage.setItem(k,v) }catch(e){} };
 /* סנכרון לאולם: ספקים והתקדמות. נשלח רק כשמשהו השתנה (חוסך הודעות בשרת החינמי) */
 let upT=null, upD=20000; /* אחרי כישלון: 20 שניות, ואז כפול בכל פעם עד 5 דקות */
@@ -922,7 +926,7 @@ function home(){
       <button class="tl2" data-go="hall"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span><span class="tx"><b>האולם שלכם</b><small>${esc(hallSub())}</small></span>${CHEV}</button>
       ${(()=>{ const n=paySum().next; if(!n) return ''; const d=daysTo(n.due); if(d>30) return ''; return `<button class="tl2" data-go="budget"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg></span><span class="tx"><b>תשלום קרוב לספק: ${fmt(n.amt)}</b><small>${esc(n.name)} · ${payWhen(n)}</small></span>${CHEV}</button>` })()}
       <button class="tl2" data-go="budget"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3.2 5 1.4 5 3.3-2.2 3-5 3-5-1.1-5-3"/></svg></span><span class="tx"><b>התקציב</b><small>נשארו ${fmt(leftNow())} · ${pct}% נוצל</small></span>${CHEV}</button>
-      <button class="tl2" data-go="contracts"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg></span><span class="tx"><b>סורק חוזים</b><small>${CONT.length} חוזים נסרקו · בדקו לפני שחותמים</small></span>${CHEV}</button>
+      ${LIVE?'':`<button class="tl2" data-go="contracts"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg></span><span class="tx"><b>סורק חוזים</b><small>${CONT.length} חוזים נסרקו · בדקו לפני שחותמים</small></span>${CHEV}</button>`}
       <button class="tl2" data-go="seating"><span class="ti2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="4" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/></svg></span><span class="tx"><b>הושבה</b><small>הושבו ${seated()} מתוך ${yesPeople()} אורחים</small></span>${CHEV}</button>
     </div></div>
   </div>`;
@@ -964,9 +968,9 @@ const S = {
   whats:()=>{ me('<span class="qt">הודעה מהצלם בוואטסאפ</span>היי, בגלל התאריך המחיר עלה ל-10,000 ש"ח.','q'); reply(`המחיר עלה בכ-25% בלי פירוט. כדאי לבקש הסבר ולהזכיר את ההצעה הקודמת. הנה ניסוח:<div class="m" style="margin-top:8px"><span class="qt" style="border-color:var(--muted)">היי, תודה על העדכון. אפשר פירוט מה השתנה מההצעה הקודמת? נשמח להישאר באותו מחיר.</span></div>${actCard('לפתוח בוואטסאפ עם ההודעה?','אתם שולחים בעצמכם, אחרי שתעברו עליה.','פתיחה בוואטסאפ','נפתח בוואטסאפ ✓')}`,1500) },
   voice:()=>{ me('"הצלם עולה בערך שמונה אלף, תעדכן בתקציב".'); reply(`הבנתי. אעדכן את התקציב לפי זה:${actCard('צילום: ₪ 8,000',`נשאר בתקציב ${fmt(leftNow()-8000)}`,'עדכון','התקציב עודכן ✓',null,'spend|8000')}`) },
   about:id=>{ const v=vFind(id); if(!v) return; me('ספרו לי על '+esc(v.name)); const f=vFit(v); reply(`<b>${esc(v.name)}</b>, ${esc(v.type||'ספק')}. ${v.lo?'טווח מחיר: <bdi dir="ltr">₪ '+(v.lo/1000)+'–'+(v.hi/1000)+'K</bdi>'+(f?', '+VFIT[f]:'')+'.':''} ${v.avail?AVT[v.avail]+'.':''}${v.incl&&v.incl.length?'<br>כולל: '+v.incl.map(esc).join(', ')+'.':''}${v.rec?'<br>'+esc(VN)+' ממליצים: '+esc(v.rec):''}${(v.avail!=='busy'&&v.lo)?actCard('לסגור את '+esc(v.name)+'?','בערך '+fmt(vMid(v))+' · יישאר בתקציב '+fmt(BUDGET-spentNow()-vMid(v)+(vcat[v.cat]||0)),'כן, לסגור','נסגר. סימנתי את המשימה והתקציב עודכן ✓',null,'vend|'+v.cat+'|'+vMid(v)+'|'+encodeURIComponent(v.name)):''}`,1200) },
-  free:t=>{ me(esc(t)); reply('בגרסה המלאה אענה על כל שאלה. בדמו אפשר לנסות את הכפתורים שלמעלה, ההקלטה, או הצירוף.',900) }
+  free:t=>{ me(esc(t)); reply('על שאלה חופשית אני עוד לא יודע לענות. הכפתורים שלמעלה עובדים, ושאלה על האירוע אפשר לכתוב לאולם במסך "האולם שלכם".',900) }
 };
-const QUICK = [['מה דחוף עכשיו?','urgent'],['התוכנית לפי חודשים','plan'],['כמה נשאר בתקציב?','budget'],['הספקים של האולם','vendors'],['בדקו לי חוזה','contract']];
+const QUICK = [['מה דחוף עכשיו?','urgent'],['התוכנית לפי חודשים','plan'],['כמה נשאר בתקציב?','budget'],['הספקים של האולם','vendors'],...(LIVE?[]:[['בדקו לי חוזה','contract']])];
 
 function chatView(){
   return `<div class="chat">
@@ -975,10 +979,10 @@ function chatView(){
     <div class="quick" id="quick">${QUICK.map(q=>`<button data-q="${q[1]}">${q[0]}</button>`).join('')}</div>
     <div class="inp" id="inp">
       <div class="pop" id="pop"><button data-pop="contract"><svg viewBox="0 0 24 24">${CI.doc}</svg>העלאת חוזה או הצעה</button><button data-pop="whats"><svg viewBox="0 0 24 24">${CI.wa}</svg>הדבקת הודעה מוואטסאפ</button></div>
-      <button class="ib2" id="plus" aria-label="צירוף"><svg viewBox="0 0 24 24">${CI.plus}</svg></button>
+      <button class="ib2" ${LIVE?'hidden':''} id="plus" aria-label="צירוף"><svg viewBox="0 0 24 24">${CI.plus}</svg></button>
       <input id="txt" placeholder="כתבו למלווה…" autocomplete="off">
       <div class="recbar" id="recbar"><span>מקליט</span><div class="wave">${Array.from({length:22},(_,i)=>`<i style="animation-delay:${(i*.07).toFixed(2)}s"></i>`).join('')}</div></div>
-      <button class="ib2 mic" id="mic" aria-label="הקלטה"><svg viewBox="0 0 24 24">${CI.mic}</svg></button>
+      <button class="ib2 mic" ${LIVE?'hidden':''} id="mic" aria-label="הקלטה"><svg viewBox="0 0 24 24">${CI.mic}</svg></button>
       <button class="ib2 send" id="send" aria-label="שליחה"><svg viewBox="0 0 24 24">${CI.send}</svg></button>
     </div></div>`;
 }
@@ -1032,7 +1036,7 @@ const CL_SETS = [
     {t:'סעיף בלעדיות', why:'הספק מגביל אתכם ממקור צילום או תוספות אחרות.', ask:'להסיר או לצמצם את הבלעדיות'},
     {t:'תשלום סופי לפני האירוע', why:'כל הסכום משולם לפני שקיבלתם את השירות.', ask:'לשלם חלק אחרי האירוע'} ]}
 ];
-const CONT = [{id:1,name:'חוזה צלם · פריים',vendor:'פריים',score:75,date:Date.now()-5*864e5,cl:CL_SETS[0].cl}];
+const CONT = LIVE?[]:[{id:1,name:'חוזה צלם · פריים',vendor:'פריים',score:75,date:Date.now()-5*864e5,cl:CL_SETS[0].cl}];
 let scanning=false;
 function scoreColor(s){ return s>=80?'#3d6a52':s>=65?'#5E4A35':'#8d5a52' }
 function contractsView(){
@@ -1060,7 +1064,10 @@ const _gr = ['fam','fam','fam','fr','fr','fr','fam','fr','fr','wk','fr','fam','f
 const _sd = ['a','b','a','a','b','b','a','a','b','a','b','b','a','b','a','b','a','b','b','a','a','b','b','a','b','a','b','a'];
 const _n  = [5,4,2,2,2,2,4,1,2,1,2,4,2,1,2,3,2,1,2,4,1,2,1,2,3,1,2,1];
 const _st = ['yes','yes','yes','yes','yes','no','yes','yes','pending','yes','yes','yes','pending','yes','no','yes','yes','pending','yes','yes','pending','yes','yes','pending','yes','no','yes','yes'];
-const GUESTS = _nm.map((n,i)=>({id:i+1,name:n,phone:'05'+String(40000000+i*137).slice(0,8),group:_gr[i],side:_sd[i],n:_n[i],status:_st[i],meal:(i%9===3?'veg':i%13===5?'glu':'reg'),invited:1,table:null}));
+const sampleG=(n,i)=>({id:i+1,name:n,phone:'05'+String(40000000+i*137).slice(0,8),group:_gr[i],side:_sd[i],n:_n[i],status:_st[i],meal:(i%9===3?'veg':i%13===5?'glu':'reg'),invited:1,table:null});
+const GUESTS = LIVE?[]:_nm.map(sampleG);
+/* מי שכבר פתח את האפליקציה לפני התיקון שמר גם את הדוגמאות. מסירים רק אותן */
+const isSample=g=>{ const i=g.id-1, p=String(g.phone); return (_nm[i]!=null&&g.name===_nm[i]&&p===sampleG(_nm[i],i).phone)||['אורי כהן|0501234560','מאיה לוי|0501234561','דור ביטון|0501234562'].includes(g.name+'|'+p) };
 const INV = {style:'night',fileName:''}; const FINAL = {sent:0,when:0,people:0};
 let invFile=null, invUrl='';
 const sideOf = g => g.side || (g.id%2?'a':'b');
@@ -1082,17 +1089,17 @@ function guestsView(){
     <div class="night bn"><div class="stars">${STARS}</div><div class="row2"><span>אישרו הגעה</span><span>${GUESTS.length} מוזמנים · ${tot} אנשים</span></div><div class="bigb">${yes} <small>אנשים</small></div><div class="seg"><b style="width:${pct}%"></b></div><div class="row2"><span>לא מגיעים ${no} · לא ענו ${pend}</span><span>${pct}% ענו</span></div>
       <div class="sides"><div class="sd a"><i></i><span>צד החתן</span><b>${yesSide('a')}</b></div><div class="sd b"><i></i><span>צד הכלה</span><b>${yesSide('b')}</b></div></div></div>
     <div class="gact3"><button data-gadd><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>הוספה</button><button data-gimport><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>מאנשי קשר</button><button data-ginv><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 8 9 6 9-6"/></svg>הזמנה ושליחה</button></div>
-    ${pend?`<button class="gnud" data-isend><span class="dot now"></span><span class="tx"><b>${pend} מוזמנים עוד לא ענו</b><small>שליחת תזכורת בוואטסאפ, אחד אחד או עם הבוט</small></span>${CHEV}</button>`:''}
+    ${pend?`<button class="gnud" data-isend><span class="dot now"></span><span class="tx"><b>${pend} מוזמנים עוד לא ענו</b><small>שליחת תזכורת בוואטסאפ, ${LIVE?'אחד אחד':'אחד אחד או עם הבוט'}</small></span>${CHEV}</button>`:''}
     <div class="trf" style="margin-top:16px"><input id="gq" value="${esc(q)}" placeholder="חיפוש לפי שם או טלפון" autocomplete="off"><div class="seg3">${[['all','הכול'],['a','חתן'],['b','כלה']].map(x=>`<button class="${gside===x[0]?'on':''}" data-gside="${x[0]}">${x[1]}</button>`).join('')}</div></div>
     <div class="fl vfl">${F.map(k=>`<button class="${gfilt===k[0]?'on':''}" data-gflt="${k[0]}">${k[1]}${k[2]!=null?' <em>'+k[2]+'</em>':''}</button>`).join('')}</div>
-    <div class="glist2">${list.map(g=>`<button class="g2" data-gopen="${g.id}"><span class="av sd-${sideOf(g)}">${esc(gInit(g.name))}</span><span class="tx"><b>${esc(g.name)}</b><small>${g.n} ${g.n===1?'אדם':'אנשים'} · ${GROUPS[g.group]}${g.meal!=='reg'?' · '+MEALS[g.meal]:''}${g.status==='yes'&&g.table!=null?' · שולחן '+(g.table+1):''}</small></span><span class="gs ${g.status}">${STAT[g.status]}</span></button>`).join('')||'<div class="empty2">'+(q?'לא נמצא מוזמן בשם הזה.':'אין מוזמנים בקבוצה הזו.')+'</div>'}</div>
+    <div class="glist2">${list.map(g=>`<button class="g2" data-gopen="${g.id}"><span class="av sd-${sideOf(g)}">${esc(gInit(g.name))}</span><span class="tx"><b>${esc(g.name)}</b><small>${g.n} ${g.n===1?'אדם':'אנשים'} · ${GROUPS[g.group]}${g.meal!=='reg'?' · '+MEALS[g.meal]:''}${g.status==='yes'&&g.table!=null?' · שולחן '+(g.table+1):''}</small></span><span class="gs ${g.status}">${STAT[g.status]}</span></button>`).join('')||'<div class="empty2">'+(q?'לא נמצא מוזמן בשם הזה.':GUESTS.length?'אין מוזמנים בקבוצה הזו.':'הרשימה ריקה. מוסיפים מוזמנים בכפתור "הוספה" למעלה.')+'</div>'}</div>
     <div class="fin2"><div class="fh"><div><b>מספר סופי לאולם</b><small>${fs?'נשלח ב-'+new Date(FINAL.when).toLocaleDateString('he-IL',{day:'numeric',month:'short'})+': '+FINAL.people+' אנשים'+(fAck?' · נקלט אצל האולם ✓':' · ממתין שהאולם יקלוט'):'כמה מגיעים וכמה ארוחות מיוחדות. מעדכנים את האולם עד 10 ימים לפני'}</small></div><button class="btn2 dk" data-gfinal>${fs?'עדכון':'שליחה לאולם'}</button></div>
       <div class="fm"><span><b>${yes}</b>מגיעים</span>${special.map(k=>`<span><b>${by[k]}</b>${MEALS[k]}</span>`).join('')}</div></div>
     ${yes>0?`<button class="sbtn" data-go="seating" style="margin-top:12px">להושבה (${yes} אנשים)</button>`:''}</div>`;
 }
 /* חלון מוזמן: עריכת שם וטלפון, כמה אנשים, סטטוס, ארוחה, תזכורת, ושולחן */
 function gSheet(id){ const g=GUESTS.find(x=>x.id===id); if(!g) return;
-  const wa='https://wa.me/972'+String(g.phone).replace(/\D/g,'').replace(/^0/,'')+'?text='+encodeURIComponent('היי '+g.name+', תזכורת קטנה מ'+nameA+' ו'+nameB+': נשמח שתאשרו הגעה לחתונה ב-'+fd(EVENT)+'. אפשר לענות כאן: [קישור לאישור הגעה]');
+  const wa=waTo(g.phone)+'?text='+encodeURIComponent('היי '+g.name+', תזכורת קטנה מ'+nameA+' ו'+nameB+': נשמח שתאשרו הגעה לחתונה ב-'+fd(EVENT)+'. אפשר פשוט לענות להודעה הזאת.');
   openSheet(`<div class="gsh"><span class="av lg sd-${sideOf(g)}">${esc(gInit(g.name))}</span><div style="flex:1;min-width:0"><input class="gin" id="gnm" data-gedit="${g.id}|name" value="${esc(g.name)}" aria-label="שם"><input class="gin sm" id="gph" data-gedit="${g.id}|phone" value="${esc(g.phone)}" inputmode="tel" aria-label="טלפון"></div></div>
     ${g.status==='yes'&&g.table!=null?`<p class="lead" style="margin:6px 0 0">יושבים בשולחן ${g.table+1}</p>`:''}
     <div class="own"><span>סטטוס</span><div>${Object.keys(STAT).map(k=>`<button class="${g.status===k?'on':''}" data-gst="${g.id}|${k}">${STAT[k]}</button>`).join('')}</div></div>
@@ -1102,6 +1109,8 @@ function gSheet(id){ const g=GUESTS.find(x=>x.id===id); if(!g) return;
     ${g.status!=='no'?`<div class="own"><span>סוג ארוחה</span><div>${Object.keys(MEALS).map(k=>`<button class="${g.meal===k?'on':''}" data-gm="${g.id}|${k}">${MEALS[k]}</button>`).join('')}</div></div>`:''}
     ${g.status==='pending'?`<a class="sbtn s" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${wa}">תזכורת בוואטסאפ</a>`:''}
     <button class="sbtn" data-close>סיום</button><button class="gdel" data-gdel="${g.id}">הסרת המוזמן מהרשימה</button>`) }
+/* בלי מספר תקין: וואטסאפ נפתח ושואל למי לשלוח */
+const waTo=p=>{ let d=String(p||'').replace(/\D/g,''); if(d.startsWith('972')) d=d.slice(3); d=d.replace(/^0/,''); return 'https://wa.me/'+(d.length>=8?'972'+d:'') };
 function gAddSheet(){ openSheet(`<h3>מוזמן חדש</h3><label class="fld"><span>שם</span><input id="gn1" placeholder="למשל: משפחת כהן"></label><label class="fld"><span>טלפון (לא חובה)</span><input id="gp1" inputmode="tel"></label>
   <label class="fld"><span>צד</span><select id="gs1">${Object.keys(SIDES).map(k=>`<option value="${k}">${SIDES[k]}</option>`).join('')}</select></label>
   <label class="fld"><span>קבוצה</span><select id="gg1">${Object.keys(GROUPS).map(k=>`<option value="${k}">${GROUPS[k]}</option>`).join('')}</select></label><label class="fld"><span>כמה אנשים</span><input id="gc1" type="number" min="1" value="2"></label><button class="sbtn" id="gsave">הוספה</button>`) }
@@ -1111,10 +1120,10 @@ function invSheet(){ const st=INV.style, nm=NAMES, hasF=!!INV.fileName;
     <label class="upl ${st==='file'?'on':''}"><input type="file" id="invf" accept="application/pdf,image/*" hidden><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg><span><b>${hasF?'ההזמנה שלכם: '+esc(INV.fileName):'העלאת הזמנה משלכם'}</b><small>${hasF?(invFile?'לחיצה להחלפה':'הקובץ לא נשמר בין סשנים, העלו שוב לפני שליחה'):'PDF או תמונה'}</small></span></label>
     ${hasF&&invUrl&&/^image/.test((invFile||{}).type||'')?`<img class="invp" src="${invUrl}" alt="">`:''}
     <button class="sbtn" data-isend>המשך לשליחה</button><button class="sbtn s" data-close>סגירה</button>`) }
-function sendSheet(){ const msg=g=>`היי ${g.name}, אנחנו ${nameA} ו${nameB} ומתחתנים ב-${fd(EVENT)} ב${VN}! ${INV.style==='file'?'ההזמנה מצורפת. ':''}נשמח שתאשרו הגעה כאן: [קישור לאישור הגעה]`;
+function sendSheet(){ const msg=g=>`היי ${g.name}, אנחנו ${nameA} ו${nameB} ומתחתנים ב-${fd(EVENT)} ב${VN}! ${INV.style==='file'?'ההזמנה מצורפת. ':''}נשמח אם תענו כאן אם אתם מגיעים, וכמה תהיו.`;
   const canShare = INV.style==='file' && invFile && navigator.canShare && navigator.canShare({files:[invFile]});
-  openSheet(`<h3>שליחה בוואטסאפ</h3><p class="lead">${INV.style==='file'?(canShare?'לחיצה על "שליחה" פותחת את חלון השיתוף, ושם בוחרים וואטסאפ ואת איש הקשר. הקובץ מצורף.':'וואטסאפ לא מצרף קובץ בעצמו. אחרי פתיחת ההודעה, צרפו את הקובץ ידנית.'):'לחצו על "שליחה" ליד כל אורח, ועברו על ההודעה לפני.'}</p><div class="slist">${GUESTS.filter(g=>g.status==='pending').map(g=>canShare?`<div class="sr"><b>${esc(g.name)}</b><button class="pill" data-ishare="${g.id}">שליחה</button></div>`:`<div class="sr"><b>${esc(g.name)}</b><a class="pill" target="_blank" rel="noopener" href="https://wa.me/${'972'+String(g.phone).replace(/^0/,'')}?text=${encodeURIComponent(msg(g))}">שליחה</a></div>`).join('')||'<div class="empty2">כולם כבר ענו.</div>'}</div>
-    <p class="vnote">דמו: הקישור לאישור הגעה הוא מקום שמור, ודף האישור לאורחים טרם נבנה.</p><button class="sbtn s" data-close>סגירה</button>`) }
+  openSheet(`<h3>שליחה בוואטסאפ</h3><p class="lead">${INV.style==='file'?(canShare?'לחיצה על "שליחה" פותחת את חלון השיתוף, ושם בוחרים וואטסאפ ואת איש הקשר. הקובץ מצורף.':'וואטסאפ לא מצרף קובץ בעצמו. אחרי פתיחת ההודעה, צרפו את הקובץ ידנית.'):'לחצו על "שליחה" ליד כל אורח, ועברו על ההודעה לפני.'}</p><div class="slist">${GUESTS.filter(g=>g.status==='pending').map(g=>canShare?`<div class="sr"><b>${esc(g.name)}</b><button class="pill" data-ishare="${g.id}">שליחה</button></div>`:`<div class="sr"><b>${esc(g.name)}</b><a class="pill" target="_blank" rel="noopener" href="${waTo(g.phone)}?text=${encodeURIComponent(msg(g))}">שליחה</a></div>`).join('')||'<div class="empty2">כולם כבר ענו.</div>'}</div>
+    <p class="vnote">האורחים עונים לכם בוואטסאפ, ואתם מסמנים כאן מי מגיע.</p><button class="sbtn s" data-close>סגירה</button>`) }
 function finalSheet(){ const yes=GUESTS.filter(g=>g.status==='yes'), by={}; yes.forEach(g=>by[g.meal]=(by[g.meal]||0)+g.n);
   openSheet(`<h3>מספר סופי לאולם</h3><p class="lead">זה מה שיישלח ל${esc(VN)}. תוכלו לעדכן שוב אחרי כל שינוי.</p><div class="kv"><div><span>מגיעים</span><b>${yesPeople()} אנשים</b></div><div><span>צד החתן</span><b>${yesSide('a')}</b></div><div><span>צד הכלה</span><b>${yesSide('b')}</b></div>${Object.keys(by).map(k=>`<div><span>ארוחה ${MEALS[k]}</span><b>${by[k]}</b></div>`).join('')}</div>
     <p class="vnote">ארוחות מיוחדות נכנסות אצל האולם ישר לתפריט של האירוע.</p><button class="sbtn" data-fdo>שליחה לאולם</button><button class="sbtn s" data-close>ביטול</button>`) }
@@ -1153,7 +1162,7 @@ function seatingView(){
     <div class="sstat"><div><b>${sd}<small>/${yes}</small></b><span>הושבו</span></div><div><b>${fullN}<small>/${SEAT.tables}</small></b><span>שולחנות מלאים</span></div><div><b>${free}</b><span>מקומות פנויים</span></div></div>
     <div class="bb" style="margin-top:10px"><b style="width:${yes?Math.round(sd/yes*100):0}%"></b></div>
     <div class="stools"><button class="pill" data-gauto><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/></svg>הושבה אוטומטית</button><button class="pill" data-gclear>ניקוי</button><button class="pill ${sentOk?'okp':''}" data-gsend>${SEAT_SENT()?(sentOk?'נשלח לאולם ✓':'נשלח, ממתין לאולם'):'שליחה לאולם'}</button></div>
-    <div class="tray" data-tray><div class="trh"><small>${un.length?(sel?'בחרתם את <b>'+esc(sel.name)+'</b> ('+sel.n+'). הקישו על שולחן מסומן':'ממתינים להושבה: '+un.reduce((a,g)=>a+g.n,0)+' אורחים. גררו לשולחן, או הקישו על אורח ואז על שולחן'):'כולם הושבו ✓'}</small>${sel?'<button class="lnk2" data-gc="'+sel.id+'">ביטול</button>':''}</div>
+    <div class="tray" data-tray><div class="trh"><small>${un.length?(sel?'בחרתם את <b>'+esc(sel.name)+'</b> ('+sel.n+'). הקישו על שולחן מסומן':'ממתינים להושבה: '+un.reduce((a,g)=>a+g.n,0)+' אורחים. גררו לשולחן, או הקישו על אורח ואז על שולחן'):(yes?'כולם הושבו ✓':'עוד אין אורחים שאישרו הגעה')}</small>${sel?'<button class="lnk2" data-gc="'+sel.id+'">ביטול</button>':''}</div>
      ${un.length>6?`<div class="trf"><input id="seatQ" value="${esc(q)}" placeholder="חיפוש אורח" autocomplete="off"><div class="seg3">${[['all','הכול'],['a','חתן'],['b','כלה']].map(s=>`<button class="${seatSide===s[0]?'on':''}" data-sside="${s[0]}">${s[1]}</button>`).join('')}</div></div>`:''}
      <div class="chips2">${list.map(g=>chip(g)).join('')||(un.length?'<small>אין תוצאות</small>':'')}</div></div>
     <div class="hall" id="hall">${hallSvg()}<div class="zb"><button data-zoom="in" aria-label="הגדלה">+</button><button data-zoom="out" aria-label="הקטנה">−</button><button data-zoom="reset" aria-label="איפוס">⟲</button></div></div>
@@ -1215,15 +1224,15 @@ document.addEventListener('click',e=>{
   const gd=e.target.closest('[data-gdel]'); if(gd){ const g=GUESTS.find(x=>x.id===+gd.dataset.gdel); if(!g) return; openSheet(`<h3>להסיר את ${esc(g.name)}?</h3><p class="lead">${g.n} ${g.n===1?'אדם':'אנשים'} יורדים מהרשימה, מהספירה ומההושבה.</p><button class="sbtn" style="background:#a2503d" data-gdel2="${g.id}">כן, להסיר</button><button class="sbtn s" data-gopen="${g.id}">ביטול</button>`); return }
   const gd2=e.target.closest('[data-gdel2]'); if(gd2){ const i=GUESTS.findIndex(x=>x.id===+gd2.dataset.gdel2); if(i>=0) GUESTS.splice(i,1); saveState(); closeSheet(); refreshTool(); toast('המוזמן הוסר'); return }
   if(e.target.closest('[data-gadd]')){ gAddSheet(); return }
-  if(e.target.closest('#gsave')){ const n=$('gn1').value.trim(); if(!n){ $('gn1').focus(); return } GUESTS.push({id:Date.now()%1e8,name:n,phone:$('gp1').value.trim()||'0500000000',group:$('gg1').value,side:$('gs1').value,n:Math.max(1,+$('gc1').value||1),status:'pending',meal:'reg',invited:0,table:null}); saveState(); closeSheet(); refreshTool(); return }
+  if(e.target.closest('#gsave')){ const n=$('gn1').value.trim(); if(!n){ $('gn1').focus(); return } GUESTS.push({id:Date.now()%1e8,name:n,phone:$('gp1').value.trim()||'',group:$('gg1').value,side:$('gs1').value,n:Math.max(1,+$('gc1').value||1),status:'pending',meal:'reg',invited:0,table:null}); saveState(); closeSheet(); refreshTool(); return }
   if(e.target.closest('[data-gimport]')){ const add=(n,t,i)=>GUESTS.push({id:Date.now()%1e8+i,name:n,phone:t,group:'fr',side:'a',n:1,status:'pending',meal:'reg',invited:0,table:null});
-    if(navigator.contacts&&navigator.contacts.select){ navigator.contacts.select(['name','tel'],{multiple:true}).then(r=>{ r.forEach((c,i)=>add((c.name||[''])[0]||'ללא שם',(c.tel||['0500000000'])[0],i)); saveState(); refreshTool() }).catch(()=>{}) } else { [['אורי כהן','0501234560'],['מאיה לוי','0501234561'],['דור ביטון','0501234562']].forEach((x,i)=>add(x[0],x[1],i)); saveState(); refreshTool(); toast('בדמו נוספו שלושה שמות לדוגמה. בטלפון אנדרואיד אפשר לבחור מאנשי הקשר') } return }
+    if(navigator.contacts&&navigator.contacts.select){ navigator.contacts.select(['name','tel'],{multiple:true}).then(r=>{ r.forEach((c,i)=>add((c.name||[''])[0]||'ללא שם',(c.tel||[''])[0],i)); saveState(); refreshTool() }).catch(()=>{}) } else { gAddSheet(); toast('בטלפון הזה אי אפשר לבחור מאנשי הקשר. מוסיפים כאן ידנית') } return }
   if(e.target.closest('[data-ginv]')){ invSheet(); return }
   const is=e.target.closest('[data-isty]'); if(is){ INV.style=is.dataset.isty; saveState(); invSheet(); return }
   if(e.target.closest('[data-isend]')){ sendSheet(); return }
-  const ish=e.target.closest('[data-ishare]'); if(ish){ const g=GUESTS.find(x=>x.id===+ish.dataset.ishare); const t=`היי ${g.name}, אנחנו ${nameA} ו${nameB} ומתחתנים ב-${fd(EVENT)} ב${VN}! נשמח שתאשרו הגעה כאן: [קישור לאישור הגעה]`; try{ navigator.share({files:[invFile],text:t}).catch(()=>{}) }catch(_){ } return }
+  const ish=e.target.closest('[data-ishare]'); if(ish){ const g=GUESTS.find(x=>x.id===+ish.dataset.ishare); const t=`היי ${g.name}, אנחנו ${nameA} ו${nameB} ומתחתנים ב-${fd(EVENT)} ב${VN}! נשמח אם תענו כאן אם אתם מגיעים, וכמה תהיו.`; try{ navigator.share({files:[invFile],text:t}).catch(()=>{}) }catch(_){ } return }
   if(e.target.closest('[data-gfinal]')){ finalSheet(); return }
-  if(e.target.closest('[data-fdo]')){ FINAL.sent=1; FINAL.when=Date.now(); FINAL.people=yesPeople(); lsSet('coupleFinalN',String(FINAL.people)); try{ localStorage.removeItem('ack_final') }catch(_){} sendEvt({evt:'final',n:FINAL.people,meals:mealsBy()}); saveState(); closeSheet(); refreshTool(); toast('✓ נשלח ל'+VN+': '+FINAL.people+' אנשים'); return }
+  if(e.target.closest('[data-fdo]')){ if(!yesPeople()){ toast('עוד אין ברשימה מוזמנים שמגיעים'); return } FINAL.sent=1; FINAL.when=Date.now(); FINAL.people=yesPeople(); lsSet('coupleFinalN',String(FINAL.people)); try{ localStorage.removeItem('ack_final') }catch(_){} sendEvt({evt:'final',n:FINAL.people,meals:mealsBy()}); saveState(); closeSheet(); refreshTool(); toast('✓ נשלח ל'+VN+': '+FINAL.people+' אנשים'); return }
   if(e.target.closest('[data-gauto]')){ autoSeat(); return }
   if(e.target.closest('[data-gclear]')){ openSheet(`<h3>לנקות את כל ההושבה?</h3><p class="lead">כל האורחים יחזרו לרשימת הממתינים. אפשר להושיב שוב בלחיצה על "הושבה אוטומטית".</p><button class="sbtn" data-gclear2>כן, לנקות</button><button class="sbtn s" data-close>ביטול</button>`); return }
   if(e.target.closest('[data-gclear2]')){ GUESTS.forEach(g=>g.table=null); selG=null; saveState(); closeSheet(); refreshSeating(); toast('ההושבה נוקתה'); return }
@@ -1251,6 +1260,7 @@ const BACKR = '<button class="back" data-go="rsvp"><svg viewBox="0 0 24 24"><pat
 const price = n => '₪ '+(Math.round(n*100)/100).toLocaleString('he-IL',{minimumFractionDigits:n%1?2:0});
 function botLog(t){ BOT.log.unshift({t,at:Date.now()}); BOT.log=BOT.log.slice(0,8); saveState() }
 function rsvpView(){
+  if(LIVE) return guestsView();   /* הבוט עוד לא מחובר, ולכן אין הבטחות ואין תשלום */
   if(INTRO.on) return introShell();
   const seg=[['guests','אורחים'],['auto','הבוט']];
   return demoPill()+`<div class="pseg">${seg.map(s=>`<button class="${BOT.sub===s[0]?'on':''}" data-rsub="${s[0]}">${s[1]}</button>`).join('')}</div>`+(BOT.sub==='auto'?autoView():guestsView());
@@ -1580,7 +1590,7 @@ const TASKS = [
   {id:18,n:'לסיים הושבה',            c:'inv',   lead:7,   d:'שולחנות לפי מי שאישר הגעה.', why:'האולם צריך את סידור השולחנות שבוע לפני.'}
 ];
 TASKS.forEach(x=>{ if(x.lead!=null) x.due=BEF(x.lead) });
-TASKS.forEach(t=>{ if(!t.owner) t.owner='both' });
+TASKS.forEach(t=>{ if(!t.owner) t.owner='both'; if(LIVE&&t.id===2) t.done=0 });
 const T0D=(()=>{ const d=new Date(); d.setHours(0,0,0,0); return d })();
 const dLeft = x => Math.ceil((new Date(x.due).setHours(0,0,0,0)-T0D)/864e5);
 /* late = עבר תאריך היעד · now = עד שבועיים · soon = עד 45 יום · later = בהמשך */
@@ -1595,7 +1605,7 @@ const LSK='compApp1';
 (function loadSaved(){ try{ const s=JSON.parse(localStorage.getItem(LSK)||'null'); if(!s) return;
   TASKS.forEach(t=>{ const x=s.t&&s.t[t.id]; if(x){ t.done=x.done?1:0; t.owner=x.owner||t.owner; if(!x.urgent) delete t.urgent } });
   (s.custom||[]).forEach(c=>{ TASKS.push({id:c.id,n:c.n,c:c.c,due:new Date(c.due),d:c.d,owner:c.owner||'both',done:c.done?1:0}); nextTid=Math.max(nextTid,c.id+1) });
-  vendorSpent=s.spent||0; remOn=!!s.rem; if(s.bud) BUDGET=s.bud; Object.assign(ALLOC,s.alloc||{}); if(s.gift) GIFT=s.gift; Object.assign(vcat,s.vcat||{}); Object.assign(vclosed,s.vclosed||{}); Object.assign(VINFO,s.vinfo||{}); (s.own||[]).forEach(o=>OWNV.push(o)); if(s.cont){ CONT.length=0; s.cont.forEach(c=>CONT.push(c)) } if(s.guests){ GUESTS.length=0; s.guests.forEach(g=>GUESTS.push(g)) } Object.assign(INV,s.inv||{}); Object.assign(FINAL,s.fin||{}); Object.assign(PAY,s.pay||{}); if(s.bot) Object.assign(BOT,s.bot) }catch(e){} })();
+  vendorSpent=s.spent||0; remOn=!!s.rem; if(s.bud) BUDGET=s.bud; Object.assign(ALLOC,s.alloc||{}); if(s.gift) GIFT=s.gift; Object.assign(vcat,s.vcat||{}); Object.assign(vclosed,s.vclosed||{}); Object.assign(VINFO,s.vinfo||{}); (s.own||[]).forEach(o=>OWNV.push(o)); if(s.cont){ CONT.length=0; s.cont.forEach(c=>{ if(!LIVE) CONT.push(c) }) } if(s.guests){ GUESTS.length=0; s.guests.forEach(g=>{ if(LIVE&&isSample(g)) return; if(g.phone==='0500000000') g.phone=''; GUESTS.push(g) }) } Object.assign(INV,s.inv||{}); Object.assign(FINAL,s.fin||{}); Object.assign(PAY,s.pay||{}); if(s.bot&&!LIVE) Object.assign(BOT,s.bot) }catch(e){} })();
 function saveState(){ planRefresh(); vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); syncUp(); try{ localStorage.setItem(LSK,JSON.stringify({t:Object.fromEntries(TASKS.map(t=>[t.id,{done:t.done?1:0,owner:t.owner,urgent:t.urgent?1:0}])),custom:TASKS.filter(t=>t.id>=100).map(t=>({id:t.id,n:t.n,c:t.c,due:+t.due,d:t.d,owner:t.owner,done:t.done?1:0})),spent:vendorSpent,rem:remOn,bud:BUDGET,alloc:ALLOC,gift:GIFT,vcat:vcat,vclosed:vclosed,vinfo:VINFO,own:OWNV,cont:CONT,guests:GUESTS,inv:INV,fin:FINAL,bot:BOT,pay:PAY})) }catch(e){} }
 Object.keys(vclosed).forEach(c=>{ if(vcat[c]&&!PAY[c]) mkPay(c,vclosed[c],vcat[c]) });
 Object.keys(PAY).forEach(syncCommit);
@@ -1612,9 +1622,9 @@ function groupHtml(key,h,a,max){ const shown=expand[key]||a.length<=max?a:a.slic
   return `<div class="tg2"><h3>${h}<small>${a.length}</small></h3>${a.length?shown.map(taskRow).join(''):'<div class="empty2">אין כאן משימות.</div>'}${more>0?`<button class="more" data-more="${key}">הצגת עוד ${more}</button>`:(expand[key]&&a.length>max?`<button class="more" data-more="${key}">הצגת פחות</button>`:'')}</div>` }
 function remCard(){ const u=TASKS.filter(x=>!x.done).sort((a,b)=>(b.urgent?1:0)-(a.urgent?1:0)||a.due-b.due)[0];
   return `<div class="rem"><div class="remh"><div><b>תזכורות ביומן של הטלפון</b><small>כל תאריכי היעד, עם התראה 3 ימים לפני. עובד גם כשהאפליקציה סגורה</small></div><button class="pill" data-ics>הוספה ליומן</button></div>
-    <div class="remh" style="margin-top:12px"><div><b>תזכורות בוואטסאפ</b><small>על משימות שמתקרבות, בלי הצפה</small></div><button class="sw ${remOn?'on':''}" data-rem aria-label="תזכורות"><i></i></button></div>
-    ${remOn&&u?`<div class="remb"><div class="rb">היי ${esc(nameA)} ו${esc(nameB)}, כדאי ${esc(u.n)} השבוע.${u.ai&&isHall(u.ai)?' רוצים שאציג לכם את הספקים של '+esc(VN)+'?':''}</div><small>דוגמה בלבד: בדמו אין שליחה אמיתית. בגרסה אמיתית ההודעה נשלחת רק אחרי שאישרתם תזכורות.</small></div>`:''}
-    <div class="shr"><div><b>שיתוף עם ${esc(nameB)}</b><small>שניכם רואים ומעדכנים את אותה רשימה</small></div><button class="pill" data-share>העתקת קישור</button></div></div>` }
+    ${LIVE?'':`<div class="remh" style="margin-top:12px"><div><b>תזכורות בוואטסאפ</b><small>על משימות שמתקרבות, בלי הצפה</small></div><button class="sw ${remOn?'on':''}" data-rem aria-label="תזכורות"><i></i></button></div>`}
+    ${!LIVE&&remOn&&u?`<div class="remb"><div class="rb">היי ${esc(nameA)} ו${esc(nameB)}, כדאי ${esc(u.n)} השבוע.${u.ai&&isHall(u.ai)?' רוצים שאציג לכם את הספקים של '+esc(VN)+'?':''}</div><small>דוגמה בלבד: בדמו אין שליחה אמיתית. בגרסה אמיתית ההודעה נשלחת רק אחרי שאישרתם תזכורות.</small></div>`:''}
+    <div class="shr"><div><b>פתיחה גם אצל ${esc(nameB)}</b><small>קישור וקוד לאותה הכנה. כל טלפון מסמן משימות אצלו</small></div><button class="pill" data-share>העתקת קישור</button></div></div>` }
 function tasksView(){
   const list=TASKS.filter(t=>tfilter==='all'||t.c===tfilter).sort((a,b)=>a.due-b.due);
   const now=list.filter(t=>{ const l=lvl(t); return l==='late'||l==='now' }), soon=list.filter(t=>lvl(t)==='soon'), later=list.filter(t=>lvl(t)==='later'), done=list.filter(t=>t.done);
@@ -1691,7 +1701,7 @@ document.addEventListener('click',e=>{
   const hp=e.target.closest('[data-help]'); if(hp){ const t=TASKS.find(x=>x.id===+hp.dataset.help); closeSheet(); tab='ai'; render(); setTimeout(()=>S.free('עזרו לי עם: '+t.n),250); return }
   if(e.target.closest('[data-ics]')){ downloadIcs(); return }
   if(e.target.closest('[data-rem]')){ remOn=!remOn; saveState(); refreshTasks(); return }
-  if(e.target.closest('[data-share]')){ try{ navigator.clipboard.writeText(location.href) }catch(_){} toast('הקישור הועתק (בדמו)'); return }
+  if(e.target.closest('[data-share]')){ let u=location.href,c=''; try{ u=parent.location.href; c=parent.CoupleSync.cid()||'' }catch(_){} u=u.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')+'couple.html'; const no=()=>toast('ההעתקה לא הצליחה. נסו שוב'); try{ navigator.clipboard.writeText('האפליקציה שלנו להכנת האירוע: '+u+(c?' קוד הפעלה: '+c.slice(0,4)+'-'+c.slice(4):'')).then(()=>toast('הקישור והקוד הועתקו'),no) }catch(_){ no() } return }
   const rq=e.target.closest('[data-reopen]'); if(rq){ const t=TASKS.find(x=>x.id===+rq.dataset.reopen); reopenVendor(t.ai); t.done=0; saveState(); closeSheet(); refreshTasks(); toast('נפתח מחדש. התקציב והתשלומים עודכנו'); return }
   if(e.target.closest('#nsave')){ const n=$('nn').value.trim(); if(!n){ $('nn').focus(); return } const dv=$('nd').value; TASKS.push({id:nextTid++,n,c:$('nc').value,due:dv?new Date(dv):dueAt(.6),d:'משימה שהוספתם בעצמכם.',owner:'both'}); saveState(); closeSheet(); tfilter='all'; refreshTasks(); return }
 });
@@ -1699,7 +1709,7 @@ document.addEventListener('click',e=>{
 function render(){
   if(PLAN.includes(tab)) lastPlan=tab;
   if(tab!=='rsvp'){ if(INTRO.on){ INTRO.on=false; clearTimeout(INTRO.t); (INTRO.timers||[]).forEach(clearTimeout) } INTRO.auto=false }
-  else if(!BOT.introSeen&&!BOT.paid&&!INTRO.auto&&!INTRO.on){ INTRO.on=true; INTRO.i=0; INTRO.auto=true }
+  else if(!LIVE&&!BOT.introSeen&&!BOT.paid&&!INTRO.auto&&!INTRO.on){ INTRO.on=true; INTRO.i=0; INTRO.auto=true }
   if(tab!=='ai' && $('msgs')) stashChat();
   $('tabs').innerHTML = TABS.map(t=>`<button class="tb ${t[0]==='ai'?'ai':''} ${isOn(t[0])?'on':''}" data-tab="${t[0]}">${t[0]==='ai'?`<span class="ico"><svg viewBox="0 0 24 24">${IC.ai}</svg>${tab==='ai'?'':'<i class="badge"></i>'}</span>`:`<svg viewBox="0 0 24 24">${IC[t[0]]}</svg>`}${t[1]}</button>`).join('');
   moveInd($('tabs'),'.tb.on','tabs');
@@ -1738,6 +1748,6 @@ function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel);
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.h-hero,.night'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%') },{passive:true});
 </script>
 <script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
-<script src="pro-couple.js?v=202612241656"></script>
+<script src="pro-couple.js?v=202612241800"></script>
 </body>
 </html>

@@ -131,12 +131,12 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 #ov{background:linear-gradient(180deg,rgba(11,22,38,.45),rgba(11,22,38,.85)),var(--ph2) center/cover}
 #ov h1{font-weight:500;font-size:3rem;text-shadow:0 2px 24px rgba(0,0,0,.4)}#ov p{color:#EDE5D6}
 </style>
-<script>window.APPV="202612241656"</script>
-<script src="venue.config.js?v=202612241656"></script>
-<script src="offer.js?v=202612241656"></script>
-<script src="firebase.config.js?v=202612241656"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
-<script src="sync.js?v=202612241656"></script><script src="cloud.js?v=202612241656"></script>
-<link rel="stylesheet" href="entry-couple.css?v=202612241656">
+<script>window.APPV="202612241800"</script>
+<script src="venue.config.js?v=202612241800"></script>
+<script src="offer.js?v=202612241800"></script>
+<script src="firebase.config.js?v=202612241800"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
+<script src="sync.js?v=202612241800"></script><script src="cloud.js?v=202612241800"></script>
+<link rel="stylesheet" href="entry-couple.css?v=202612241800">
 </head>
 <body>
 
@@ -203,7 +203,7 @@ function route(){
   const m = !linked ? 'scan' : (CoupleSync.get()==='closed' ? 'closed' : 'proposal');
   if(m===mode) return;
   const prev=mode; mode=m;
-  $('dm').hidden = m==='scan'; 
+  $('dm').hidden = m==='scan' || !/[?&]demo/.test(location.search); /* כפתור ההדגמה מוצג רק כשבכתובת יש ?demo */
   if(m==='scan'){ document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='scan')); $('frame').style.display='none'; $('frame').src='about:blank'; return }
   document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
   const open=()=>{ const target = m==='proposal' ? '10-couple-phone.html' : (lget(WK)==='1' ? '14-companion-app.html' : '13-companion-welcome.html'); if(m==='closed') lset(WK,'1'); $('frame').style.display='block'; $('frame').src=target+'?v='+(window.APPV||'dev'); };
@@ -215,12 +215,14 @@ function route(){
 function link(pack,cid){
   try{ const st=Offer.unpack(pack); Offer.set(s=>Object.assign(s,st)); }
   catch(e){ say('הקוד לא תקין. נסו לסרוק שוב.','err'); return false }
-  lset(LK,'1'); if(CoupleSync.get()==='none') CoupleSync.setLocal('proposal'); if(cid){ CoupleSync.setCid(cid); CoupleSync.pubTry(cid,{s:'proposal',joined:1,from:'couple'}) }
+  if(cid&&cid!==CoupleSync.cid()) ldel('coupleApproved'); if(cid) ldel('coupleView'); lset(LK,'1'); if(CoupleSync.get()==='none') CoupleSync.setLocal('proposal'); if(cid){ CoupleSync.setCid(cid); CoupleSync.pubTry(cid,{s:'proposal',joined:1,from:'couple'}) }
   stopCam(); route(); return true;
 }
 function handle(text){
   const m=/[#&?]o=([A-Za-z0-9+\/=_-]+)/.exec(String(text)); if(!m){ say('הקוד הזה לא שייך לאולם.','err'); return false }
   const cm=/[#&?]c=([a-z0-9]{8,32})/.exec(String(text));
+  /* קישור צפייה (v=1): הורים או בן/בת הזוג. בלי קוד, ובלי לגעת בהצעה של מי שכבר מחובר */
+  if(!cm&&/[&?]v=1/.test(String(text))){ if(CoupleSync.cid()){ route(); return true } lset('coupleView','1') }
   return link(m[1],cm?cm[1]:'');
 }
 

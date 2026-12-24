@@ -52,14 +52,20 @@ h2{font-size:1.1rem;margin:0 0 12px;color:var(--deep)}
 .msg b{display:block;font-size:1.2rem;color:var(--deep);margin-bottom:6px}
 .audit{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
 .ok-ic{width:56px;height:56px;border-radius:50%;background:var(--tint);color:var(--deep);display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin:0 auto 10px}
-@media print{body{background:#fff}.noprint{display:none!important}.doc-box{max-height:none;overflow:visible;border:0;padding:0}.card{border:0;padding:0}.card+.card{margin-top:24px}.wrap{padding:0}}
+h2{text-wrap:balance}
+.inf{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 28px}.inf>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--edge)}.inf dt{color:var(--muted)}.inf dd{margin:0;font-weight:600;text-align:left}
+.pgh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.pgh h2{margin:0}.pgh .btn{padding:9px 16px}
+.pgs{overflow-x:auto;direction:ltr}.pgs figure{margin:0 0 16px}.pgs figure:last-child{margin-bottom:0}.pgs img{display:block;width:100%;height:auto;border:1px solid var(--edge);border-radius:8px;background:#fff}.pgs.big img{width:220%;max-width:none}.pgs figcaption{direction:rtl;text-align:center;color:var(--muted);font-size:.82rem;margin-top:6px}
+@media(max-width:560px){.pgc{padding:14px 10px}.pgh{padding:0 6px}}
+@media print{.pgs figure{break-after:page;margin:0}.pgs img,.pgs.big img{width:100%;border:0;border-radius:0}.pgs figcaption{display:none}.pgh{display:none}
+body{background:#fff}.noprint{display:none!important}.doc-box{max-height:none;overflow:visible;border:0;padding:0}.card{border:0;padding:0}.card+.card{margin-top:24px}.wrap{padding:0}}
 </style>
 </head>
 <body>
 <main class="wrap" id="app"><div class="card msg"><b>טוען את החוזה…</b></div></main>
-<script>window.APPV="202612221523"</script>
-<script src="firebase.config.js?v=202612221523"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
-<script src="sync.js?v=202612221523"></script><script src="cloud.js?v=202612221523"></script>
+<script>window.APPV="202612241656"</script>
+<script src="firebase.config.js?v=202612241656"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
+<script src="sync.js?v=202612241656"></script><script src="cloud.js?v=202612241656"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id), app=$('app');
@@ -71,12 +77,14 @@ const id=(location.hash.slice(1).match(/^[A-Za-z0-9]{24,40}$/)||[])[0];
 const fail=(t,s)=>{ app.innerHTML='<div class="card msg"><b>'+esc(t)+'</b><p class="sub" style="margin:0">'+esc(s||'')+'</p></div>' };
 if(!id) return fail('הקישור לא שלם','בקשו מהאולם לשלוח את הקישור שוב.');
 if(!window.Cloud||!Cloud.sig) return fail('אין חיבור לשרת','בדקו את האינטרנט ונסו שוב.');
-let C=null, S=[], busy=false, pad=null;
+let C=null, S=[], P=[], busy=false, pad=null, big=false;
 
 async function load(){
   try{ C=await Cloud.sig.get(id) }catch(e){ return fail('לא הצלחנו לטעון את החוזה','בדקו את האינטרנט ונסו שוב.') }
   if(!C) return fail('החוזה לא נמצא','ייתכן שהקישור שגוי. בקשו מהאולם לשלוח אותו שוב.');
   if(!C.ok) return fail('אי אפשר לחתום על החוזה הזה','הנוסח ששמור לא תואם לקוד האימות שלו. פנו לאולם.');
+  /* חוזה של האולם: העמודים עצמם. בלי כל העמודים, בדיוק כמו שנשלחו, אי אפשר לחתום */
+  if(Array.isArray(C.doc.pages)){ try{ P=await Cloud.sig.pages(id,C.doc.pages) }catch(e){ return fail(e&&e.code==='page'?'החוזה לא נטען במלואו':'לא הצלחנו לטעון את החוזה',e&&e.code==='page'?'חסר עמוד, או שהוא שונה ממה שנשלח. בקשו מהאולם לשלוח את החוזה שוב.':'בדקו את האינטרנט ונסו שוב.') } }
   try{ S=await Cloud.sig.signs(id) }catch(e){ S=[] }
   S=S.filter(x=>x.h===C.h); render() }
 
@@ -86,7 +94,9 @@ function render(){
   let h='<div class="top"><span class="vn">'+esc(d.venue||'')+'</span>'+status+'</div>'+
     '<h1>'+esc(d.t||'חוזה')+'</h1><p class="sub">'+esc(d.names||'')+(d.made?' · נשלח ב-'+esc(new Date(d.made).toLocaleDateString('he-IL')):'')+'</p>';
   if(C.void) h+='<div class="card noprint" style="margin-bottom:16px;background:var(--badbg);border-color:#EBCFC8"><b style="color:var(--bad)">האולם ביטל את החוזה הזה.</b> אם צריך לחתום, האולם ישלח לכם קישור חדש.</div>';
-  h+='<div class="card"><div class="doc-box" tabindex="0" aria-label="נוסח החוזה"><div class="doc">'+esc(d.text||'')+'</div></div></div>';
+  if((d.info||[]).length) h+='<div class="card"><h2>פרטי האירוע</h2><dl class="inf">'+d.info.map(x=>'<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>').join('')+'</dl></div>';
+  if(P.length) h+='<div class="card pgc"><div class="pgh"><h2>החוזה של '+esc(d.venue||'האולם')+'</h2><button class="btn s noprint" id="zm" type="button">'+(big?'גודל רגיל':'הגדלה')+'</button></div><div class="pgs'+(big?' big':'')+'" id="pgs" tabindex="0" aria-label="עמודי החוזה">'+P.map((x,i)=>'<figure><img src="'+x+'" alt="עמוד '+(i+1)+' מתוך '+P.length+'"><figcaption>עמוד '+(i+1)+' מתוך '+P.length+'</figcaption></figure>').join('')+'</div></div>';
+  else h+='<div class="card"><div class="doc-box" tabindex="0" aria-label="נוסח החוזה"><div class="doc">'+esc(d.text||'')+'</div></div></div>';
   if(S.length) h+='<div class="card"><h2>חתימות</h2>'+S.map(x=>'<div class="sg"><img alt="החתימה של '+esc(x.p.name)+'" src="'+(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(x.img||'')?x.img:'')+'"><div class="tx"><b>'+esc(x.p.name)+'</b><small>ת"ז <span dir="ltr">'+esc(String(x.p.tz||'').replace(/^(\d{0,5})/,m=>'•'.repeat(m.length)))+'</span></small><small>נחתם '+esc(when(x.at))+'</small></div></div>').join('')+
     '<p class="audit">קוד אימות של הנוסח: '+esc(C.h.slice(0,16))+'. כל חתימה קשורה לנוסח הזה בדיוק, ואי אפשר לשנות אותה אחרי החתימה.</p></div>';
   if(open) h+='<div class="card noprint" id="form"><h2>'+(S.length?'חתימה של בן או בת הזוג':'חתימה')+'</h2>'+
@@ -100,6 +110,7 @@ function render(){
   h+='<div class="row noprint" style="margin-top:16px"><button class="btn s" id="pr" type="button">הדפסה או שמירה כ-PDF</button></div>';
   app.innerHTML=h;
   $('pr').onclick=()=>window.print();
+  if($('zm')) $('zm').onclick=()=>{ big=!big; $('pgs').classList.toggle('big',big); $('zm').textContent=big?'גודל רגיל':'הגדלה' };
   if(open) bindForm() }
 
 function bindForm(){

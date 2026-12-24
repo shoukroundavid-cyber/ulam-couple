@@ -105,11 +105,11 @@ h2{font:500 1.45rem/1.2 var(--serif);margin:0}
 .acc.open .ar{transform:rotate(180deg)}
 .acc-b{display:none;padding:0 14px 16px}
 .acc.open .acc-b{display:block;animation:in .4s ease}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{border-radius:18px;border:1px solid var(--line);overflow:hidden;background:var(--cream)}
-.tile .im{height:88px;display:grid;place-items:center;color:#B9AE99;background:linear-gradient(160deg,#EFE7DA,#F7F1E7);position:relative}
-.tile .im svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-.tile .nm{padding:10px 12px 12px;font:500 .86rem/1.3 var(--sans)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--cream)}
+.tile .im{flex:none;display:grid;place-items:center;color:#B9AE99}
+.tile .im svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.tile .nm{padding:0;font:500 .86rem/1.3 var(--sans)}
 
 /* שעות */
 .vt{position:relative;padding-right:30px}
@@ -250,9 +250,9 @@ button[disabled],.btn[disabled]{opacity:.45;cursor:not-allowed}
 .hero .sub{color:#E8DFD0;margin:6px 0 0}
 @media (prefers-reduced-motion:reduce){.hero .hi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612221523"></script>
-<script src="offer.js?v=202612221523"></script>
-<link rel="stylesheet" href="entry-couple.css?v=202612221523">
+<script src="venue.config.js?v=202612241656"></script>
+<script src="offer.js?v=202612241656"></script>
+<link rel="stylesheet" href="entry-couple.css?v=202612241656">
 </head>
 <body>
 <div class="app">
@@ -316,7 +316,7 @@ const IC = {
   side:'<circle cx="12" cy="12" r="7"/><path d="M9 12c1-2 5-2 6 0"/>',
   dessert:'<path d="M5 19h14l-1-7H6Z"/><path d="M8 12c0-3 2-5 4-5s4 2 4 5M12 7V4"/>'
 };
-const MENU = Offer.MENU.map(m=>({k:m.id,n:m.name,got:(S0.menu[m.id]||{n:m.base}).n,base:m.base,items:m.items}));
+const MENU = Offer.MENU.map(m=>({k:m.id,n:m.name,got:(S0.menu[m.id]||{n:m.base}).n,x:Offer.menuSplit(m),base:m.base,items:m.items}));
 const TABS = [
   ['home','הצעה','<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/>'],
   ['menu','תפריט','<path d="M6 3v8a3 3 0 0 0 3 3v7M9 3v6M12 3v6M18 3c-2 2-3 5-3 8h3v10"/>'],
@@ -347,7 +347,7 @@ home:()=>`<div class="pg">
       <div><span>כשרות</span><b>${C.kash?C.kash.name:'—'}</b></div>
       <div><span>שעות</span><b>${S0.hours.start} – ${S0.hours.end}</b></div></div></div></div>
   ${REQ.length?`<div class="sec"><div class="sec-h"><h2>הגברה ובר</h2><small>כלול במחיר</small></div>
-    <div class="card"><div class="req">${REQ.map(a=>`<div><div class="n"><b>${a.name}</b><small>${a.sub}</small></div><b>${fmt(a.value)}</b></div>`).join('')}</div></div></div>`:''}
+    <div class="card"><div class="req">${REQ.map(a=>`<div><div class="n"><b>${a.name}</b><small>${a.pack.name===a.name?'מחיר קבוע לאירוע':a.pack.name}</small></div><b>${a.pack.pp?fmt(a.pack.pp)+' לאדם':fmt(a.value)}</b></div>`).join('')}</div></div></div>`:''}
   ${GIFTS.length?`<div class="sec"><div class="sec-h"><h2>ההטבות שלכם</h2><small>${GIFTS.length} הטבות</small></div>
     <div class="card"><div class="gl">${GIFTS.map(g=>`<div><div class="n"><b>${g.n}</b><small>${g.s}</small></div><div class="v"><s>${fmt(g.v)}</s><span class="chip">מתנה</span></div></div>`).join('')}</div></div></div>`:''}
   ${APPROVED?`<div class="valid" style="margin-top:22px"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span><b style="display:block;font-weight:500">אישרתם את ההצעה</b>האולם מאשר קבלת מקדמה, ואז האפליקציה להכנת האירוע נפתחת אצלכם אוטומטית.</span></div>`:`<div class="btns"><button class="btn" data-act="approve">אישור ההצעה ושמירת התאריך</button></div>`}
@@ -355,7 +355,7 @@ home:()=>`<div class="pg">
   <div class="card" style="margin-top:22px;text-align:center"><b style="display:block;font-weight:500">סגרתם עם האולם?</b><p class="note" style="margin:6px 0 14px">האולם ייתן לכם קוד הפעלה. מקלידים אותו כאן והאפליקציה להכנת האירוע נפתחת.</p><button class="btn" data-act="code">יש לי קוד הפעלה</button></div></div>`,
 menu:()=>`<div class="pg"><h2 style="margin-bottom:6px">התפריט</h2><p class="note" style="margin:0 0 18px">כל מה שסוכם, ומה שאפשר לראות בתפריט האולם.</p>
   ${MENU.map(c=>`<div class="acc ${open.has(c.k)?'open':''}" data-acc="${c.k}">
-    <div class="acc-h"><div><b>${c.got} ${c.n}</b><small>${c.got>c.base?`<span class="chip" style="margin-left:6px">+${c.got-c.base} ${(S0.menu[c.k]||{}).mode==='paid'?'בתוספת':'מתנה'}</span>`:''}בקטלוג ${c.items.length}</small></div><span class="ar"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></div>
+    <div class="acc-h"><div><b>${c.got} ${c.n}</b><small>${c.got>c.base?`<span class="chip" style="margin-left:6px">${c.x.free&&c.x.paid?`${c.x.free} מתנה, ${c.x.paid} בתוספת`:`+${c.got-c.base} ${c.x.free?'מתנה':'בתוספת'}`}</span>`:''}בקטלוג ${c.items.length}</small></div><span class="ar"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></div>
     <div class="acc-b"><div class="tiles">${c.items.map(i=>`<div class="tile"><div class="im"><svg viewBox="0 0 24 24">${IC[c.k]}</svg></div><div class="nm">${i}</div></div>`).join('')}</div></div></div>`).join('')}</div>`,
 hours:()=>`<div class="pg"><h2 style="margin-bottom:22px">שעות ואפשרויות</h2>
   <div class="card" style="padding:26px 22px"><div class="vt">

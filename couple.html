@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-ai.ulam-app.workers.dev https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#FAF7F2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="האולם">
+<script>/* באייפון אייקון במסך הבית נשמר עם הכתובת שפתוחה עכשיו, כולל הקישור האישי. קובץ האפליקציה היה מחליף אותה בכתובת כללית */
+if(!('standalone' in navigator)){ document.write('<link rel="manifest" href="manifest.webmanifest">') }</script><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#FAF7F2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="האולם">
 <title>האולם</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Suez+One&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,7 +111,7 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 :root{--ph0:url("img/exterior-night.jpg");--ph1:url("img/hall-chandeliers.jpg");--ph2:url("img/chuppah-flowers.jpg");--ph3:url("img/garden-lights.jpg")}
 .scr{background:#0b1626;color:#fff;isolation:isolate}
 .scr::before{content:"";position:fixed;inset:-4%;z-index:-1;background:linear-gradient(180deg,rgba(11,22,38,.6),rgba(11,22,38,.32) 38%,rgba(11,22,38,.9)),var(--ph0) center/cover;animation:kbc 16s ease-out both}
-#codeScr::before{background:linear-gradient(180deg,rgba(11,22,38,.6),rgba(11,22,38,.35) 38%,rgba(11,22,38,.9)),var(--ph1) center/cover}
+#connScr::before{background:linear-gradient(180deg,rgba(11,22,38,.6),rgba(11,22,38,.35) 38%,rgba(11,22,38,.9)),var(--ph1) center/cover}
 #recScr::before{background:linear-gradient(180deg,rgba(11,22,38,.6),rgba(11,22,38,.35) 38%,rgba(11,22,38,.9)),var(--ph3) center/cover}
 @keyframes kbc{from{transform:scale(1.08)}to{transform:scale(1)}}
 .scr h1{color:#fff;font:500 2.6rem/1.1 var(--serif);text-shadow:0 2px 24px rgba(0,0,0,.35)}
@@ -131,20 +132,20 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 #ov{background:linear-gradient(180deg,rgba(11,22,38,.45),rgba(11,22,38,.85)),var(--ph2) center/cover}
 #ov h1{font-weight:500;font-size:3rem;text-shadow:0 2px 24px rgba(0,0,0,.4)}#ov p{color:#EDE5D6}
 </style>
-<script>window.APPV="202612272001"</script>
-<script src="venue.config.js?v=202612272001"></script>
-<script src="offer.js?v=202612272001"></script>
-<script src="firebase.config.js?v=202612272001"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
-<script src="sync.js?v=202612272001"></script><script src="cloud.js?v=202612272001"></script>
-<link rel="stylesheet" href="entry-couple.css?v=202612272001">
+<script>window.APPV="202612272054"</script>
+<script src="venue.config.js?v=202612272054"></script>
+<script src="offer.js?v=202612272054"></script>
+<script src="firebase.config.js?v=202612272054"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
+<script src="sync.js?v=202612272054"></script><script src="cloud.js?v=202612272054"></script>
+<link rel="stylesheet" href="entry-couple.css?v=202612272054">
 </head>
 <body>
 
 <!-- כניסה ראשונה: סריקת קוד -->
 <section class="scr" id="scan">
   <img class="logo" src="icon-192.png" alt="">
-  <h1>ברוכים הבאים</h1>
-  <p class="lead">סרקו את הקוד שקיבלתם באולם, וההצעה שלכם תיפתח כאן.</p>
+  <h1 id="sT">ברוכים הבאים</h1>
+  <p class="lead" id="sL">פתחו את הקישור האישי שקיבלתם מהאולם, או סרקו את הקוד מהמסך של האולם. החיבור נעשה לבד.</p>
   <div class="vf" id="vf">
     <video id="vid" playsinline webkit-playsinline muted autoplay></video>
     <div class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v1M14 21h1M18 18v3h3M21 17v1"/></svg></div>
@@ -154,20 +155,16 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
   <button class="btn" id="bScan">פתיחת מצלמה</button>
   <button class="lnk" id="bPaste">יש לי קישור במקום</button>
   <div class="paste" id="paste"><input id="pin" placeholder="הדביקו כאן את הקישור שקיבלתם" inputmode="url" autocomplete="off"></div>
-  <button class="lnk" id="bCode">יש לי קוד הפעלה מהאולם</button>
   
   <p class="hint" id="hint">כדי שהאפליקציה תהיה תמיד במסך הבית: בספארי לחצו על כפתור השיתוף ואז "הוסף למסך הבית". ב-Chrome: שלוש הנקודות ואז "הוסף למסך הבית".</p>
   <button class="lnk" id="bDemo" hidden>הדמיה: סרקתי את הקוד</button>
 </section>
-<section class="scr" id="codeScr">
+<section class="scr" id="connScr">
   <img class="logo" src="icon-192.png" alt="">
-  <h1>קוד הפעלה</h1>
-  <p class="lead">הקלידו את הקוד שקיבלתם מהאולם ולחצו על הפעלה.</p>
-  <div class="paste on"><input id="code" placeholder="xxxx-xxxx" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" style="text-align:center;font:500 1.6rem var(--sans);letter-spacing:.12em"></div>
-  <div class="st" id="cerr"></div>
-  <button class="btn" id="bAct">הפעלה</button>
-  <p class="hint">החלפתם טלפון או התנתקתם? בקשו מהאולם קוד חדש.</p>
-  <button class="lnk" id="bBack">חזרה</button>
+  <h1 id="cT">מתחברים לאולם</h1>
+  <p class="lead" id="cerr" role="status">עוד רגע האפליקציה נפתחת.</p>
+  <button class="btn" id="bAct" hidden>ניסיון נוסף</button>
+  <button class="lnk" id="bBack" hidden>יש לי קישור אחר</button>
 </section>
 
 <!-- האפליקציה -->
@@ -195,13 +192,18 @@ const lget=k=>{ try{ return localStorage.getItem(k) }catch(e){ return mem[k]||nu
 const lset=(k,v)=>{ mem[k]=v; try{ localStorage.setItem(k,v) }catch(e){} };
 const ldel=k=>{ delete mem[k]; try{ localStorage.removeItem(k) }catch(e){} };
 
-let mode='', stream=null, scanning=false;
+let mode='', stream=null, scanning=false, conn=''; /* conn: הקוד שמתחברים אליו עכשיו */
 function show(id){ document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id)); $('frame').style.display=id?'none':'block'; }
 
 function route(){
   const linked=lget(LK)==='1';
-  const m = !linked ? 'scan' : (CoupleSync.get()==='closed' ? 'closed' : 'proposal');
+  if(conn) return;
+  /* בלי קישור של האולם אין ממי לקבל עדכונים, ולכן לא מציגים נתוני דוגמה כאילו הם אמיתיים */
+  const lost = linked && CoupleSync.get()==='closed' && !CoupleSync.cid() && !/[?&]demo/.test(location.search);
+  const m = !linked||lost ? 'scan' : (CoupleSync.get()==='closed' ? 'closed' : 'proposal');
+  if(linked&&!lost) keepLink();
   if(m===mode) return;
+  if(lost) needLink();
   const prev=mode; mode=m;
   $('dm').hidden = m==='scan' || !/[?&]demo/.test(location.search); /* כפתור ההדגמה מוצג רק כשבכתובת יש ?demo */
   if(m==='scan'){ document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='scan')); $('frame').style.display='none'; $('frame').src='about:blank'; return }
@@ -211,15 +213,30 @@ function route(){
   else open();
 }
 
+/* הקישור האישי נשאר בכתובת, כדי שגם אייקון במסך הבית או סימנייה יחברו מחדש לבד */
+function keepLink(){ const c=CoupleSync.cid(); if(!c) return; let h='#c='+c; if(CoupleSync.get()!=='closed'){ try{ h='#o='+Offer.pack(Offer.state())+'&c='+c }catch(e){} } if(location.hash!==h) try{ history.replaceState(null,'',location.pathname+location.search+h) }catch(e){} }
+function needLink(){ $('paste').classList.add('on'); $('sT').textContent='לא מחוברים לאולם'; $('sL').textContent='פתחו שוב את הקישור האישי שקיבלתם מהאולם, או הדביקו אותו למטה. אין לכם אותו? האולם יכול לשלוח שוב.'; say('') }
+window.openLink=()=>{ mode='scan'; conn=''; show('scan'); $('paste').classList.add('on'); say('הדביקו למטה את הקישור מהאולם.') };
+/* מעבר לזוג אחר באותו מכשיר: מה שהזוג הקודם מילא נשמר בצד וחוזר כשחוזרים אליו, ולא מתערבב. אצל אותו זוג עם קישור חדש הכול נשאר */
+const OWN=['compApp1','venueInfo','hallSeen','hallOff','chatSeen','afSeen','coupleFinalN','coupleMenuOk','myMsgs','planStart','rateDirty','rateDraft','rateV','seatSent','startSeen','tasteDirty','tasteV','upP','upV','coupleApproved','coupleStatus','coupleWelcomeSeen'];
+function swap(cid,to){ const was=CoupleSync.cid(), me=Offer.state().couple||{}, tel=x=>CoupleSync.normPhone(x), same=was&&((tel(me.phone)&&tel(me.phone)===tel(to.phone))||(!!me.names&&me.names===to.names));
+  const f=$('frame'), n=f.cloneNode(); n.src='about:blank'; f.replaceWith(n); mode='';
+  if(same){ ['upP','upV','hallOff'].forEach(ldel); return }
+  const K=Object.keys(localStorage).filter(k=>OWN.includes(k)||/^ack_/.test(k)), o={}; K.forEach(k=>o[k]=localStorage.getItem(k));
+  if(was&&K.length) localStorage.setItem('couple:'+was,JSON.stringify(o));
+  K.forEach(ldel); CoupleSync.setLocal('none'); let b=null; try{ b=JSON.parse(localStorage.getItem('couple:'+cid)||'null') }catch(e){} if(b){ Object.keys(b).forEach(k=>lset(k,b[k])); ldel('couple:'+cid); CoupleSync.setLocal(b.coupleStatus||'none') } }
+
 /* קישור הזוג: ההצעה נשמרת במכשיר, והאפליקציה עוברת להצעה */
 function link(pack,cid){
+  try{ const n=Offer.unpack(pack); if(cid&&cid!==CoupleSync.cid()) swap(cid,n.couple||{}) }catch(e){ say('הקישור לא תקין. בקשו מהאולם לשלוח אותו שוב.','err'); return false }
   try{ const st=Offer.unpack(pack); Offer.set(s=>Object.assign(s,st)); }
   catch(e){ say('הקוד לא תקין. נסו לסרוק שוב.','err'); return false }
   if(cid&&cid!==CoupleSync.cid()) ldel('coupleApproved'); if(cid) ldel('coupleView'); lset(LK,'1'); if(CoupleSync.get()==='none') CoupleSync.setLocal('proposal'); if(cid){ CoupleSync.setCid(cid); CoupleSync.pubTry(cid,{s:'proposal',joined:1,from:'couple'}) }
   stopCam(); route(); return true;
 }
 function handle(text){
-  const m=/[#&?]o=([A-Za-z0-9+\/=_-]+)/.exec(String(text)); if(!m){ say('הקוד הזה לא שייך לאולם.','err'); return false }
+  const own=/[#&?]c=([a-z0-9]{8,32})/.exec(String(text))||/^\s*([a-z0-9]{4}-?[a-z0-9]{4})\s*$/i.exec(String(text));
+  const m=/[#&?]o=([A-Za-z0-9+\/=_-]+)/.exec(String(text)); if(!m&&own){ stopCam(); connect(own[1].toLowerCase().replace('-','')); return true } if(!m){ say('הקוד הזה לא שייך לאולם.','err'); return false }
   const cm=/[#&?]c=([a-z0-9]{8,32})/.exec(String(text));
   /* קישור צפייה (v=1): הורים או בן/בת הזוג. בלי קוד, ובלי לגעת בהצעה של מי שכבר מחובר */
   if(!cm&&/[&?]v=1/.test(String(text))){ if(CoupleSync.cid()){ route(); return true } lset('coupleView','1') }
@@ -246,7 +263,7 @@ async function startCam(){
       if(bd){ try{ const r=await bd.detect(v); if(r.length) txt=r[0].rawValue }catch(e){ bd=null } }
       if(!txt && window.jsQR){ try{ const k=Math.min(1,800/Math.max(v.videoWidth,v.videoHeight)); cv.width=Math.round(v.videoWidth*k); cv.height=Math.round(v.videoHeight*k); cx.drawImage(v,0,0,cv.width,cv.height); const d=cx.getImageData(0,0,cv.width,cv.height); const r=jsQR(d.data,d.width,d.height,{inversionAttempts:'attemptBoth'}); if(r) txt=r.data }catch(e){} }
       if(txt){
-        if(/o=/.test(txt)){ say('הקוד נקרא ✓','ok'); if(handle(txt)) return }
+        if(/[#&?][oc]=/.test(txt)){ say('הקוד נקרא ✓','ok'); if(handle(txt)) return }
         else if(++wrong===1) say('זה קוד אחר, לא של האולם. כוונו אל הקוד מהמסך של האולם.','err');
       }
     }
@@ -255,30 +272,27 @@ async function startCam(){
   })();
 }
 $('bScan').onclick=startCam;$('bPaste').onclick=()=>{ $('paste').classList.toggle('on'); $('pin').focus() };
-$('pin').addEventListener('input',e=>{ if(/o=/.test(e.target.value)) handle(e.target.value) });
+$('pin').addEventListener('input',e=>{ if(/[#&?][oc]=/.test(e.target.value)||/^\s*[a-z0-9]{4}-?[a-z0-9]{4}\s*$/i.test(e.target.value)) handle(e.target.value) });
 
-/* קוד הפעלה: האולם לוחץ "הפעלה" ומקבל קוד, הזוג מקלידים אותו באפליקציה */
-const cs=(m,c)=>say(m,c,'cerr');
-function showOnly(id){ document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id)) }
-window.openCode=()=>{ cs(''); $('bAct').disabled=false; $('code').value=''; showOnly('codeScr'); setTimeout(()=>$('code').focus(),50) };
-$('bCode').onclick=window.openCode;
-$('bBack').onclick=()=>{ if(mode==='scan') showOnly('scan'); else showOnly('') };
-async function activateCode(){
-  const code=$('code').value.toLowerCase().replace(/[^a-z0-9]/g,'');
-  if(code.length!==8){ cs('הקוד הוא 8 תווים. בדקו מול האולם.','err'); return }
-  const b=$('bAct'); b.disabled=true; cs('בודקים את הקוד…');
+/* חיבור לפי הקישור האישי: בלי הקלדה. אותו קישור עובד בכל טלפון, וגם מחזיר זוג שהתנתק */
+function connUi(t,x,bad){ $('cT').textContent=t; $('cerr').textContent=x; $('bAct').hidden=$('bBack').hidden=!bad }
+async function connect(code){
+  if(conn) return; conn=code; mode=''; show('connScr'); connUi('מתחברים לאולם','עוד רגע האפליקציה נפתחת.');
   try{
-    let m=null; for(let i=0;i<4&&!m;i++){ if(i) await new Promise(r=>setTimeout(r,1500)); const ms=await CoupleSync.fetchMsgs(code); m=ms.filter(x=>x.from==='venue'&&x.pack).pop() }
-    if(!m){ cs('הקוד לא נמצא. בדקו שהאולם לחץ "הפעלה", ונסו שוב.','err'); b.disabled=false; return }
-    cs('הקוד אושר ✓','ok');
-    mode=''; if(link(m.pack,code)){ if(m.s==='closed'){ CoupleSync.setLocal('closed'); CoupleSync.pubTry(code,{ack:'closed',from:'couple'}) } }
-    else b.disabled=false;
-  }catch(e){ cs('אין חיבור לאינטרנט. נסו שוב.','err'); b.disabled=false }
+    let m=null, gone=false, inf=null; for(let i=0;i<4&&!m&&!gone;i++){ if(i) await new Promise(r=>setTimeout(r,1500)); const ms=(await CoupleSync.find(conn)).filter(x=>x.from==='venue'), mv=ms.filter(x=>/^[a-z0-9]{8}$/.test(x.mv||'')).pop();
+      if(mv&&mv.mv!==conn){ conn=mv.mv; i=-1; continue } gone=ms.some(x=>x.off); m=ms.filter(x=>x.pack).pop(); inf=ms.filter(x=>x.info).pop() }
+    if(gone){ if(CoupleSync.cid()){ conn=''; route(); return } connUi('הקישור הזה הוחלף','האולם יצר לכם קישור חדש. בקשו ממנו לשלוח אותו שוב.',1); return }
+    if(!m){ connUi('הקישור לא נמצא','בדקו שפתחתם את הקישור המלא שהאולם שלח, ונסו שוב.',1); return }
+    const c=conn; conn=''; if(link(m.pack,c)){ if(inf) lset('venueInfo',JSON.stringify(Object.assign({},inf.info,{ts:inf.ts||Date.now(),cid:c}))); if(m.s==='closed'){ CoupleSync.setLocal('closed'); CoupleSync.pubTry(c,{ack:'closed',from:'couple'}) } } else { conn=c; connUi('הקישור לא תקין','בקשו מהאולם לשלוח אותו שוב.',1) }
+  }catch(e){ connUi('אין חיבור לאינטרנט','הקישור תקין. ברגע שיהיה חיבור, לחצו על ניסיון נוסף.',1) }
 }
-$('bAct').onclick=activateCode;
+$('bAct').onclick=()=>{ const c=conn; conn=''; connect(c) };
+$('bBack').onclick=()=>window.openLink();
+/* הזוג הוחלף בלשונית אחרת של אותו דפדפן: טוענים מחדש, כדי ששני זוגות לא יכתבו לאותו מקום */
+addEventListener('storage',e=>{ if(e.key==='coupleCid'&&(e.newValue||'')!==CoupleSync.cid()){ const f=$('frame'); f.remove(); try{ history.replaceState(null,'',location.pathname+location.search) }catch(x){} location.reload() } });
 /* התחברות מחדש עם שם וטלפון */
 
-$('code').addEventListener('keydown',e=>{ if(e.key==='Enter') activateCode() });$('bDemo').onclick=()=>handle(Offer.phoneLink(''));
+$('bDemo').onclick=()=>handle(Offer.phoneLink(''));
 if(/[?&]demo/.test(location.search)) $('bDemo').hidden=false;
 
 /* דמו: מה האולם עושה */
@@ -292,7 +306,10 @@ $('dReset').onclick=()=>{ $('sh').classList.remove('on'); ldel(LK); ldel(WK); ld
 /* ?new בכתובת: מתחילים מסריקה, גם אם המכשיר כבר מחובר */
 (function(){ if(/[?&]new/.test(location.search)){ ldel(LK); ldel(WK); ldel('coupleApproved'); CoupleSync.set('none'); try{ history.replaceState(null,'',location.pathname+location.hash) }catch(e){} } })();
 /* פתיחה דרך QR של מצלמת הטלפון: הקישור כבר מכיל את ההצעה */
-(function(){ const h=location.hash; if(/o=/.test(h)){ handle(h); try{ history.replaceState(null,'',location.pathname) }catch(e){} } })();
+function bootLink(){ const h=location.hash, c=(/[#&]c=([a-z0-9]{8,32})/.exec(h)||[])[1], on=CoupleSync.cid();
+  if(c&&on&&lget(LK)==='1'&&(c===on||lget('mvFrom')===c)) return; /* כבר מחוברים לזוג הזה */
+  if(/[#&]o=/.test(h)||c){ if(!c) try{ history.replaceState(null,'',location.pathname+location.search) }catch(e){} handle(h) } }
+bootLink(); addEventListener('hashchange',bootLink);
 CoupleSync.role('couple'); if(CoupleSync.cid()) CoupleSync.start();
 CoupleSync.on(route);
 route();

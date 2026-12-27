@@ -784,17 +784,17 @@ body::before{content:"";position:fixed;inset:-8%;z-index:-1;background:var(--ph1
 @keyframes kbv{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.vhero .vi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612272001"></script>
-<script src="offer.js?v=202612272001"></script>
-<script src="tasting.js?v=202612272001"></script>
-<script src="after.js?v=202612272001"></script>
-<script src="start.js?v=202612272001"></script>
-<link rel="stylesheet" href="skin-couple.css?v=202612272001">
-<link rel="stylesheet" href="skin-lux.css?v=202612272001">
+<script src="venue.config.js?v=202612272054"></script>
+<script src="offer.js?v=202612272054"></script>
+<script src="tasting.js?v=202612272054"></script>
+<script src="after.js?v=202612272054"></script>
+<script src="start.js?v=202612272054"></script>
+<link rel="stylesheet" href="skin-couple.css?v=202612272054">
+<link rel="stylesheet" href="skin-lux.css?v=202612272054">
 <script>document.documentElement.dataset.c=new URLSearchParams(location.search).get('c')||'petrol'</script>
-<link rel="stylesheet" href="pro.css?v=202612272001">
-<link rel="stylesheet" href="cine-intro.css?v=202612272001">
-<link rel="stylesheet" href="couple-color.css?v=202612272001">
+<link rel="stylesheet" href="pro.css?v=202612272054">
+<link rel="stylesheet" href="cine-intro.css?v=202612272054">
+<link rel="stylesheet" href="couple-color.css?v=202612272054">
 <script>document.documentElement.dataset.k='mint'</script>
 </head>
 <body>
@@ -851,7 +851,7 @@ function syncUp(force){ clearTimeout(upT); upT=setTimeout(()=>{ try{
   const pr={done:tDone(),tot:TASKS.length,urgent:TASKS.filter(x=>!x.done&&x.urgent).map(x=>x.n).slice(0,3),rsvp:{inv,yes:yesPeople(),no},late:TASKS.filter(x=>lvl(x)==='late').length}, sp=JSON.stringify(pr);
   if(force||sp!==lsGet('upP')){ sendEvt({evt:'prog',p:pr}).then(ok=>{ if(ok){ lsSet('upP',sp); upD=20000 } else { setTimeout(()=>syncUp(),upD); upD=Math.min(300000,upD*2) } }) } }catch(e){} }, force?0:2500) }
 const pushVendors=()=>syncUp();
-const VI=()=>{ try{ return JSON.parse(lsGet('venueInfo')||'null') }catch(e){ return null } };
+const VI=()=>{ try{ const v=JSON.parse(lsGet('venueInfo')||'null'); return v&&v.cid&&LIVE&&v.cid!==CS.cid()?null:v }catch(e){ return null } };
 /* המחיר והכמות שסוכמו עם האולם, כולל תוספות שנוספו אחרי ההצעה */
 const hallNow=()=>{ const v=LIVE&&VI(); return v&&+v.agreed>0?Math.round(+v.agreed):C.total }, guestN=()=>{ const v=LIVE&&VI(); return v&&+v.guests>0?+v.guests:C.billable };
 SPENT=hallNow();
@@ -887,6 +887,24 @@ function contactCard(){ const k=(Offer.V&&Offer.V.contact)||{name:'האולם',r
 /* החוזה של האולם: מחכה לחתימה, או חתום */
 function ctrCard(){ const c=(VI()||{}).ctr; if(!c||!/^[A-Za-z0-9]{24,40}$/.test(c.id||'')) return ''; const u='sign.html#'+c.id;
   return `<div class="sec"><div class="sec-h"><h2>החוזה עם האולם</h2></div><div class="bud"><div class="todo"><div><b>${c.done?'החוזה חתום ✓':'החוזה מחכה לחתימה שלכם'}</b><small>${c.done?'אפשר לפתוח ולשמור עותק':c.n>1?'חתמו '+(+c.got||0)+' מתוך '+(+c.n||2):'קוראים, מאשרים וחותמים באצבע'}</small></div><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="${u}">${c.done?'צפייה':'לקריאה ולחתימה'}</a></div></div></div>` }
+/* מה האולם שינה מאז הפעם האחרונה שהזוג ראו ואישרו "הבנתי" */
+const newsItems=v=>{ const c=n=>String(n).replace(/^(תוספת|זיכוי): /,'').slice(0,40), X=(Array.isArray(v.ext)?v.ext:[]).filter(Array.isArray).map(x=>[c(x[0]),+x[1]||0]), has=X.map(x=>x.join('|'));
+  return X.concat((Array.isArray(v.lines)?v.lines:[]).filter(x=>Array.isArray(x)&&/^(תוספת|זיכוי): /.test(x[0])).map(x=>[c(x[0]),+x[1]||0]).filter(x=>!has.includes(x.join('|')))) };
+const newsSnap=v=>({cid:v.cid||'',a:+v.agreed||0,p:+v.paid||0,g:+v.guests||0,d:v.date||'',x:newsItems(v),t:v.tst&&v.tst.d?[v.tst.d,v.tst.f||'']:null});
+function hallNews(){ const v=LIVE&&VI(); if(!v||!v.agreed) return []; const n=newsSnap(v); let o=null; try{ o=JSON.parse(lsGet('hallSeen')||'null') }catch(e){} if(!o||o.cid!==n.cid){ lsSet('hallSeen',JSON.stringify(n)); return [] }
+  const L=[], left=(A,B)=>{ const b=B.map(x=>x.join('|')); return A.filter(x=>{ const i=b.indexOf(x.join('|')); if(i<0) return true; b.splice(i,1); return false }) }, money=x=>x[1]<0?'זיכוי '+fmt(-x[1]):x[1]?fmt(x[1]):'ללא תשלום';
+  left(n.x,o.x||[]).forEach(x=>L.push(['נוסף: '+x[0],money(x)])); left(o.x||[],n.x).forEach(x=>L.push(['הוסר: '+x[0],money(x)]));
+  if(n.a!==o.a) L.push(['הסכום המוסכם עכשיו',fmt(n.a),'במקום '+fmt(o.a)]);
+  if(n.p!==o.p) L.push([n.p>o.p?'התקבל תשלום':'התשלומים תוקנו',fmt(Math.abs(n.p-o.p))]);
+  if(n.d!==o.d) L.push(['תאריך האירוע',fd(pdk(n.d))]); if(n.g!==o.g) L.push(['כמות האורחים',String(n.g)]);
+  if(JSON.stringify(n.t)!==JSON.stringify(o.t)) L.push(n.t?[o.t?'ערב הטעימות שונה':'נקבע ערב טעימות',fd(pdk(n.t[0]))+' בשעה '+n.t[1]]:['ערב הטעימות בוטל','']);
+  return L }
+function newsCard(){ const L=hallNews(); return L.length?`<div class="sec" id="hallNews" role="status"><div class="bud" style="border:1.5px solid var(--accent);background:var(--accent-soft)"><div class="sec-h"><h2>האולם עדכן</h2></div>${L.map(x=>`<div class="todo"><div><b>${esc(x[0])}</b>${x[2]?`<small>${esc(x[2])}</small>`:''}</div><span style="white-space:nowrap;font-weight:500">${esc(x[1])}</span></div>`).join('')}<div style="display:flex;gap:10px;margin-top:12px"><button class="btn" data-newsok>הבנתי</button><button class="btn" style="background:none;color:var(--ink);box-shadow:none" data-go="hall">כל הפרטים</button></div></div></div>`:'' }
+/* המחיר מול האולם תמיד במסך הבית, עם שעת העדכון האחרון */
+function priceCard(){ const v=LIVE&&VI(); if(!v||!v.agreed) return ''; return `<div class="sec" id="hallPrice"><div class="sec-h"><h2>המחיר מול האולם</h2><small>${v.ts?'עודכן '+cTime(+v.ts):''}</small></div><div class="bud"><div class="kvx"><div><span>סכום מוסכם</span><b>${fmt(v.agreed)}</b></div><div><span>${v.bal>0?'נשאר לשלם':'תשלומים'}</span><b>${v.bal>0?fmt(v.bal):'הכול שולם ✓'}</b></div></div></div></div>` }
+/* הקישור הוחלף באולם: אומרים את זה, במקום להציג נתונים ישנים כאילו הם עדכניים */
+const offNote=()=>LIVE&&lsGet('hallOff')===CS.cid()?'<div class="snote" id="hallOff">האולם החליף לכם את הקישור, ולכן האפליקציה הזו כבר לא מקבלת עדכונים. פתחו את הקישור החדש שהאולם שלח. <button class="btn" style="margin-top:8px" data-recode>הדבקת הקישור החדש</button></div>':'';
+document.addEventListener('click',e=>{ if(e.target.closest('[data-newsok]')){ const v=VI(); if(v) lsSet('hallSeen',JSON.stringify(newsSnap(v))); const y=$('view').scrollTop; render(); $('view').scrollTop=y } if(e.target.closest('[data-recode]')){ try{ parent.openLink() }catch(x){} } });
 function newMsgCard(){ const n=chatNew(), m=n[n.length-1]; return m?`<button class="nmsg" data-go="hall"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tx"><b>${n.length>1?n.length+' הודעות חדשות מהאולם':'הודעה חדשה מהאולם'}</b><small>${esc(m.t.slice(0,80))}</small></span>${CHEV}</button>`:'' }
 /* המלווה מזכיר: מה לסגור עכשיו ועד מתי */
 function coachCard(){ const o=openByUrgency(), late=o.filter(x=>lvl(x)==='late'), now=o.filter(x=>lvl(x)==='now'), top=[...late,...now].slice(0,3), nx=o[0];
@@ -913,7 +931,7 @@ function hallSub(){ const vi=VI(); const unread=myMsgs().filter(m=>!lsGet('ack_m
   return 'מה סגרנו, תשלומים, לו״ז ושאלות לאולם'+(unread?' · '+unread+' הודעות ממתינות':'') }
 const syncBad=()=>{ try{ const H=(CS&&CS.health)||{}; return H.n>=2&&H.fail>H.ok }catch(e){ return false } };
 const syncNote=()=>syncBad()?'<div class="snote"><svg class="ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>אין כרגע חיבור לאולם. מה שתשלחו נשמר, וייצא לבד כשהחיבור יחזור.</div>':'';
-function hallView(){ return `<div class="pg">${BACK}${syncNote()}
+function hallView(){ return `<div class="pg">${BACK}${syncNote()}${offNote()}${newsCard()}
   <div class="vhero"><div class="vi"></div><div class="vt"><p class="eyebrow">האולם שלכם</p><h1 class="hh1">${esc(VN)}</h1></div></div>
   ${ctrCard()}${hallPending()&&!After.open()?hallAsks():''}${msgBox()}${dealCard()}${contactCard()}</div>` }
 const demoPill=()=>'<div class="demopill">תצוגה לדוגמה. בגרסה המלאה זה מחובר לשירות אמיתי.</div>';
@@ -924,7 +942,7 @@ function home(){ if(After.open()) return After.view();
   const pct=BUDGET?Math.round(spentNow()/BUDGET*100):0;
   let nts=openByUrgency().slice(0,5); if(!nts.length) nts=[{n:'הכול הושלם',d:'אין משימות פתוחות כרגע.',due:EVENT}];
   return `<div class="pg">
-    <div class="hhd" id="hhd"><p class="hi" id="hi">היי ${NAMES}</p><p class="hsub" id="hsub">הכול בדרך לחתונה שלכם</p></div>${Tasting.home(1)}${Start.card()}
+    <div class="hhd" id="hhd"><p class="hi" id="hi">היי ${NAMES}</p><p class="hsub" id="hsub">הכול בדרך לחתונה שלכם</p></div>${offNote()}${newsCard()}${Tasting.home(1)}${Start.card()}${priceCard()}
     <div class="night ph" style="margin-top:12px"><div class="stars">${STARS}</div>
       <div class="cdrow"><div class="ring"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="46"/><circle class="fg" cx="52" cy="52" r="46" style="--off:${off}"/></svg><div><b id="dn">0</b><small>ימים</small></div></div>
         <div class="cdt"><span>עד החתונה</span><b>${fd(EVENT)}</b><div class="pills"><em>${wk} שבועות</em><em>${mo} חודשים</em></div></div></div>
@@ -1648,7 +1666,7 @@ function remCard(){ const u=TASKS.filter(x=>!x.done).sort((a,b)=>(b.urgent?1:0)-
   return `<div class="rem"><div class="remh"><div><b>תזכורות ביומן של הטלפון</b><small>כל תאריכי היעד, עם התראה 3 ימים לפני. עובד גם כשהאפליקציה סגורה</small></div><button class="pill" data-ics>הוספה ליומן</button></div>
     ${LIVE?'':`<div class="remh" style="margin-top:12px"><div><b>תזכורות בוואטסאפ</b><small>על משימות שמתקרבות, בלי הצפה</small></div><button class="sw ${remOn?'on':''}" data-rem aria-label="תזכורות"><i></i></button></div>`}
     ${!LIVE&&remOn&&u?`<div class="remb"><div class="rb">היי ${esc(nameA)} ו${esc(nameB)}, כדאי ${esc(u.n)} השבוע.${u.ai&&isHall(u.ai)?' רוצים שאציג לכם את הספקים של '+esc(VN)+'?':''}</div><small>דוגמה בלבד: בדמו אין שליחה אמיתית. בגרסה אמיתית ההודעה נשלחת רק אחרי שאישרתם תזכורות.</small></div>`:''}
-    <div class="shr"><div><b>פתיחה גם אצל ${esc(nameB)}</b><small>קישור וקוד לאותה הכנה. כל טלפון מסמן משימות אצלו</small></div><button class="pill" data-share>העתקת קישור</button></div></div>` }
+    <div class="shr"><div><b>פתיחה גם אצל ${esc(nameB)}</b><small>אותו קישור, מחובר לאותו אולם. כל טלפון מסמן משימות אצלו</small></div><button class="pill" data-share>העתקת קישור</button></div></div>` }
 function tasksView(){
   const list=TASKS.filter(t=>tfilter==='all'||t.c===tfilter).sort((a,b)=>a.due-b.due);
   const now=list.filter(t=>{ const l=lvl(t); return l==='late'||l==='now' }), soon=list.filter(t=>lvl(t)==='soon'), later=list.filter(t=>lvl(t)==='later'), done=list.filter(t=>t.done);
@@ -1724,7 +1742,7 @@ document.addEventListener('click',e=>{
   const hp=e.target.closest('[data-help]'); if(hp){ const t=TASKS.find(x=>x.id===+hp.dataset.help); closeSheet(); tab='ai'; render(); setTimeout(()=>S.free('עזרו לי עם: '+t.n),250); return }
   if(e.target.closest('[data-ics]')){ downloadIcs(); return }
   if(e.target.closest('[data-rem]')){ remOn=!remOn; saveState(); refreshTasks(); return }
-  if(e.target.closest('[data-share]')){ let u=location.href,c=''; try{ u=parent.location.href; c=parent.CoupleSync.cid()||'' }catch(_){} u=u.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')+'couple.html'; const no=()=>toast('ההעתקה לא הצליחה. נסו שוב'); try{ navigator.clipboard.writeText('האפליקציה שלנו להכנת האירוע: '+u+(c?' קוד הפעלה: '+c.slice(0,4)+'-'+c.slice(4):'')).then(()=>toast('הקישור והקוד הועתקו'),no) }catch(_){ no() } return }
+  if(e.target.closest('[data-share]')){ let u=location.href,c=''; try{ u=parent.location.href; c=parent.CoupleSync.cid()||'' }catch(_){} u=u.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')+'couple.html'; const no=()=>toast('ההעתקה לא הצליחה. נסו שוב'); try{ navigator.clipboard.writeText('האפליקציה שלנו להכנת האירוע: '+u+(c?'#c='+c:'')).then(()=>toast('הקישור הועתק'),no) }catch(_){ no() } return }
   const rq=e.target.closest('[data-reopen]'); if(rq){ const t=TASKS.find(x=>x.id===+rq.dataset.reopen); reopenVendor(t.ai); t.done=0; saveState(); closeSheet(); refreshTasks(); toast('נפתח מחדש. התקציב והתשלומים עודכנו'); return }
   if(e.target.closest('#nsave')){ const n=$('nn').value.trim(); if(!n){ $('nn').focus(); return } const dv=$('nd').value; TASKS.push({id:nextTid++,n,c:$('nc').value,due:dv?new Date(dv):dueAt(.6),d:'משימה שהוספתם בעצמכם.',owner:'both'}); saveState(); closeSheet(); tfilter='all'; refreshTasks(); return }
 });
@@ -1758,11 +1776,11 @@ let msgBusy=false;
 async function msgPush(){ if(msgBusy) return; msgBusy=true; try{ for(const m of myMsgs().filter(x=>x.f)){ if(!await sendEvt({evt:'msg',id:m.id,t:m.t})) break; lsSet('myMsgs',JSON.stringify(myMsgs().map(x=>x.id===m.id?{id:x.id,t:x.t,at:x.at}:x))) } }catch(e){} msgBusy=false }
 setInterval(()=>{ if(myMsgs().some(x=>x.f)) msgPush() },20000);
 function chatDraw(){ const b=$('hbl'); if(!b) return; const h=hallBubs(); if(h&&b._h!==h){ b.innerHTML=h; b._h=h; b.scrollTop=b.scrollHeight } chatSeen() }
-let lastAck=''; const ackSig=()=>(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_final')||'')+'|'+(lsGet('ack_seating')||'')+'|'+(lsGet('venueInfo')||'')+'|'+myMsgs().map(m=>lsGet('ack_msg_'+m.id)?1:0).join('');
+let lastAck=''; const ackSig=()=>(lsGet('hallOff')||'')+'|'+(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_final')||'')+'|'+(lsGet('ack_seating')||'')+'|'+(lsGet('venueInfo')||'')+'|'+myMsgs().map(m=>lsGet('ack_msg_'+m.id)?1:0).join('');
 /* האולם שינה תאריך או כמות: מעדכנים את האפליקציה כולה */
 function venueDateSync(){ const vi=VI(); if(!vi||!vi.date) return false; try{ const st=Offer.state(); if(st.date!==vi.date){ const k='dsync_'+vi.date; if(sessionStorage.getItem(k)) return false; sessionStorage.setItem(k,'1'); Offer.set(s=>{ s.date=vi.date; if(vi.guests) s.guests=vi.guests }); location.reload(); return true } }catch(e){} return false }
 lastAck=ackSig(); if(!venueDateSync()) Start.auto();
-setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; if(hallSync()&&tab==='budget'&&!/INPUT/.test((document.activeElement||{}).tagName)) refreshBudget(); chatDraw(); const ae=document.activeElement; if(tab==='rsvp'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshTool(); return } if(tab==='seating'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshSeating(); return } if((tab==='home'||tab==='hall')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))&&!(($('msgT')||{}).value)){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
+let lastNews=hallNews().map(x=>x.join(' ')); setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; const nw=hallNews(), fr=nw.filter(x=>!lastNews.includes(x.join(' '))); lastNews=nw.map(x=>x.join(' ')); if(fr.length&&tab!=='home'&&tab!=='hall') toast('האולם עדכן. '+fr[0][0]); if(hallSync()&&tab==='budget'&&!/INPUT/.test((document.activeElement||{}).tagName)) refreshBudget(); chatDraw(); const ae=document.activeElement; if(tab==='rsvp'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshTool(); return } if(tab==='seating'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshSeating(); return } if((tab==='home'||tab==='hall')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))&&!(($('msgT')||{}).value)){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
 
 function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel); let ind=box.querySelector(':scope > .tind'); if(!ind){ ind=document.createElement('i'); ind.className='tind'; ind.setAttribute('aria-hidden','true'); box.prepend(ind) }
   if(!on||on.classList.contains('ai')){ ind.style.opacity='0'; return } ind.style.opacity='1';
@@ -1772,7 +1790,7 @@ function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel);
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.h-hero,.night'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%') },{passive:true});
 </script>
 <script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
-<script src="ai.js?v=202612272001"></script>
-<script src="pro-couple.js?v=202612272001"></script>
+<script src="ai.js?v=202612272054"></script>
+<script src="pro-couple.js?v=202612272054"></script>
 </body>
 </html>

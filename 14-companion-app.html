@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-ai.ulam-app.workers.dev https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#14263d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="האולם">
 <title>המלווה שלכם</title>
@@ -784,15 +784,17 @@ body::before{content:"";position:fixed;inset:-8%;z-index:-1;background:var(--ph1
 @keyframes kbv{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.vhero .vi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612271934"></script>
-<script src="offer.js?v=202612271934"></script>
-<script src="tasting.js?v=202612271934"></script>
-<link rel="stylesheet" href="skin-couple.css?v=202612271934">
-<link rel="stylesheet" href="skin-lux.css?v=202612271934">
+<script src="venue.config.js?v=202612271945"></script>
+<script src="offer.js?v=202612271945"></script>
+<script src="tasting.js?v=202612271945"></script>
+<script src="after.js?v=202612271945"></script>
+<script src="start.js?v=202612271945"></script>
+<link rel="stylesheet" href="skin-couple.css?v=202612271945">
+<link rel="stylesheet" href="skin-lux.css?v=202612271945">
 <script>document.documentElement.dataset.c=new URLSearchParams(location.search).get('c')||'petrol'</script>
-<link rel="stylesheet" href="pro.css?v=202612271934">
-<link rel="stylesheet" href="cine-intro.css?v=202612271934">
-<link rel="stylesheet" href="couple-color.css?v=202612271934">
+<link rel="stylesheet" href="pro.css?v=202612271945">
+<link rel="stylesheet" href="cine-intro.css?v=202612271945">
+<link rel="stylesheet" href="couple-color.css?v=202612271945">
 <script>document.documentElement.dataset.k='mint'</script>
 </head>
 <body>
@@ -814,8 +816,8 @@ const NAMES = S0.couple.names || 'הזוג';
 const VN = Offer.V.name || 'האולם';
 $('vn').textContent = VN; $('av').textContent = NAMES[0];
 
-/* הדגמה: המספרים הבאים הם דוגמה */
-let BUDGET = Math.round(C.total*1.9/1000)*1000; const SPENT = C.total;
+/* בהדגמה בלבד התקציב הוא דוגמה. אצל זוג אמיתי הוא 0 עד שממלאים את השאלון (start.js), והאולם הוא המחיר שסוכם */
+let BUDGET = 0, SPENT = C.total;
 /* משימות: ראו TASKS למטה */
 const STARS = Array.from({length:16},(_,i)=>{ const r=n=>{const x=Math.sin(i*97.13+n)*43758.5453; return x-Math.floor(x)}; return `<i style="left:${(r(1)*100).toFixed(1)}%;top:${(r(2)*100).toFixed(1)}%;animation-delay:${(r(3)*3).toFixed(2)}s"></i>` }).join('');
 const IC = {
@@ -837,18 +839,22 @@ const CS=(()=>{ try{ const w=(window.parent&&window.parent!==window)?window.pare
 /* זוג אמיתי (מחובר עם קוד מהאולם): מתחילים ריק, בלי מוזמנים וחוזים לדוגמה, ובלי כלים שעוד לא מחוברים לשירות אמיתי.
    לתצוגה מלאה עם נתוני דוגמה פותחים את couple.html?demo */
 const LIVE=(()=>{ try{ let s=location.search; try{ s+=parent.location.search }catch(e){} return !!(CS&&CS.cid&&CS.cid())&&!/[?&]demo/.test(s) }catch(e){ return false } })();
+BUDGET = LIVE?0:Math.round(C.total*1.9/1000)*1000;
 const lsGet=k=>{ try{ return localStorage.getItem(k) }catch(e){ return null } }, lsSet=(k,v)=>{ try{ localStorage.setItem(k,v) }catch(e){} };
 /* סנכרון לאולם: ספקים והתקדמות. נשלח רק כשמשהו השתנה (חוסך הודעות בשרת החינמי) */
 let upT=null, upD=20000; /* אחרי כישלון: 20 שניות, ואז כפול בכל פעם עד 5 דקות */
 function syncUp(force){ clearTimeout(upT); upT=setTimeout(()=>{ try{
   /* לאולם נשלחים רק ספקים שמגיעים לאירוע, לא שמלה, חליפה או טבעות */
-  const vl=Object.keys(vclosed).filter(c=>vclosed[c]&&bParent(c)!=='attire').map(c=>({k:c,c:vLabel(c),n:vclosed[c]})), sv=JSON.stringify(vl);
+  const vl=Object.keys(vclosed).filter(c=>vclosed[c]&&!['attire','dress','suit','rings'].includes(c)).map(c=>({k:c,c:vLabel(c),n:vclosed[c]})), sv=JSON.stringify(vl);
   if((force&&vl.length)||sv!==(lsGet('upV')||'[]')){ sendEvt({evt:'vendors',list:vl}).then(ok=>{ if(ok){ lsSet('upV',sv); upD=20000 } else { setTimeout(()=>syncUp(),upD); upD=Math.min(300000,upD*2) } }) }
   const inv=GUESTS.filter(g=>g.invited!==0).reduce((a,g)=>a+(g.n||1),0), no=GUESTS.filter(g=>g.status==='no').reduce((a,g)=>a+(g.n||1),0);
   const pr={done:tDone(),tot:TASKS.length,urgent:TASKS.filter(x=>!x.done&&x.urgent).map(x=>x.n).slice(0,3),rsvp:{inv,yes:yesPeople(),no},late:TASKS.filter(x=>lvl(x)==='late').length}, sp=JSON.stringify(pr);
   if(force||sp!==lsGet('upP')){ sendEvt({evt:'prog',p:pr}).then(ok=>{ if(ok){ lsSet('upP',sp); upD=20000 } else { setTimeout(()=>syncUp(),upD); upD=Math.min(300000,upD*2) } }) } }catch(e){} }, force?0:2500) }
 const pushVendors=()=>syncUp();
 const VI=()=>{ try{ return JSON.parse(lsGet('venueInfo')||'null') }catch(e){ return null } };
+/* המחיר והכמות שסוכמו עם האולם, כולל תוספות שנוספו אחרי ההצעה */
+const hallNow=()=>{ const v=LIVE&&VI(); return v&&+v.agreed>0?Math.round(+v.agreed):C.total }, guestN=()=>{ const v=LIVE&&VI(); return v&&+v.guests>0?+v.guests:C.billable };
+SPENT=hallNow();
 const pdk=s=>{ const a=String(s||'').split('-'); return new Date(+a[0],(+a[1]||1)-1,+a[2]||1) };
 const myMsgs=()=>{ try{ return JSON.parse(lsGet('myMsgs')||'[]') }catch(e){ return [] } };
 const sendEvt=o=>{ try{ if(CS&&CS.cid()) return CS.pub(CS.cid(),Object.assign({from:'couple'},o)) }catch(e){} return Promise.resolve(false) };
@@ -909,16 +915,16 @@ const syncBad=()=>{ try{ const H=(CS&&CS.health)||{}; return H.n>=2&&H.fail>H.ok
 const syncNote=()=>syncBad()?'<div class="snote"><svg class="ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>אין כרגע חיבור לאולם. מה שתשלחו נשמר, וייצא לבד כשהחיבור יחזור.</div>':'';
 function hallView(){ return `<div class="pg">${BACK}${syncNote()}
   <div class="vhero"><div class="vi"></div><div class="vt"><p class="eyebrow">האולם שלכם</p><h1 class="hh1">${esc(VN)}</h1></div></div>
-  ${ctrCard()}${hallPending()?hallAsks():''}${msgBox()}${dealCard()}${contactCard()}</div>` }
+  ${ctrCard()}${hallPending()&&!After.open()?hallAsks():''}${msgBox()}${dealCard()}${contactCard()}</div>` }
 const demoPill=()=>'<div class="demopill">תצוגה לדוגמה. בגרסה המלאה זה מחובר לשירות אמיתי.</div>';
-function home(){
+function home(){ if(After.open()) return After.view();
   const wk=Math.floor(days/7), mo=Math.floor(days/30.44);
   const off=(289*(1-Math.min(1,days/365))).toFixed(1);
   const nextDue=new Date(); nextDue.setDate(nextDue.getDate()+Math.round(days*.25));
-  const pct=Math.round(spentNow()/BUDGET*100);
+  const pct=BUDGET?Math.round(spentNow()/BUDGET*100):0;
   let nts=openByUrgency().slice(0,5); if(!nts.length) nts=[{n:'הכול הושלם',d:'אין משימות פתוחות כרגע.',due:EVENT}];
   return `<div class="pg">
-    <div class="hhd" id="hhd"><p class="hi" id="hi">היי ${NAMES}</p><p class="hsub" id="hsub">הכול בדרך לחתונה שלכם</p></div>${Tasting.home(1)}
+    <div class="hhd" id="hhd"><p class="hi" id="hi">היי ${NAMES}</p><p class="hsub" id="hsub">הכול בדרך לחתונה שלכם</p></div>${Tasting.home(1)}${Start.card()}
     <div class="night ph" style="margin-top:12px"><div class="stars">${STARS}</div>
       <div class="cdrow"><div class="ring"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="46"/><circle class="fg" cx="52" cy="52" r="46" style="--off:${off}"/></svg><div><b id="dn">0</b><small>ימים</small></div></div>
         <div class="cdt"><span>עד החתונה</span><b>${fd(EVENT)}</b><div class="pills"><em>${wk} שבועות</em><em>${mo} חודשים</em></div></div></div>
@@ -928,10 +934,10 @@ function home(){
     <div class="sec"><div class="sec-h"><h2>קיצורים</h2></div><div class="tools">
       <button class="tl2" data-go="hall"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span><span class="tx"><b>האולם שלכם</b><small>${esc(hallSub())}</small></span>${CHEV}</button>
       ${(()=>{ const n=paySum().next; if(!n) return ''; const d=daysTo(n.due); if(d>30) return ''; return `<button class="tl2" data-go="budget"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg></span><span class="tx"><b>תשלום קרוב לספק: ${fmt(n.amt)}</b><small>${esc(n.name)} · ${payWhen(n)}</small></span>${CHEV}</button>` })()}
-      <button class="tl2" data-go="budget"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3.2 5 1.4 5 3.3-2.2 3-5 3-5-1.1-5-3"/></svg></span><span class="tx"><b>התקציב</b><small>נשארו ${fmt(leftNow())} · ${pct}% נוצל</small></span>${CHEV}</button>
+      <button class="tl2" data-go="budget"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3.2 5 1.4 5 3.3-2.2 3-5 3-5-1.1-5-3"/></svg></span><span class="tx"><b>התקציב</b><small>${BUDGET?`נשארו ${fmt(leftNow())} · ${pct}% נוצל`:'ממלאים שאלון קצר ומקבלים חלוקה'}</small></span>${CHEV}</button>
       ${LIVE?'':`<button class="tl2" data-go="contracts"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg></span><span class="tx"><b>סורק חוזים</b><small>${CONT.length} חוזים נסרקו · בדקו לפני שחותמים</small></span>${CHEV}</button>`}
       <button class="tl2" data-go="seating"><span class="ti2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="4" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/></svg></span><span class="tx"><b>הושבה</b><small>הושבו ${seated()} מתוך ${yesPeople()} אורחים</small></span>${CHEV}</button>
-    </div></div>
+    </div></div>${Start.demoBtn()}${After.demoBtn()}
   </div>`;
 }
 function stub(k){ return `<div class="pg ph"><p class="eyebrow">בקרוב</p><h1>${TITLE[k]}</h1><div class="card">המסך הזה ייבנה בשלב הבא.</div></div>` }
@@ -963,14 +969,14 @@ const S = {
     reply((late.length?'יש '+late.length+' דברים שעבר תאריך היעד שלהם. לפי הסדר, הכי חשוב עכשיו:':now.length?'בשבועיים הקרובים כדאי לסגור:':'אין שום דבר דחוף כרגע. הדברים הבאים בתור:')+'<ol style="margin:6px 0 0;padding-inline-start:18px">'+li+'</ol>'+(f.ai&&isHall(f.ai)?actCard(esc(f.n),'אציג לכם את הספקים שעובדים עם '+esc(VN)+', עם מחירים.','הספקים של האולם','מציג ספקים…',null,'vlist|'+f.ai):f.ai?actCard(esc(f.n),'סגרתם כבר? רושמים שם, מחיר ופרטים, והתקציב מתעדכן.','סגרתי, לרשום','פתחתי את הרישום',null,'rec|'+f.ai):actCard(esc(f.n),esc(dueTxt(f)),'פתיחת המשימה','',f.id)),1200) },
   plan:()=>{ me('מה התוכנית שלנו לפי חודשים?'); const o=openByUrgency(), g={}; o.forEach(x=>{ const k=dLeft(x)<0?'באיחור':x.due.toLocaleDateString('he-IL',{month:'long',year:'numeric'}); (g[k]=g[k]||[]).push(x) });
     reply('הנה התוכנית עד '+fd(EVENT)+':'+Object.keys(g).map(k=>'<div style="margin-top:8px"><b>'+k+'</b><ul style="margin:2px 0 0;padding-inline-start:18px">'+g[k].map(x=>'<li>'+esc(x.n)+' <small style="color:var(--muted)">עד '+dshort(x.due)+'</small></li>').join('')+'</ul></div>').join('')+actCard('להכניס את כל התאריכים ליומן בטלפון?','הטלפון יזכיר לכם 3 ימים לפני כל תאריך, גם כשהאפליקציה סגורה.','כן, ליומן','נפתח קובץ יומן ✓',null,'ics'),1300) },
-  budget:()=>{ me('כמה נשאר בתקציב?'); reply(`סגרתם את האולם ב-<b>${fmt(SPENT)}</b>, ונשארו <b>${fmt(leftNow())}</b> מתוך ${fmt(BUDGET)} (${Math.round(spentNow()/BUDGET*100)}% נוצל).`) },
+  budget:()=>{ me('כמה נשאר בתקציב?'); if(!BUDGET){ reply('עוד לא סיפרתם לי מה התקציב. ממלאים שאלון קצר, ולפיו אחלק אותו.<br><button class="pill" data-sqo style="margin-top:8px">לשאלון</button>'); return } reply(`סגרתם את האולם ב-<b>${fmt(SPENT)}</b>, ונשארו <b>${fmt(leftNow())}</b> מתוך ${fmt(BUDGET)} (${Math.round(spentNow()/BUDGET*100)}% נוצל).`) },
   vendors:()=>{ const L=hallCats(); me('מי הספקים של האולם?'); reply(L.length?`אלה התחומים שיש בהם ספקים שעובדים עם ${esc(VN)}:<div class="vcs">${L.map(c=>`<div class="vcm"><div>${esc(c.name||VDEF[c.id])}</div><span><button class="pk" data-vend="${c.id}">הצגה</button></span></div>`).join('')}</div><small style="color:var(--muted)">את שאר הספקים סוגרים לבד, ורושמים אותם במסך "ספקים".</small>`:`${esc(VN)} עוד לא הוסיפו ספקים. את מי שסגרתם אפשר לרשום במסך "ספקים".`,1000) },
   vend:(cat,lbl)=>{ me('הראו לי '+lbl+' של האולם'); if(!isHall(cat)){ reply(`בתחום הזה אני לא ממליץ על ספקים, רק על מי שעובד עם ${esc(VN)}. כשתסגרו, אפשר לרשום כאן את הפרטים.${actCard('סגרתם '+esc(lbl)+'?','רושמים שם, מחיר ופרטים, והתקציב מתעדכן.','סגרתי, לרשום','פתחתי את הרישום',null,'rec|'+cat)}`,900); return } const cc=((Offer.V.vendors||{}).categories||[]).find(c=>c.id===cat); const L=(cc&&cc.list)||[]; const allow=leftNow()*.15;
-    reply(`הנה הספקים של ${esc(VN)} בתחום ${esc(lbl)}:<div class="vcs">${L.map((v,i)=>{ const mid=(v.lo+v.hi)/2, fit=mid>allow*1.1?'חורג':mid>allow*.85?'על הגבול':''; return `<div class="vcm"><div>${esc(v.name)}${fit?`<em style="background:var(--sand);color:var(--muted)">${fit}</em>`:''}</div><span><bdi dir="ltr">₪ ${v.lo/1000}–${v.hi/1000}K</bdi><button class="pk" data-pickv="${cat}|${i}">בחירה</button></span></div>` }).join('')}</div><small style="color:var(--muted)">סגרתם מישהו אחר? רושמים אותו במסך "ספקים".</small>`,1300) },
+    reply(`הנה הספקים של ${esc(VN)} בתחום ${esc(lbl)}:<div class="vcs">${L.map((v,i)=>{ const mid=(v.lo+v.hi)/2, fit=!BUDGET?'':mid>allow*1.1?'חורג':mid>allow*.85?'על הגבול':''; return `<div class="vcm"><div>${esc(v.name)}${fit?`<em style="background:var(--sand);color:var(--muted)">${fit}</em>`:''}</div><span><bdi dir="ltr">₪ ${v.lo/1000}–${v.hi/1000}K</bdi><button class="pk" data-pickv="${cat}|${i}">בחירה</button></span></div>` }).join('')}</div><small style="color:var(--muted)">סגרתם מישהו אחר? רושמים אותו במסך "ספקים".</small>`,1300) },
   contract:()=>{ me(`<div class="file"><i><svg viewBox="0 0 24 24">${CI.doc}</svg></i><div><b>חוזה_צלם.pdf</b><br><small>הועלה עכשיו</small></div></div>`); reply(`סרקתי את החוזה:<div class="sco" style="margin:8px 0"><span class="n">75</span><span>ציון כללי, ונמצאו <b>2 סעיפים לבדיקה</b>: קנס ביטול של 100%, ומקדמה שלא מוחזרת.</span></div><small style="color:var(--muted)">הבדיקה אינה ייעוץ משפטי.</small>${actCard('להכין הודעה לצלם על סעיף הביטול?','אנסח אותה, ותאשרו לפני שהיא נשלחת.','כן, הכינו','')}`,1700) },
   whats:()=>{ me('<span class="qt">הודעה מהצלם בוואטסאפ</span>היי, בגלל התאריך המחיר עלה ל-10,000 ש"ח.','q'); reply(`המחיר עלה בכ-25% בלי פירוט. כדאי לבקש הסבר ולהזכיר את ההצעה הקודמת. הנה ניסוח:<div class="m" style="margin-top:8px"><span class="qt" style="border-color:var(--muted)">היי, תודה על העדכון. אפשר פירוט מה השתנה מההצעה הקודמת? נשמח להישאר באותו מחיר.</span></div>${actCard('לפתוח בוואטסאפ עם ההודעה?','אתם שולחים בעצמכם, אחרי שתעברו עליה.','פתיחה בוואטסאפ','נפתח בוואטסאפ ✓')}`,1500) },
   voice:()=>{ me('"הצלם עולה בערך שמונה אלף, תעדכן בתקציב".'); reply(`הבנתי. אעדכן את התקציב לפי זה:${actCard('צילום: ₪ 8,000',`נשאר בתקציב ${fmt(leftNow()-8000)}`,'עדכון','התקציב עודכן ✓',null,'spend|8000')}`) },
-  about:id=>{ const v=vFind(id); if(!v) return; me('ספרו לי על '+esc(v.name)); const f=vFit(v); reply(`<b>${esc(v.name)}</b>, ${esc(v.type||'ספק')}. ${v.lo?'טווח מחיר: <bdi dir="ltr">₪ '+(v.lo/1000)+'–'+(v.hi/1000)+'K</bdi>'+(f?', '+VFIT[f]:'')+'.':''} ${v.avail?AVT[v.avail]+'.':''}${v.incl&&v.incl.length?'<br>כולל: '+v.incl.map(esc).join(', ')+'.':''}${v.rec?'<br>'+esc(VN)+' ממליצים: '+esc(v.rec):''}${(v.avail!=='busy'&&v.lo)?actCard('לסגור את '+esc(v.name)+'?','בערך '+fmt(vMid(v))+' · יישאר בתקציב '+fmt(BUDGET-spentNow()-vMid(v)+(vcat[v.cat]||0)),'כן, לסגור','נסגר. סימנתי את המשימה והתקציב עודכן ✓',null,'vend|'+v.cat+'|'+vMid(v)+'|'+encodeURIComponent(v.name)):''}`,1200) },
+  about:id=>{ const v=vFind(id); if(!v) return; me('ספרו לי על '+esc(v.name)); const f=vFit(v); reply(`<b>${esc(v.name)}</b>, ${esc(v.type||'ספק')}. ${v.lo?'טווח מחיר: <bdi dir="ltr">₪ '+(v.lo/1000)+'–'+(v.hi/1000)+'K</bdi>'+(f?', '+VFIT[f]:'')+'.':''} ${v.avail?AVT[v.avail]+'.':''}${v.incl&&v.incl.length?'<br>כולל: '+v.incl.map(esc).join(', ')+'.':''}${v.rec?'<br>'+esc(VN)+' ממליצים: '+esc(v.rec):''}${(v.avail!=='busy'&&v.lo)?actCard('לסגור את '+esc(v.name)+'?','בערך '+fmt(vMid(v))+(BUDGET?' · יישאר בתקציב '+fmt(BUDGET-spentNow()-vMid(v)+(vcat[v.cat]||0)):''),'כן, לסגור','נסגר. סימנתי את המשימה והתקציב עודכן ✓',null,'vend|'+v.cat+'|'+vMid(v)+'|'+encodeURIComponent(v.name)):''}`,1200) },
   free:t=>{ me(esc(t)); reply('על שאלה חופשית אני עוד לא יודע לענות. הכפתורים שלמעלה עובדים, ושאלה על האירוע אפשר לכתוב לאולם במסך "האולם שלכם".',900) }
 };
 const QUICK = [['מה דחוף עכשיו?','urgent'],['התוכנית לפי חודשים','plan'],['כמה נשאר בתקציב?','budget'],['הספקים של האולם','vendors'],...(LIVE?[]:[['בדקו לי חוזה','contract']])];
@@ -1017,7 +1023,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#send')){ sendText(); return }
   if(e.target.closest('#mic')){ toggleRec(); return }
   const ok=e.target.closest('.act .ok'); if(ok&&ok.dataset.goto){ tab='tasks'; render(); taskSheet(+ok.dataset.goto); return }
-  const pv=e.target.closest('[data-pickv]'); if(pv){ if(chatState.busy) return; const [cat,ix]=pv.dataset.pickv.split('|'); const cc=((Offer.V.vendors||{}).categories||[]).find(c=>c.id===cat); const v=cc.list[+ix], mid=(v.lo+v.hi)/2; me('אני בוחר את '+esc(v.name)); reply(`מעולה.${actCard('לסגור את '+esc(v.name)+'?',`בערך ${fmt(mid)} · יישאר בתקציב ${fmt(leftNow()-mid)}`,'כן, לסגור','נסגר. סימנתי את המשימה והתקציב עודכן ✓',null,'vend|'+cat+'|'+mid+'|'+encodeURIComponent(v.name))}`,900); return }
+  const pv=e.target.closest('[data-pickv]'); if(pv){ if(chatState.busy) return; const [cat,ix]=pv.dataset.pickv.split('|'); const cc=((Offer.V.vendors||{}).categories||[]).find(c=>c.id===cat); const v=cc.list[+ix], mid=(v.lo+v.hi)/2; me('אני בוחר את '+esc(v.name)); reply(`מעולה.${actCard('לסגור את '+esc(v.name)+'?',`בערך ${fmt(mid)}${BUDGET?' · יישאר בתקציב '+fmt(leftNow()-mid):''}`,'כן, לסגור','נסגר. סימנתי את המשימה והתקציב עודכן ✓',null,'vend|'+cat+'|'+mid+'|'+encodeURIComponent(v.name))}`,900); return }
   if(ok){ if(ok.dataset.do) applyDo(ok.dataset.do); const c=ok.closest('.act'); c.classList.add('done'); const msg=ok.dataset.ok; c.querySelector('.st').textContent=msg||'מכינים…';
     if(!msg){ c.querySelector('.st').textContent='אושר, מכינים את ההודעה…'; reply(`הנה הניסוח:<div class="m" style="margin-top:8px"><span class="qt" style="border-color:var(--muted)">היי, עברנו על החוזה ונשמח להתאים את סעיף הביטול לסולם הדרגתי. אפשר לדבר על זה?</span></div>${actCard('לפתוח בוואטסאפ עם ההודעה?','אתם שולחים בעצמכם, אחרי שתעברו עליה.','פתיחה בוואטסאפ','נפתח בוואטסאפ ✓')}`,1200) } return }
   const cx=e.target.closest('.act [data-cancel]'); if(cx){ const c=cx.closest('.act'); c.classList.add('done'); c.querySelector('.st').textContent='בוטל, לא בוצע שום שינוי.'; return }
@@ -1353,12 +1359,13 @@ document.addEventListener('click',e=>{
 /* ===== ספקים (הדגמה: ספקי האולם מתוך venue.config.js. ספק שסגרתם נשמר בדפדפן בלבד) ===== */
 const VDEF = {cam:'צילום', dj:'DJ', fl:'פרחים', des:'עיצוב האולם', bar:'אלכוהול ובר', prod:'הפקה', dress:'שמלת כלה', suit:'חליפת חתן', rings:'טבעות', makeup:'איפור ושיער', attire:'בגדים וטבעות', other:'שונות'};
 /* המלווה ממליץ אך ורק על ספקים שעובדים עם האולם (venue.config.js: vendors.hall). כל תחום אחר: רק רישום של מי שנסגר */
+const RECK=['cam','dj','fl','prod','dress','suit','rings','makeup'];
 const HALLV = ((Offer.V||{}).vendors||{}).hall||['des','bar'];
 const hallCats = () => ((Offer.V.vendors||{}).categories||[]).filter(c=>HALLV.includes(c.id)&&c.list&&c.list.length);
 const isHall = k => hallCats().some(c=>c.id===k);
 /* כל תחום שייך לשורה אחת בתקציב */
 const BPARENT = {dress:'attire',suit:'attire',rings:'attire'}, BMAIN = ['cam','dj','fl','des','bar','attire','other'];
-const bParent = k => BMAIN.includes(k)?k:BPARENT[k]||'other';
+const bParent = k => BMAIN.includes(k)?k:BMAIN.includes(BPARENT[k])?BPARENT[k]:'other';
 /* פרטים של ספקים שנרשמו: {תחום:{phone,note,label}} */
 const VINFO = {};
 const vLabel = k => (VINFO[k]&&VINFO[k].label)||VDEF[k]||'ספק';
@@ -1382,7 +1389,7 @@ function allVendors(cat){ const cc=((Offer.V.vendors||{}).categories||[]).find(c
   return ((cc&&cc.list)||[]).map((v,i)=>({...v,id:cat+':'+i,cat,own:0})).concat(own.map(o=>({...o,cat}))) }
 function vFind(id){ const [c,i]=id.split(':'); if(c==='own'){ const o=OWNV.find(x=>'own:'+x.id===id); return o?{...o,id,cat:o.cat,own:1}:null } return allVendors(c)[+i] }
 function vMid(v){ return (v.lo+v.hi)/2 }
-function vFit(v){ if(!v.lo) return 0; const al=ALLOC[v.cat]||ALLOC.other, m=vMid(v); return m<=al*.85?1:m<=al*1.1?2:3 }
+function vFit(v){ if(!v.lo||!BUDGET) return 0; const al=ALLOC[v.cat]||ALLOC.other, m=vMid(v); return m<=al*.85?1:m<=al*1.1?2:3 }
 const VFIT = {1:'בתוך התקציב',2:'על הגבול',3:'חורג'};
 const vPrice = v => v.lo ? `<bdi dir="ltr">₪ ${v.lo/1000}–${v.hi/1000}K</bdi>` : 'מחיר לא הוזן';
 /* ===== תשלומי ספקים: מקדמה 30% בסגירה, יתרה שבוע לפני האירוע (ניתן לשינוי) ===== */
@@ -1391,6 +1398,8 @@ const daysTo = ms => Math.ceil((ms-Date.now())/864e5);
 function mkPay(cat,name,total){ if(!total){ delete PAY[cat]; return } if(PAY[cat]&&PAY[cat].name===name&&PAY[cat].total===total) return;
   const b=new Date(EVENT); b.setDate(b.getDate()-7); const old=PAY[cat], kept=old?old.items.filter(x=>x.paid):[], ps=kept.reduce((s,x)=>s+x.amt,0);
   if(kept.length){ const items=kept.slice(); if(total>ps) items.push({n:'יתרה',amt:total-ps,due:Math.max(+b,Date.now()),paid:0}); PAY[cat]={name,total:Math.max(total,ps),items}; return }
+  /* זוג אמיתי: לא ממציאים מקדמה. הזוג מוסיף אותה כשסיכם עם הספק */
+  if(LIVE){ PAY[cat]={name,total,items:[{n:'לתשלום',amt:total,due:Math.max(+b,Date.now()),paid:0}]}; return }
   const dep=Math.round(total*.3/100)*100;
   PAY[cat]={name,total,items:[{n:'מקדמה',amt:dep,due:Date.now(),paid:0},{n:'יתרה',amt:total-dep,due:Math.max(+b,Date.now()),paid:0}]} }
 function syncCommit(c){ const P=PAY[c]; if(!P) return; const sum=P.items.reduce((s,x)=>s+x.amt,0), prev=vcat[c]||0; if(P.manual||sum>prev){ vendorSpent+=sum-prev; vcat[c]=sum; P.total=sum } }
@@ -1446,7 +1455,7 @@ function vendorsView(){ const cats=venueCats(); if(!cats.find(c=>c.id===vcatSel)
   return `<div class="pg"><div class="thd"><div><h1>ספקים</h1></div></div>
     ${cats.length?`<div class="sec"><div class="sec-h"><h2>עובדים עם ${esc(VN)}</h2></div>
     <div class="fl vfl">${cats.map(c=>`<button class="${c.id===vcatSel?'on':''}" data-vcat="${c.id}">${esc(c.name)}${vclosed[c.id]?' ✓':''}</button>`).join('')}</div>
-    ${vclosed[vcatSel]?`<div class="vban">סגרתם את <b>${esc(vclosed[vcatSel])}</b> בתחום הזה.${other?` <button class="pill" data-vrec="${vcatSel}">פרטים</button>`:' אפשר להחליף ספק בכל רגע.'}</div>`:`<p class="vnote">ההקצאה שלכם לתחום: <b>${fmt(ALLOC[vcatSel]||0)}</b></p>`}
+    ${vclosed[vcatSel]?`<div class="vban">סגרתם את <b>${esc(vclosed[vcatSel])}</b> בתחום הזה.${other?` <button class="pill" data-vrec="${vcatSel}">פרטים</button>`:' אפשר להחליף ספק בכל רגע.'}</div>`:ALLOC[vcatSel]?`<p class="vnote">ההקצאה שלכם לתחום: <b>${fmt(ALLOC[vcatSel])}</b></p>`:''}
     <div class="vlist">${list.map(vCard).join('')}</div>
     ${vclosed[vcatSel]?'':`<button class="sbtn s" data-vrec="${vcatSel}">סגרתי ספק אחר בתחום הזה</button>`}</div>`:''}
     <div class="sec"><div class="sec-h"><h2>הספקים שלכם</h2><small>${done.length?done.length+' נסגרו':''}</small></div>
@@ -1464,7 +1473,7 @@ function vSheet(id){ const v=vFind(id); if(!v) return; const f=vFit(v), closed=v
     ${v.avail==='busy'?'<button class="sbtn" disabled>תפוס בתאריך שלכם</button>':closed?'<button class="sbtn" disabled>✓ סגרתם את הספק הזה</button>':`<button class="sbtn" data-vclose="${id}">${other?'החלפה לספק הזה':'לסגור את הספק'}</button>`}
     <button class="sbtn s" data-vask="${id}">לשאול את המלווה</button>`) }
 function vConfirm(id){ const v=vFind(id), mid=vMid(v)||0; const after=BUDGET-spentNow()-mid+(vcat[v.cat]||0);
-  openSheet(`<h3>לסגור את ${esc(v.name)}?</h3><p class="lead">יעודכנו התקציב והמשימות, ושום דבר לא נשלח לספק מכאן.</p><div class="kv"><div><span>עלות משוערת</span><b>${fmt(mid)}</b></div><div><span>יישאר בתקציב</span><b>${fmt(after)}</b></div></div><button class="sbtn" data-vdo="${id}">כן, לסגור</button><button class="sbtn s" data-close>ביטול</button>`) }
+  openSheet(`<h3>לסגור את ${esc(v.name)}?</h3><p class="lead">יעודכנו התקציב והמשימות, ושום דבר לא נשלח לספק מכאן.</p><div class="kv"><div><span>עלות משוערת</span><b>${fmt(mid)}</b></div>${BUDGET?`<div><span>יישאר בתקציב</span><b>${fmt(after)}</b></div>`:''}</div><button class="sbtn" data-vdo="${id}">כן, לסגור</button><button class="sbtn s" data-close>ביטול</button>`) }
 function vCompare(){ const a=cmp.map(vFind).filter(Boolean).slice(0,2); if(a.length<2) return;
   const row=(l,f)=>`<tr><th>${l}</th>${a.map(v=>`<td>${f(v)}</td>`).join('')}</tr>`;
   openSheet(`<h3>השוואה</h3><p class="lead">שני ספקים זה ליד זה.</p><div class="cmpt"><table><tr><th></th>${a.map(v=>`<th class="nm">${esc(v.name)}</th>`).join('')}</tr>
@@ -1496,27 +1505,31 @@ const BCAT = [
 ];
 const rnd5 = n => Math.round(n/500)*500;
 const R0 = Math.max(0,BUDGET-SPENT);
-const ALLOC = {cam:rnd5(R0*.14), dj:rnd5(R0*.09), fl:rnd5(R0*.10), des:rnd5(R0*.12), bar:rnd5(R0*.09), attire:rnd5(R0*.16), other:rnd5(R0*.30)};
-ALLOC.other = Math.max(0, R0 - (ALLOC.cam+ALLOC.dj+ALLOC.fl+ALLOC.des+ALLOC.bar+ALLOC.attire)); /* היתרה, כדי שהסכום יסתדר בדיוק */
+const ALLOC = LIVE?{}:{cam:rnd5(R0*.14), dj:rnd5(R0*.09), fl:rnd5(R0*.10), des:rnd5(R0*.12), bar:rnd5(R0*.09), attire:rnd5(R0*.16), other:rnd5(R0*.30)};
+if(!LIVE) ALLOC.other = Math.max(0, R0 - (ALLOC.cam+ALLOC.dj+ALLOC.fl+ALLOC.des+ALLOC.bar+ALLOC.attire)); /* היתרה, כדי שהסכום יסתדר בדיוק */
 const vcat = {cam:0,dj:0,fl:0};
-let GIFT = 550;
+let GIFT = LIVE?0:550; /* אצל זוג אמיתי ריק עד שכותבים */
 function catSpent(k){ return k==='hall'?SPENT:Object.keys(vcat).filter(c=>bParent(c)===k).reduce((s,c)=>s+(vcat[c]||0),0) }
 const catKeys = k => [...new Set(Object.keys(PAY).concat(Object.keys(vclosed)))].filter(c=>bParent(c)===k);
 const catPaid = k => catKeys(k).reduce((s,c)=>s+paidOf(c),0);
 function catTarget(k){ return k==='hall'?SPENT:Math.max(ALLOC[k]||0,catSpent(k)) }
+/* האולם שינה מחיר (למשל תוספת אחרי ההצעה): השורה של האולם והרזרבה מתעדכנות */
+function hallSync(){ const h=hallNow(); if(h===SPENT) return false; SPENT=h; Start.sync(); return true }
 function unalloc(){ return BUDGET - BCAT.reduce((a,c)=>a+catTarget(c.k),0) }
 function budInsight(){
-  const g=C.billable*GIFT, bal=g-BUDGET, un=unalloc();
+  const g=guestN()*GIFT, bal=g-BUDGET, un=unalloc();
   if(un<0) return {t:`הקצאתם ${fmt(-un)} יותר מהתקציב הכולל. כדאי להקטין קטגוריה אחת או להגדיל את התקציב.`, q:'budget'};
+  if(!GIFT) return {t:`נשארו לכם ${fmt(leftNow())} למה שעוד לא סגרתם, מזה ${fmt(Math.max(0,catTarget('other')-catSpent('other')))} רזרבה.`, q:'budget'};
   return {t: bal<0?`לפי המתנות הצפויות יחסר לכם בערך ${fmt(-bal)} בסוף. כדאי לבדוק איפה אפשר לחסוך.`:`לפי המתנות הצפויות תישארו עם כ-${fmt(bal)} בסוף. אתם במסלול טוב.`, q:'budget'};
 }
 /* הגרירה וההקלדה מעדכנות רק את המספרים, בלי לצייר את המסך מחדש, כדי שהאצבע והסמן יישארו במקום */
 let giftT=0;
 function setGift(el){ GIFT=Math.max(0,Math.min(9999,Math.round(+el.value||0))); const o=$(el.id==='gift'?'giftN':'gift'); if(o) o.value=el.id==='gift'?GIFT:Math.min(1000,GIFT);
-  const g=C.billable*GIFT, bal=g-BUDGET; $('gT').textContent=fmt(g); $('gB').textContent=(bal<0?'-':'+')+fmt(Math.abs(bal)); $('gBx').className=bal<0?'neg':'pos'; const t=$('insT'); if(t) t.textContent=budInsight().t; clearTimeout(giftT); giftT=setTimeout(saveState,300) }
+  if(!GIFT){ $('gT').textContent=$('gB').textContent='—'; $('gBx').className=''; const t0=$('insT'); if(t0) t0.textContent=budInsight().t; clearTimeout(giftT); giftT=setTimeout(saveState,300); return }
+  const g=guestN()*GIFT, bal=g-BUDGET; $('gT').textContent=fmt(g); $('gB').textContent=(bal<0?'-':'+')+fmt(Math.abs(bal)); $('gBx').className=bal<0?'neg':'pos'; const t=$('insT'); if(t) t.textContent=budInsight().t; clearTimeout(giftT); giftT=setTimeout(saveState,300) }
 let budMore=false;
-function budgetView(){
-  const sp=spentNow(), left=BUDGET-sp, un=unalloc(), guests=C.billable, gifts=guests*GIFT, bal=gifts-BUDGET, be=Math.ceil(BUDGET/guests/10)*10;
+function budgetView(){ if(!BUDGET) return Start.empty();
+  const sp=spentNow(), left=BUDGET-sp, un=unalloc(), guests=guestN(), gifts=guests*GIFT, bal=gifts-BUDGET, be=Math.ceil(BUDGET/guests/10)*10;
   const pct=Math.min(100,Math.round(sp/BUDGET*100));
   const ins=budInsight();
   return `<div class="pg"><div class="thd"><div><h1>התקציב</h1></div><button class="addb ed" data-editbud aria-label="עריכת תקציב"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button></div>
@@ -1527,15 +1540,15 @@ function budgetView(){
       <div class="row2"><span>סגרתם ${fmt(sp)}</span><span>${left<0?'חריגה':pct+'% נוצל'}</span></div>
       ${paySum().a.length?`<div class="row2" style="margin-top:6px"><span>מזה שולם לספקים ${fmt(paySum().paid)}</span><span>עוד לשלם ${fmt(paySum().open)}</span></div>`:''}</div>
     <div class="sec"><div class="sec-h"><h2>לפי קטגוריות</h2><small>${un>=0?'לא הוקצה '+fmt(un):'חריגה של '+fmt(-un)}</small></div>
-      <div class="cats2">${BCAT.slice(0,budMore?BCAT.length:4).map(c=>{ const s=catSpent(c.k), tg=catTarget(c.k), over=!c.fixed&&s>(ALLOC[c.k]||0), p=tg?Math.min(100,Math.round(s/tg*100)):0;
+      <div class="cats2">${BCAT.slice(0,budMore||Start.raw()?BCAT.length:4).map(c=>{ const s=catSpent(c.k), tg=catTarget(c.k), over=!c.fixed&&s>(ALLOC[c.k]||0), p=tg?Math.min(100,Math.round(s/tg*100)):0;
         return `<div class="bcr" ${c.fixed?'':`data-editcat="${c.k}"`}><div class="bt2"><b>${c.n}</b><span>${s>0?`סגרתם <i>${fmt(s)}</i>${c.fixed?'':` · הקצאה ${fmt(tg)}`}${catPaid(c.k)?` · שולם ${fmt(catPaid(c.k))}`:''}`:`הוקצה <i>${fmt(tg)}</i> · טרם נסגר`}</span></div><div class="bb2"><b style="width:${p}%"></b></div>${over?'<em class="ov">חורג</em>':''}${c.fixed?'<em class="ck2">✓ נסגר</em>':''}</div>` }).join('')}</div>
-      <button class="more" data-bmore>${budMore?'הצגת פחות':'הצגת עוד '+(BCAT.length-4)}</button></div>
+      ${Start.raw()?Start.tools():`<button class="more" data-bmore>${budMore?'הצגת פחות':'הצגת עוד '+(BCAT.length-4)}</button>`}</div>
     ${paySection()}
     <div class="sec"><div class="sec-h"><h2>מתנות ונקודת איזון</h2><small>${guests} מוזמנים</small></div>
-      <div class="gcard"><label class="gl2" for="giftN"><span>מתנה ממוצעת לאורח</span><span class="gfin"><i>₪</i><input id="giftN" type="number" inputmode="numeric" min="0" max="9999" step="1" value="${GIFT}"></span></label>
+      <div class="gcard"><label class="gl2" for="giftN"><span>מתנה ממוצעת לאורח</span><span class="gfin"><i>₪</i><input id="giftN" type="number" inputmode="numeric" min="0" max="9999" step="1" value="${GIFT||''}" placeholder="כמה?"></span></label>
         <input type="range" id="gift" min="0" max="1000" step="10" value="${Math.min(1000,GIFT)}" aria-label="מתנה ממוצעת לאורח, בגרירה">
         <p class="gh">גוררים, או כותבים סכום מדויק.</p>
-        <div class="gg"><div><small>צפי מתנות</small><b id="gT">${fmt(gifts)}</b></div><div><small>איזון לאורח</small><b>${fmt(be)}</b></div><div id="gBx" class="${bal<0?'neg':'pos'}"><small>מאזן צפוי</small><b><bdi dir="ltr" id="gB">${bal<0?'-':'+'}${fmt(Math.abs(bal))}</bdi></b></div></div></div></div>
+        <div class="gg"><div><small>צפי מתנות</small><b id="gT">${GIFT?fmt(gifts):'—'}</b></div><div><small>איזון לאורח</small><b>${fmt(be)}</b></div><div id="gBx" class="${!GIFT?'':bal<0?'neg':'pos'}"><small>מאזן צפוי</small><b><bdi dir="ltr" id="gB">${GIFT?(bal<0?'-':'+')+fmt(Math.abs(bal)):'—'}</bdi></b></div></div></div></div>
     <div class="ins"><div class="cav2">${SPK}</div><div><b>מהמלווה</b><p id="insT">${ins.t}</p><button class="pill" data-ask="${ins.q}">דברו עם המלווה</button></div></div></div>`;
 }
 function editSheet(title,val,key){ openSheet(`<h3>${title}</h3><p class="lead">הסכום בשקלים. הכול יתעדכן מיד.</p><label class="fld"><span>סכום</span><input id="ev" type="number" inputmode="numeric" min="0" step="500" value="${Math.round(val)}"></label><button class="sbtn" data-saveedit="${key}">שמירה</button><button class="sbtn s" data-close>ביטול</button>`) }
@@ -1544,7 +1557,7 @@ document.addEventListener('click',e=>{
   if(!$('view')) return;
   if(e.target.closest('[data-editbud]')){ editSheet('התקציב הכולל',BUDGET,'total'); return }
   const ec=e.target.closest('[data-editcat]'); if(ec){ catSheet(ec.dataset.editcat); return }
-  const se=e.target.closest('[data-saveedit]'); if(se){ const v=Math.max(0,Math.round(+$('ev').value||0)); const k=se.dataset.saveedit; if(k==='total') BUDGET=v; else ALLOC[k]=v; saveState(); closeSheet(); refreshBudget(); return }
+  const se=e.target.closest('[data-saveedit]'); if(se){ const v=Math.max(0,Math.round(+$('ev').value||0)); const k=se.dataset.saveedit; if(k==='total') Start.total(v); else Start.fix(k,v); closeSheet(); refreshBudget(); return }
   const pt=e.target.closest('[data-pytog]'); if(pt){ e.stopPropagation(); const [c,i]=pt.dataset.pytog.split('|'); const it=PAY[c]&&PAY[c].items[+i]; if(it){ setPaid(it); saveState(); if($('sbox').querySelector('[data-catsheet="'+bParent(c)+'"]')) catSheet(bParent(c)); if($('sheet').classList.contains('on')&&tab==='vendors'){ const v=allVendors(c).find(x=>x.name===PAY[c].name); if(v) vSheet(v.id) } refreshBudget(); toast(it.paid?'✓ סומן כשולם':'סומן כלא שולם') } return }
   if(e.target.closest('[data-bmore]')){ budMore=!budMore; refreshBudget(); return }
   if(e.target.closest('[data-paymore]')){ payMore=!payMore; refreshBudget(); return }
@@ -1593,7 +1606,7 @@ const TASKS = [
   {id:18,n:'לסיים הושבה',            c:'inv',   lead:7,   d:'שולחנות לפי מי שאישר הגעה.', why:'האולם צריך את סידור השולחנות שבוע לפני.'}
 ];
 TASKS.forEach(x=>{ if(x.lead!=null) x.due=BEF(x.lead) });
-TASKS.forEach(t=>{ if(!t.owner) t.owner='both'; if(LIVE&&t.id===2) t.done=0 });
+TASKS.forEach(t=>{ if(!t.owner||LIVE) t.owner='both'; if(LIVE) delete t.cost; if(LIVE&&t.id===2) t.done=0 });
 const T0D=(()=>{ const d=new Date(); d.setHours(0,0,0,0); return d })();
 const dLeft = x => Math.ceil((new Date(x.due).setHours(0,0,0,0)-T0D)/864e5);
 /* late = עבר תאריך היעד · now = עד שבועיים · soon = עד 45 יום · later = בהמשך */
@@ -1605,16 +1618,17 @@ let tfilter='all', nextTid=100, vendorSpent=0, remOn=false;
 const expand={now:false,soon:false,later:false,done:false};
 /* שמירה בדפדפן בלבד (localStorage). שמירה אמיתית בין מכשירים דורשת שרת. */
 const LSK='compApp1';
-(function loadSaved(){ try{ const s=JSON.parse(localStorage.getItem(LSK)||'null'); if(!s) return;
-  TASKS.forEach(t=>{ const x=s.t&&s.t[t.id]; if(x){ t.done=x.done?1:0; t.owner=x.owner||t.owner; if(!x.urgent) delete t.urgent } });
+(function loadSaved(){ try{ const s=JSON.parse(localStorage.getItem(LSK)||'null'); if(!s) return; const hasP=Start.load(s); if(hasP) Start.ready();
+  TASKS.forEach(t=>{ const x=s.t&&s.t[t.id]; if(x){ t.done=x.done?1:0; if(hasP||!LIVE) t.owner=x.owner||t.owner; if(!x.urgent) delete t.urgent } });
   (s.custom||[]).forEach(c=>{ TASKS.push({id:c.id,n:c.n,c:c.c,due:new Date(c.due),d:c.d,owner:c.owner||'both',done:c.done?1:0}); nextTid=Math.max(nextTid,c.id+1) });
-  vendorSpent=s.spent||0; remOn=!!s.rem; if(s.bud) BUDGET=s.bud; Object.assign(ALLOC,s.alloc||{}); if(s.gift) GIFT=s.gift; Object.assign(vcat,s.vcat||{}); Object.assign(vclosed,s.vclosed||{}); Object.assign(VINFO,s.vinfo||{}); (s.own||[]).forEach(o=>OWNV.push(o)); if(s.cont){ CONT.length=0; s.cont.forEach(c=>{ if(!LIVE) CONT.push(c) }) } if(s.guests){ GUESTS.length=0; s.guests.forEach(g=>{ if(LIVE&&isSample(g)) return; if(g.phone==='0500000000') g.phone=''; GUESTS.push(g) }) } Object.assign(INV,s.inv||{}); Object.assign(FINAL,s.fin||{}); Object.assign(PAY,s.pay||{}); if(s.bot&&!LIVE) Object.assign(BOT,s.bot) }catch(e){} })();
-function saveState(){ planRefresh(); vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); syncUp(); try{ localStorage.setItem(LSK,JSON.stringify({t:Object.fromEntries(TASKS.map(t=>[t.id,{done:t.done?1:0,owner:t.owner,urgent:t.urgent?1:0}])),custom:TASKS.filter(t=>t.id>=100).map(t=>({id:t.id,n:t.n,c:t.c,due:+t.due,d:t.d,owner:t.owner,done:t.done?1:0})),spent:vendorSpent,rem:remOn,bud:BUDGET,alloc:ALLOC,gift:GIFT,vcat:vcat,vclosed:vclosed,vinfo:VINFO,own:OWNV,cont:CONT,guests:GUESTS,inv:INV,fin:FINAL,bot:BOT,pay:PAY})) }catch(e){} }
+  vendorSpent=s.spent||0; remOn=!!s.rem; if(!hasP&&!LIVE){ if(s.bud) BUDGET=s.bud; Object.assign(ALLOC,s.alloc||{}) } if(s.gift&&(hasP||!LIVE)) GIFT=s.gift; Object.assign(vcat,s.vcat||{}); Object.assign(vclosed,s.vclosed||{}); Object.assign(VINFO,s.vinfo||{}); (s.own||[]).forEach(o=>OWNV.push(o)); if(s.cont){ CONT.length=0; s.cont.forEach(c=>{ if(!LIVE) CONT.push(c) }) } if(s.guests){ GUESTS.length=0; s.guests.forEach(g=>{ if(LIVE&&isSample(g)) return; if(g.phone==='0500000000') g.phone=''; GUESTS.push(g) }) } Object.assign(INV,s.inv||{}); Object.assign(FINAL,s.fin||{}); Object.assign(PAY,s.pay||{}); if(s.bot&&!LIVE) Object.assign(BOT,s.bot) }catch(e){} })();
+Start.init();
+function saveState(){ planRefresh(); vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); Start.sync(); syncUp(); try{ localStorage.setItem(LSK,JSON.stringify({t:Object.fromEntries(TASKS.map(t=>[t.id,{done:t.done?1:0,owner:t.owner,urgent:t.urgent?1:0}])),custom:TASKS.filter(t=>t.id>=100).map(t=>({id:t.id,n:t.n,c:t.c,due:+t.due,d:t.d,owner:t.owner,done:t.done?1:0})),spent:vendorSpent,rem:remOn,bud:BUDGET,alloc:ALLOC,gift:GIFT,vcat:vcat,vclosed:vclosed,vinfo:VINFO,own:OWNV,cont:CONT,guests:GUESTS,inv:INV,fin:FINAL,bot:BOT,pay:PAY,prof:Start.raw()})) }catch(e){} }
 Object.keys(vclosed).forEach(c=>{ if(vcat[c]&&!PAY[c]) mkPay(c,vclosed[c],vcat[c]) });
 Object.keys(PAY).forEach(syncCommit);
 vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); setTimeout(()=>syncUp(true),2500);
 TASKS.forEach(t=>{ if(t.ai&&(vclosed[t.ai]||(PAY[t.ai]&&PAY[t.ai].items.length))&&!t.done){ t.done=1; delete t.urgent } });
-planRefresh();
+Start.ready(); planRefresh();
 const leftNow = () => BUDGET - SPENT - vendorSpent, spentNow = () => SPENT + vendorSpent;
 const tDone = () => TASKS.filter(t=>t.done).length;
 const dshort = d => d.toLocaleDateString('he-IL',{day:'numeric',month:'short'});
@@ -1641,7 +1655,7 @@ function openSheet(html){ const s=$('sheet'); clearTimeout(window._sct); s.class
 function closeSheet(){ const s=$('sheet'); if(!s.classList.contains('on')) return; s.classList.add('closing'); clearTimeout(window._sct); window._sct=setTimeout(()=>s.classList.remove('on','closing'),190) }
 function taskSheet(id){ const t=TASKS.find(x=>x.id===id); if(!t) return;
   openSheet(`<h3>${esc(t.n)}</h3><p class="lead">${esc(t.d||'')}</p>
-    <div class="kv"><div><span>קטגוריה</span><b>${CATS[t.c]}</b></div><div><span>עד מתי</span><b>${fd(t.due)}${t.done?'':' · '+(dLeft(t)<0?'באיחור':'עוד '+dLeft(t)+' ימים')}</b></div>${t.why?`<div><span>למה עד אז</span><b>${esc(t.why)}</b></div>`:''}${t.hard?`<div><span>מועד אחרון</span><b>${fd(BEF(t.hard))} (חובה)</b></div>`:''}${t.cost?`<div><span>טווח מחירים</span><b><bdi dir="ltr">${t.cost}</bdi></b></div>`:''}<div><span>סטטוס</span><b>${t.done?'הושלם':t.urgent?'דחוף':'בהמשך'}</b></div>${t.ai&&PAY[t.ai]?`<div><span>שולם</span><b>${fmt(paidOf(t.ai))} מתוך ${fmt(PAY[t.ai].items.reduce((s,x)=>s+x.amt,0))}</b></div>`:''}</div>
+    <div class="kv"><div><span>קטגוריה</span><b>${CATS[t.c]}</b></div><div><span>עד מתי</span><b>${fd(t.due)}${t.done?'':' · '+(dLeft(t)<0?'באיחור':'עוד '+dLeft(t)+' ימים')}</b></div>${t.why?`<div><span>למה עד אז</span><b>${esc(t.why)}</b></div>`:''}${t.hard?`<div><span>מועד אחרון</span><b>${fd(BEF(t.hard))} (חובה)</b></div>`:''}${t.cost?`<div><span>טווח מחירים</span><b><bdi dir="ltr">${t.cost}</bdi></b></div>`:''}<div><span>סטטוס</span><b>${t.done?'הושלם':t.urgent?'דחוף':'בהמשך'}</b></div>${t.ai&&!t.done&&ALLOC[t.ai]?`<div><span>הקצאה בתקציב</span><b>${fmt(ALLOC[t.ai])}</b></div>`:''}${t.ai&&PAY[t.ai]?`<div><span>שולם</span><b>${fmt(paidOf(t.ai))} מתוך ${fmt(PAY[t.ai].items.reduce((s,x)=>s+x.amt,0))}</b></div>`:''}</div>
     <div class="own"><span>מי אחראי</span><div>${Object.keys(OW).map(k=>`<button class="${t.owner===k?'on':''}" data-own="${t.id}|${k}">${esc(OW[k])}</button>`).join('')}</div></div>
     ${t.ai&&!t.done&&isHall(t.ai)?`<div class="aibox"><div class="cav2">${SPK}</div><div><b>יש ספקים שעובדים עם ${esc(VN)}</b><small>אפשר לראות מחירים ולסגור, והתקציב יתעדכן.</small></div></div><button class="sbtn" data-vend="${t.ai}">הספקים של האולם</button>`:''}
     ${t.ai&&!t.done?`<button class="sbtn ${isHall(t.ai)?'s':''}" data-vrec="${t.ai}">${isHall(t.ai)?'סגרתי ספק אחר':'סגרתי, לרשום פרטים'}</button>`:''}
@@ -1665,7 +1679,6 @@ function toggleTask(id){ const t=TASKS.find(x=>x.id===id); if(!t) return;
   if(t.done){ if(nowLeft()===0) setTimeout(celebrate,350); else toast('✓ הושלם: '+t.n) } }
 const VEX={dress:'למשל: סטודיו לשמלות',suit:'למשל: חנות החליפות',rings:'למשל: תכשיטן',makeup:'למשל: שם המאפרת',prod:'למשל: שם המפיק',cam:'למשל: אורן הצלם',dj:"למשל: דיג'י",fl:'למשל: סטודיו פרחים',des:'למשל: סטודיו לעיצוב',bar:'למשל: בר קוקטיילים',attire:'למשל: מעצבת שמלות',other:'שם הספק'};
 /* "סגרתי": רישום ספק שהזוג סגר בעצמו. שם, מחיר ופרטים. בלי המלצות */
-const RECK=['cam','dj','fl','prod','dress','suit','rings','makeup'];
 function recSheet(k){ const own=!k, I=VINFO[k]||{}, o=OWNV.find(x=>x.cat===k)||{}, nm=vclosed[k]||o.name||'', had=!!vclosed[k];
   openSheet(`<h3>${own?'סגרתי ספק אחר':had?esc(nm):'סגרתי: '+esc(vLabel(k))}</h3><p class="lead">${had?esc(vLabel(k))+'. אפשר לעדכן כל פרט.':'רושמים את מה שסיכמתם, והתקציב והמשימות מתעדכנים לבד.'}</p>
     <input type="hidden" id="rk" value="${esc(k||'')}">
@@ -1741,8 +1754,8 @@ function chatDraw(){ const b=$('hbl'); if(!b) return; const h=hallBubs(); if(h&&
 let lastAck=''; const ackSig=()=>(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_final')||'')+'|'+(lsGet('ack_seating')||'')+'|'+(lsGet('venueInfo')||'')+'|'+myMsgs().map(m=>lsGet('ack_msg_'+m.id)?1:0).join('');
 /* האולם שינה תאריך או כמות: מעדכנים את האפליקציה כולה */
 function venueDateSync(){ const vi=VI(); if(!vi||!vi.date) return false; try{ const st=Offer.state(); if(st.date!==vi.date){ const k='dsync_'+vi.date; if(sessionStorage.getItem(k)) return false; sessionStorage.setItem(k,'1'); Offer.set(s=>{ s.date=vi.date; if(vi.guests) s.guests=vi.guests }); location.reload(); return true } }catch(e){} return false }
-lastAck=ackSig(); venueDateSync();
-setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; chatDraw(); const ae=document.activeElement; if(tab==='rsvp'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshTool(); return } if(tab==='seating'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshSeating(); return } if((tab==='home'||tab==='hall')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))&&!(($('msgT')||{}).value)){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
+lastAck=ackSig(); if(!venueDateSync()) Start.auto();
+setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; if(hallSync()&&tab==='budget'&&!/INPUT/.test((document.activeElement||{}).tagName)) refreshBudget(); chatDraw(); const ae=document.activeElement; if(tab==='rsvp'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshTool(); return } if(tab==='seating'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshSeating(); return } if((tab==='home'||tab==='hall')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))&&!(($('msgT')||{}).value)){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
 
 function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel); let ind=box.querySelector(':scope > .tind'); if(!ind){ ind=document.createElement('i'); ind.className='tind'; ind.setAttribute('aria-hidden','true'); box.prepend(ind) }
   if(!on||on.classList.contains('ai')){ ind.style.opacity='0'; return } ind.style.opacity='1';
@@ -1752,6 +1765,7 @@ function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel);
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.h-hero,.night'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%') },{passive:true});
 </script>
 <script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
-<script src="pro-couple.js?v=202612271934"></script>
+<script src="ai.js?v=202612271945"></script>
+<script src="pro-couple.js?v=202612271945"></script>
 </body>
 </html>

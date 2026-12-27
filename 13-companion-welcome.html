@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-ai.ulam-app.workers.dev https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#14263d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="האולם">
 <title>ברוכים הבאים למלווה</title>
@@ -321,9 +321,9 @@ button[disabled],.btn[disabled]{opacity:.45;cursor:not-allowed}
 .night:not(.n2) .eyebrow,.night:not(.n2) .when,.night:not(.n2) .lbl2{color:#F1E6D2;text-shadow:0 1px 14px rgba(0,0,0,.55)}
 .night.n2::before{content:"";position:absolute;inset:-10%;background:var(--ph1) center/cover;filter:blur(26px) saturate(1.1);opacity:.3;pointer-events:none}
 </style>
-<script src="venue.config.js?v=202612271934"></script>
-<script src="offer.js?v=202612271934"></script>
-<link rel="stylesheet" href="cine-intro.css?v=202612271934">
+<script src="venue.config.js?v=202612271945"></script>
+<script src="offer.js?v=202612271945"></script>
+<link rel="stylesheet" href="cine-intro.css?v=202612271945">
 </head>
 <body>
 <div class="app" id="app">
@@ -345,6 +345,8 @@ const VN = Offer.V.name || 'האולם';
 const CT = Offer.V.contact || {name:'האולם'};
 $('vn').textContent = VN;
 
+/* זוג אמיתי רואה רק את מה שנכון עליו. מסכי התקציב, הספקים והחוזים מראים נתוני דוגמה, ולכן הם רק בהדגמה */
+const LIVE=(()=>{ try{ return !!parent.CoupleSync.cid()&&!/[?&]demo/.test(location.search+parent.location.search) }catch(e){ return false } })();
 /* הדמיה בלבד: המספרים בשקופיות הם דוגמה */
 const BUDGET = Math.round(C.total*1.9/1000)*1000, SPENT = C.total, LEFT = BUDGET-SPENT;
 const pc=v=>Math.round(v/BUDGET*100);
@@ -382,7 +384,7 @@ const TL = [
   {n:'יום החתונה',d:fd(EVENT),k:'end'}
 ];
 
-const SLIDES = [
+const SLIDES0 = [
  { ms:6500, html:()=>`
    <div class="night"><span class="grain"></span><div class="stars">${STARS}</div>
      ${LIGHTS}${CHUPPAH}
@@ -395,7 +397,7 @@ const SLIDES = [
      <div class="bless"><div><p>"זה רק ההתחלה. אנחנו כאן לכל שאלה, ונלווה אתכם עד היום הגדול."</p><span>${CT.name} וצוות ${VN}</span></div></div>
    </div>`,
    run(){ startLive() } },
- { ms:7500, html:()=>`
+ { ms:7500, skip:LIVE, html:()=>`
    <div class="night n2"><span class="grain"></span><div class="stars">${STARS}</div>
      <p class="eyebrow" style="margin-top:22px">תקציב חי</p>
      <h2 class="h2w">רואים הכול<br>במקום אחד</h2>
@@ -410,13 +412,13 @@ const SLIDES = [
    <div class="night n2"><span class="grain"></span><div class="stars">${STARS}</div>
      <p class="eyebrow" style="margin-top:22px">משימות</p>
      <h2 class="h2w">רשימה שנבנית<br>לפי התאריך</h2>
-     <div class="tprog"><div class="row"><span>הושלמו <b id="tdone">1</b> מתוך ${TASKS_TOTAL}</span><em>${TASKS_TOTAL-1} נשארו</em></div><div class="bb"><b id="tbar" style="--w:${Math.round(100/TASKS_TOTAL)}%;animation-delay:.6s"></b></div></div>
+     ${LIVE?'':`<div class="tprog"><div class="row"><span>הושלמו <b id="tdone">1</b> מתוך ${TASKS_TOTAL}</span><em>${TASKS_TOTAL-1} נשארו</em></div><div class="bb"><b id="tbar" style="--w:${Math.round(100/TASKS_TOTAL)}%;animation-delay:.6s"></b></div></div>`}
      <div class="tl"><span class="tline"></span>
        ${TL.map((t,i)=>`<div class="ti ${t.k||''}" style="animation-delay:${.5+i*.2}s"><i class="nd">${CHECK}</i><div><b>${t.n}</b><small>${t.d}</small></div></div>`).join('')}
      </div>
    </div>`,
    run(){ setTimeout(()=>{ const e=$('tdone'); if(e){ e.textContent='2'; const b=$('tbar'); if(b){ b.style.setProperty('--w',Math.round(200/TASKS_TOTAL)+'%') } } },2600) } },
- { ms:8000, html:()=>`
+ { ms:8000, skip:LIVE, html:()=>`
    <div class="night n2"><span class="grain"></span><div class="stars">${STARS}</div>
      <p class="eyebrow" style="margin-top:22px">ספקים</p>
      <h2 class="h2w">ספקי ${VN},<br>עם מחיר ברור</h2>
@@ -425,7 +427,7 @@ const SLIDES = [
      <div class="vbud"><span>נשאר בתקציב</span><b id="vleft">${fmt(LEFT)}</b></div>
    </div>`,
    run(){ runVendors() } },
- { ms:10000, html:()=>`
+ { ms:10000, skip:LIVE, html:()=>`
    <div class="night n2"><span class="grain"></span><div class="stars">${STARS}</div>
      <p class="eyebrow" style="margin-top:22px">חוזים והודעות</p>
      <h2 class="h2w">בודקים לפני<br>שחותמים</h2>
@@ -448,6 +450,7 @@ const SLIDES = [
    </div>`,
    run(){} }
 ];
+const SLIDES = SLIDES0.filter(x=>!x.skip);
 
 function count(el,to,f=n=>Math.round(n),dur=900,delay=0){ if(!el) return; const t0=performance.now()+delay; (function s(){ const k=Math.max(0,Math.min(1,(performance.now()-t0)/dur)),e=1-Math.pow(1-k,3); el.textContent=f(to*e); if(k<1) requestAnimationFrame(s) })(); }
 

@@ -784,14 +784,15 @@ body::before{content:"";position:fixed;inset:-8%;z-index:-1;background:var(--ph1
 @keyframes kbv{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.vhero .vi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612271224"></script>
-<script src="offer.js?v=202612271224"></script>
-<link rel="stylesheet" href="skin-couple.css?v=202612271224">
-<link rel="stylesheet" href="skin-lux.css?v=202612271224">
+<script src="venue.config.js?v=202612271528"></script>
+<script src="offer.js?v=202612271528"></script>
+<script src="tasting.js?v=202612271528"></script>
+<link rel="stylesheet" href="skin-couple.css?v=202612271528">
+<link rel="stylesheet" href="skin-lux.css?v=202612271528">
 <script>document.documentElement.dataset.c=new URLSearchParams(location.search).get('c')||'petrol'</script>
-<link rel="stylesheet" href="pro.css?v=202612271224">
-<link rel="stylesheet" href="cine-intro.css?v=202612271224">
-<link rel="stylesheet" href="couple-color.css?v=202612271224">
+<link rel="stylesheet" href="pro.css?v=202612271528">
+<link rel="stylesheet" href="cine-intro.css?v=202612271528">
+<link rel="stylesheet" href="couple-color.css?v=202612271528">
 <script>document.documentElement.dataset.k='mint'</script>
 </head>
 <body>
@@ -829,7 +830,7 @@ const TABS = [['home','בית'],['budget','תקציב'],['ai','המלווה'],['
 const PLAN = ['tasks','vendors']; let lastPlan='tasks';
 const isOn = k => k===tab || (k==='plan'&&PLAN.includes(tab)) || (k==='home'&&SUBS.includes(tab)) || (k==='rsvp'&&tab==='seating');
 const planSeg = k => `<div class="pseg"><button class="${k==='tasks'?'on':''}" data-tab="tasks">משימות</button><button class="${k==='vendors'?'on':''}" data-tab="vendors">ספקים</button></div>`;
-const TITLE = {hall:'האולם שלכם',contracts:'סורק חוזים',rsvp:'אישורי הגעה',seating:'הושבה',budget:'התקציב שלכם',tasks:'המשימות שלכם',vendors:'הספקים',ai:'המלווה של '+VN};
+const TITLE = {taste:'ערב הטעימות',hall:'האולם שלכם',contracts:'סורק חוזים',rsvp:'אישורי הגעה',seating:'הושבה',budget:'התקציב שלכם',tasks:'המשימות שלכם',vendors:'הספקים',ai:'המלווה של '+VN};
 let tab='home';
 
 const CS=(()=>{ try{ const w=(window.parent&&window.parent!==window)?window.parent:window; return w.CoupleSync||null }catch(e){ return null } })();
@@ -853,7 +854,7 @@ const myMsgs=()=>{ try{ return JSON.parse(lsGet('myMsgs')||'[]') }catch(e){ retu
 const sendEvt=o=>{ try{ if(CS&&CS.cid()) return CS.pub(CS.cid(),Object.assign({from:'couple'},o)) }catch(e){} return Promise.resolve(false) };
 function hallAsks(){ const vi=VI()||{}, menu=lsGet('coupleMenuOk')||(vi.menuOk?'v':''), fin=lsGet('coupleFinalN')||(vi.final?String(vi.final):''), aM=lsGet('ack_menu_ok')||vi.menuOk, aF=lsGet('ack_final')||vi.final, ask=!fin&&vi.askFinal;
   return `<div class="sec"><div class="sec-h"><h2>מה האולם צריך מכם עכשיו</h2></div><div class="bud">
-   <div class="todo"><div><b>אישור התפריט</b><small>${menu?(aM?'נקלט אצל האולם ✓':'נשלח. ממתינים שהאולם יקלוט'):'האולם מחכה לאישור הסופי שלכם'}</small></div>${menu?'<span class="okc">✓</span>':'<button class="btn" data-menuok>אישור</button>'}</div>
+   ${Tasting.ask()||`<div class="todo"><div><b>אישור התפריט</b><small>${menu?(aM?'נקלט אצל האולם ✓':'נשלח. ממתינים שהאולם יקלוט'):'האולם מחכה לאישור הסופי שלכם'}</small></div>${menu?'<span class="okc">✓</span>':'<button class="btn" data-menuok>אישור</button>'}</div>`}
    <div class="todo"><div><b>כמות מוזמנים סופית</b><small${ask?' style="color:#a2503d;font-weight:500"':''}>${fin?'כמות סופית: '+fin+' אורחים'+(aF?' · נקלט אצל האולם ✓':''):ask?'האולם מבקש את הכמות הסופית'+(vi.finalDue?' עד '+fd(pdk(vi.finalDue)):''):'צריך למסור עד 10 ימים לפני האירוע'}</small></div>${fin?'<span class="okc">✓</span>':'<span class="fz"><input id="finN" type="number" inputmode="numeric" min="1" placeholder="כמה?" aria-label="כמות סופית"><button class="btn" data-finsend>שליחה</button></span>'}</div>
   </div></div>` }
 /* מה נוסף לאירוע אחרי ההצעה, עם המחיר של כל דבר */
@@ -917,13 +918,13 @@ function home(){
   const pct=Math.round(spentNow()/BUDGET*100);
   let nts=openByUrgency().slice(0,5); if(!nts.length) nts=[{n:'הכול הושלם',d:'אין משימות פתוחות כרגע.',due:EVENT}];
   return `<div class="pg">
-    <div class="hhd" id="hhd"><p class="hi" id="hi">היי ${NAMES}</p><p class="hsub" id="hsub">הכול בדרך לחתונה שלכם</p></div>
+    <div class="hhd" id="hhd"><p class="hi" id="hi">היי ${NAMES}</p><p class="hsub" id="hsub">הכול בדרך לחתונה שלכם</p></div>${Tasting.home(1)}
     <div class="night ph" style="margin-top:12px"><div class="stars">${STARS}</div>
       <div class="cdrow"><div class="ring"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="46"/><circle class="fg" cx="52" cy="52" r="46" style="--off:${off}"/></svg><div><b id="dn">0</b><small>ימים</small></div></div>
         <div class="cdt"><span>עד החתונה</span><b>${fd(EVENT)}</b><div class="pills"><em>${wk} שבועות</em><em>${mo} חודשים</em></div></div></div>
       <div class="prog"><div class="row"><span>הושלמו ${tDone()} מתוך ${TASKS.length} משימות</span><em>${TASKS.length-tDone()} נשארו</em></div><div class="bb"><b style="--w:${Math.round(tDone()/TASKS.length*100)}%"></b></div></div>
     </div>
-    ${syncNote()}${newMsgCard()}${ctrCard()&&!((VI()||{}).ctr||{}).done?ctrCard():''}${coachCard()}${hallPending()?hallAsks():''}
+    ${syncNote()}${newMsgCard()}${Tasting.home()}${ctrCard()&&!((VI()||{}).ctr||{}).done?ctrCard():''}${coachCard()}${hallPending()?hallAsks():''}
     <div class="sec"><div class="sec-h"><h2>קיצורים</h2></div><div class="tools">
       <button class="tl2" data-go="hall"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span><span class="tx"><b>האולם שלכם</b><small>${esc(hallSub())}</small></span>${CHEV}</button>
       ${(()=>{ const n=paySum().next; if(!n) return ''; const d=daysTo(n.due); if(d>30) return ''; return `<button class="tl2" data-go="budget"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg></span><span class="tx"><b>תשלום קרוב לספק: ${fmt(n.amt)}</b><small>${esc(n.name)} · ${payWhen(n)}</small></span>${CHEV}</button>` })()}
@@ -1025,7 +1026,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='txt'
 
 
 /* ===== כלים: סורק חוזים, אישורי הגעה והזמנות, הושבה (הדגמה: הכול נשמר בדפדפן, והסריקה מוצגת בדוגמה) ===== */
-const SUBS = ['contracts'];
+const SUBS = ['contracts','taste'];
 const BACK = '<button class="back" data-go="home"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>חזרה</button>';
 const CHEV = '<svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>';
 /* --- חוזים --- */
@@ -1716,10 +1717,11 @@ function render(){
   $('tabs').innerHTML = TABS.map(t=>`<button class="tb ${t[0]==='ai'?'ai':''} ${isOn(t[0])?'on':''}" data-tab="${t[0]}">${t[0]==='ai'?`<span class="ico"><svg viewBox="0 0 24 24">${IC.ai}</svg>${tab==='ai'?'':'<i class="badge"></i>'}</span>`:`<svg viewBox="0 0 24 24">${IC[t[0]]}</svg>`}${t[1]}</button>`).join('');
   moveInd($('tabs'),'.tb.on','tabs');
   $('view').className = (tab==='ai'||(tab==='rsvp'&&INTRO.on)) ? 'chatmode' : '';
-  $('view').innerHTML = tab==='home' ? home() : tab==='hall' ? hallView() : tab==='ai' ? chatView() : tab==='tasks' ? planSeg('tasks')+tasksView() : tab==='budget' ? budgetView() : tab==='vendors' ? planSeg('vendors')+vendorsView() : tab==='contracts' ? contractsView() : tab==='rsvp' ? rsvpView() : tab==='seating' ? seatingView() : stub(tab); $('view').scrollTop = 0;
+  $('view').innerHTML = tab==='home' ? home() : tab==='hall' ? hallView() : tab==='taste' ? Tasting.view() : tab==='ai' ? chatView() : tab==='tasks' ? planSeg('tasks')+tasksView() : tab==='budget' ? budgetView() : tab==='vendors' ? planSeg('vendors')+vendorsView() : tab==='contracts' ? contractsView() : tab==='rsvp' ? rsvpView() : tab==='seating' ? seatingView() : stub(tab); $('view').scrollTop = 0;
   if(window._lt!==tab&&!(typeof INTRO!=='undefined'&&INTRO.on)&&tab!=='ai'){ window._lt=tab; const v=$('view'); [...v.querySelectorAll('.pg > *')].slice(0,12).forEach((el,i)=>{ el.classList.add('in'); el.style.setProperty('--i',i) }); v.classList.remove('anim'); void v.offsetWidth; v.classList.add('anim'); clearTimeout(window._at); window._at=setTimeout(()=>v.classList.remove('anim'),1400) }
   if(tab==='ai') initChat();
   if(tab==='hall') chatDraw();
+  Tasting.after();
   if(tab==='rsvp'&&INTRO.on) introShow(INTRO.i);
   if(tab==='home'){ count($('dn'),days,n=>Math.round(n),1200,300); count($('bl'),leftNow(),fmt,1200,400) }
 }
@@ -1750,6 +1752,6 @@ function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel);
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.h-hero,.night'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%') },{passive:true});
 </script>
 <script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
-<script src="pro-couple.js?v=202612271224"></script>
+<script src="pro-couple.js?v=202612271528"></script>
 </body>
 </html>

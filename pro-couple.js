@@ -19,7 +19,7 @@
     const yes=yesPeople(), no=sum('no'), all=GUESTS.reduce((a,g)=>a+g.n,0), wait=Math.max(0,all-yes-no);
     const parts=[['מגיעים',yes,'var(--deep)'],['לא מגיעים',no,'#E08A6D'],['לא ענו',wait,'#D4DDDE']];
     let at=0; const arcs=parts.map((p,i)=>{ const len=p[1]/(all||1)*C; const s='<circle r="52" cx="70" cy="70" style="stroke:'+p[2]+';--i:'+i+'" stroke-dasharray="'+len.toFixed(1)+' '+C.toFixed(1)+'" stroke-dashoffset="'+(-at).toFixed(1)+'"/>'; at+=len; return s }).join('');
-    card.closest('.night').insertAdjacentHTML('afterend','<div class="tiles">'+
+    (document.getElementById('hallTop')||card.closest('.night')).insertAdjacentHTML('afterend','<div class="tiles">'+
       tile(key('אישורי'),yes,'אישרו הגעה')+
       tile(key('משימות'),tDone()+'<small>/'+TASKS.length+'</small>','משימות נסגרו')+
       tile(key('משימות'),late,'באיחור',late?'warn':'')+'</div>'+

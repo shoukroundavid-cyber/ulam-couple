@@ -132,12 +132,12 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 #ov{background:linear-gradient(180deg,rgba(11,22,38,.45),rgba(11,22,38,.85)),var(--ph2) center/cover}
 #ov h1{font-weight:500;font-size:3rem;text-shadow:0 2px 24px rgba(0,0,0,.4)}#ov p{color:#EDE5D6}
 </style>
-<script>window.APPV="202612272122"</script>
-<script src="venue.config.js?v=202612272122"></script>
-<script src="offer.js?v=202612272122"></script>
-<script src="firebase.config.js?v=202612272122"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
-<script src="sync.js?v=202612272122"></script><script src="cloud.js?v=202612272122"></script>
-<link rel="stylesheet" href="entry-couple.css?v=202612272122">
+<script>window.APPV="202612272153"</script>
+<script src="venue.config.js?v=202612272153"></script>
+<script src="offer.js?v=202612272153"></script>
+<script src="firebase.config.js?v=202612272153"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
+<script src="sync.js?v=202612272153"></script><script src="cloud.js?v=202612272153"></script>
+<link rel="stylesheet" href="entry-couple.css?v=202612272153">
 </head>
 <body>
 
@@ -221,17 +221,17 @@ window.openLink=()=>{ mode='scan'; conn=''; show('scan'); $('paste').classList.a
 const OWN=['compApp1','venueInfo','hallSeen','hallOff','chatSeen','afSeen','coupleFinalN','coupleMenuOk','myMsgs','planStart','rateDirty','rateDraft','rateV','seatSent','startSeen','tasteDirty','tasteV','upP','upV','coupleApproved','coupleStatus','coupleWelcomeSeen','keepB'];
 function swap(cid,to){ const was=CoupleSync.cid(), me=Offer.state().couple||{}, tel=x=>CoupleSync.normPhone(x), same=was&&((tel(me.phone)&&tel(me.phone)===tel(to.phone))||(!!me.names&&me.names===to.names));
   const f=$('frame'), n=f.cloneNode(); n.src='about:blank'; f.replaceWith(n); mode='';
-  if(same){ ['upP','upV','hallOff'].forEach(ldel); lset('mvFrom',was); return }
+  if(same){ ['upP','upV','hallOff','coupleApproved','venueInfo'].forEach(ldel); lset('mvFrom',was); CoupleSync.setLocal('none'); return }
   const K=Object.keys(localStorage).filter(k=>OWN.includes(k)||/^ack_/.test(k)), o={}; K.forEach(k=>o[k]=localStorage.getItem(k));
   if(was&&K.length) localStorage.setItem('couple:'+was,JSON.stringify(o));
   K.forEach(ldel); CoupleSync.setLocal('none'); let b=null; try{ b=JSON.parse(localStorage.getItem('couple:'+cid)||'null') }catch(e){} if(b){ Object.keys(b).forEach(k=>lset(k,b[k])); ldel('couple:'+cid); CoupleSync.setLocal(b.coupleStatus||'none') } }
 
 /* קישור הזוג: ההצעה נשמרת במכשיר, והאפליקציה עוברת להצעה */
-function link(pack,cid){
+function link(pack,cid,st){
   try{ const n=Offer.unpack(pack); if(cid&&cid!==CoupleSync.cid()) swap(cid,n.couple||{}) }catch(e){ say('הקישור לא תקין. בקשו מהאולם לשלוח אותו שוב.','err'); return false }
   try{ const st=Offer.unpack(pack); Offer.set(s=>Object.assign(s,st)); }
   catch(e){ say('הקוד לא תקין. נסו לסרוק שוב.','err'); return false }
-  if(cid&&cid!==CoupleSync.cid()) ldel('coupleApproved'); if(cid) ldel('coupleView'); lset(LK,'1'); if(CoupleSync.get()==='none') CoupleSync.setLocal('proposal'); if(cid){ CoupleSync.setCid(cid); CoupleSync.pubTry(cid,{s:'proposal',joined:1,from:'couple'}) }
+  if(cid&&cid!==CoupleSync.cid()) ldel('coupleApproved'); if(cid) ldel('coupleView'); lset(LK,'1'); if(CoupleSync.get()==='none') CoupleSync.setLocal(st||'proposal'); if(cid){ CoupleSync.setCid(cid); CoupleSync.pubTry(cid,{s:'proposal',joined:1,from:'couple'}) }
   stopCam(); route(); return true;
 }
 function handle(text){
@@ -283,7 +283,7 @@ async function connect(code){
       if(mv&&mv.mv!==conn){ conn=mv.mv; i=-1; continue } gone=ms.some(x=>x.off); m=ms.filter(x=>x.pack).pop(); inf=ms.filter(x=>x.info).pop() }
     if(gone){ if(CoupleSync.cid()){ conn=''; route(); return } connUi('הקישור הזה הוחלף','האולם יצר לכם קישור חדש. בקשו ממנו לשלוח אותו שוב.',1); return }
     if(!m){ connUi('הקישור לא נמצא','בדקו שפתחתם את הקישור המלא שהאולם שלח, ונסו שוב.',1); return }
-    const c=conn; conn=''; if(link(m.pack,c)){ if(inf) lset('venueInfo',JSON.stringify(Object.assign({},inf.info,{ts:inf.ts||Date.now(),cid:c}))); if(m.s==='closed'){ CoupleSync.setLocal('closed'); CoupleSync.pubTry(c,{ack:'closed',from:'couple'}) } } else { conn=c; connUi('הקישור לא תקין','בקשו מהאולם לשלוח אותו שוב.',1) }
+    const c=conn; if(link(m.pack,c,m.s==='closed'?'closed':'')){ if(inf) lset('venueInfo',JSON.stringify(Object.assign({},inf.info,{ts:inf.ts||Date.now(),cid:c}))); if(m.s==='closed'){ CoupleSync.setLocal('closed'); CoupleSync.pubTry(c,{ack:'closed',from:'couple'}) } conn=''; route() } else { connUi('הקישור לא תקין','בקשו מהאולם לשלוח אותו שוב.',1) }
   }catch(e){ connUi('אין חיבור לאינטרנט','הקישור תקין. ברגע שיהיה חיבור, לחצו על ניסיון נוסף.',1) }
 }
 $('bAct').onclick=()=>{ const c=conn; conn=''; connect(c) };
@@ -310,6 +310,10 @@ function bootLink(){ const h=location.hash, c=(/[#&]c=([a-z0-9]{8,32})/.exec(h)|
   if(c&&on&&lget(LK)==='1'&&(c===on||lget('mvFrom')===c)) return; /* כבר מחוברים לזוג הזה */
   if(/[#&]o=/.test(h)||c){ if(!c) try{ history.replaceState(null,'',location.pathname+location.search) }catch(e){} handle(h) } }
 bootLink(); addEventListener('hashchange',bootLink);
+/* גרסה חדשה באתר: הדף מתרענן לבד ברגע שלא כותבים בו. דף ישן שנשאר פתוח לא מעדכן את הזוג */
+let vAt=0, vGo=0; async function vCheck(){ if(!+window.APPV) return; if(!vGo){ if(Date.now()-vAt<60000) return; vAt=Date.now(); try{ const m=/window\.APPV="(\d{12})"/.exec(await (await fetch('couple.html?n='+Date.now(),{cache:'no-store'})).text()); if(m&&+m[1]>+window.APPV&&sessionStorage.getItem('vSeen')!==m[1]) vGo=m[1] }catch(e){} }
+  if(vGo&&!(conn||scanning||(()=>{ try{ const d=$('frame').contentDocument, a=d.activeElement; return !/14-/.test(d.location.pathname)||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||!!d.querySelector('#sheet.on,#stq') }catch(e){ return false } })())){ sessionStorage.setItem('vSeen',vGo); location.reload() } }
+setTimeout(vCheck,3000); setInterval(vCheck,20000); addEventListener('focus',vCheck); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') vCheck() });
 CoupleSync.role('couple'); if(CoupleSync.cid()) CoupleSync.start();
 CoupleSync.on(route);
 route();

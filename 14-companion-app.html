@@ -784,17 +784,18 @@ body::before{content:"";position:fixed;inset:-8%;z-index:-1;background:var(--ph1
 @keyframes kbv{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.vhero .vi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612272054"></script>
-<script src="offer.js?v=202612272054"></script>
-<script src="tasting.js?v=202612272054"></script>
-<script src="after.js?v=202612272054"></script>
-<script src="start.js?v=202612272054"></script>
-<link rel="stylesheet" href="skin-couple.css?v=202612272054">
-<link rel="stylesheet" href="skin-lux.css?v=202612272054">
+<script src="venue.config.js?v=202612272122"></script>
+<script src="offer.js?v=202612272122"></script>
+<script src="tasting.js?v=202612272122"></script>
+<script src="after.js?v=202612272122"></script>
+<script src="start.js?v=202612272122"></script>
+<script src="keep.js?v=202612272122"></script>
+<link rel="stylesheet" href="skin-couple.css?v=202612272122">
+<link rel="stylesheet" href="skin-lux.css?v=202612272122">
 <script>document.documentElement.dataset.c=new URLSearchParams(location.search).get('c')||'petrol'</script>
-<link rel="stylesheet" href="pro.css?v=202612272054">
-<link rel="stylesheet" href="cine-intro.css?v=202612272054">
-<link rel="stylesheet" href="couple-color.css?v=202612272054">
+<link rel="stylesheet" href="pro.css?v=202612272122">
+<link rel="stylesheet" href="cine-intro.css?v=202612272122">
+<link rel="stylesheet" href="couple-color.css?v=202612272122">
 <script>document.documentElement.dataset.k='mint'</script>
 </head>
 <body>
@@ -1625,7 +1626,8 @@ const TASKS = [
 ];
 /* זוג שהצטרף כשתאריך מומלץ כבר עבר לא מתחיל באיחור: מה שהיה צריך לקרות קודם נפרש מיום ההצטרפות, לפי אותו סדר.
    "באיחור" מוצג רק כשעבר תאריך שהזוג באמת קיבל. יום ההצטרפות נשמר לכל זוג ותאריך אירוע */
-const PLAN0=(()=>{ const now=Date.now(); if(!LIVE) return now; let k=''; try{ k=CS.cid()+'|'+Offer.dateKey(EVENT) }catch(e){} try{ const o=JSON.parse(lsGet('planStart')||'null'); if(o&&o.k===k&&o.at>0&&o.at<=now) return o.at }catch(e){} lsSet('planStart',JSON.stringify({k,at:now})); return now })();
+let PLAN0=(()=>{ const now=Date.now(); if(!LIVE) return now; let k=''; try{ k=CS.cid()+'|'+Offer.dateKey(EVENT) }catch(e){} try{ const o=JSON.parse(lsGet('planStart')||'null'); if(o&&o.k===k&&o.at>0&&o.at<=now) return o.at }catch(e){} lsSet('planStart',JSON.stringify({k,at:now})); return now })();
+function planSet(at){ PLAN0=at; lsSet('planStart',JSON.stringify({k:CS.cid()+'|'+Offer.dateKey(EVENT),at})); planDates() }
 function planDates(){ const s=new Date(PLAN0); s.setHours(10,0,0,0); const D=864e5, left=Math.round((BEF(0)-s)/D), L=TASKS.filter(x=>x.lead!=null);
   L.forEach(x=>x.due=BEF(x.lead));
   const old=L.filter(x=>x.id!==1&&x.lead>left-7).sort((a,b)=>b.lead-a.lead), span=Math.min(left*.4,old.length*5);
@@ -1641,19 +1643,24 @@ const openByUrgency = () => TASKS.filter(x=>!x.done).sort((a,b)=>a.due-b.due);
 function planRefresh(){ TASKS.forEach(x=>{ const l=lvl(x); if(l==='late'||l==='now') x.urgent=1; else delete x.urgent }) }
 let tfilter='all', nextTid=100, vendorSpent=0, remOn=false;
 const expand={now:false,soon:false,later:false,done:false};
-/* שמירה בדפדפן בלבד (localStorage). שמירה אמיתית בין מכשירים דורשת שרת. */
+/* נשמר בדפדפן (localStorage). אצל זוג מחובר keep.js שומר גם בענן, ומחזיר בכל טלפון */
 const LSK='compApp1';
-(function loadSaved(){ try{ const s=JSON.parse(localStorage.getItem(LSK)||'null'); if(!s) return; const hasP=Start.load(s); if(hasP) Start.ready();
+function readState(s){ try{ if(!s) return; const hasP=Start.load(s); if(hasP) Start.ready();
   TASKS.forEach(t=>{ const x=s.t&&s.t[t.id]; if(x){ t.done=x.done?1:0; if(hasP||!LIVE) t.owner=x.owner||t.owner; if(!x.urgent) delete t.urgent } });
   (s.custom||[]).forEach(c=>{ TASKS.push({id:c.id,n:c.n,c:c.c,due:new Date(c.due),d:c.d,owner:c.owner||'both',done:c.done?1:0}); nextTid=Math.max(nextTid,c.id+1) });
-  vendorSpent=s.spent||0; remOn=!!s.rem; if(!hasP&&!LIVE){ if(s.bud) BUDGET=s.bud; Object.assign(ALLOC,s.alloc||{}) } if(s.gift&&(hasP||!LIVE)) GIFT=s.gift; Object.assign(vcat,s.vcat||{}); Object.assign(vclosed,s.vclosed||{}); Object.assign(VINFO,s.vinfo||{}); (s.own||[]).forEach(o=>OWNV.push(o)); if(s.cont){ CONT.length=0; s.cont.forEach(c=>{ if(!LIVE) CONT.push(c) }) } if(s.guests){ GUESTS.length=0; s.guests.forEach(g=>{ if(LIVE&&isSample(g)) return; if(g.phone==='0500000000') g.phone=''; GUESTS.push(g) }) } Object.assign(INV,s.inv||{}); Object.assign(FINAL,s.fin||{}); Object.assign(PAY,s.pay||{}); if(s.bot&&!LIVE) Object.assign(BOT,s.bot) }catch(e){} })();
+  vendorSpent=s.spent||0; remOn=!!s.rem; if(!hasP&&!LIVE){ if(s.bud) BUDGET=s.bud; Object.assign(ALLOC,s.alloc||{}) } if(s.gift&&(hasP||!LIVE)) GIFT=s.gift; Object.assign(vcat,s.vcat||{}); Object.assign(vclosed,s.vclosed||{}); Object.assign(VINFO,s.vinfo||{}); (s.own||[]).forEach(o=>OWNV.push(o)); if(s.cont){ CONT.length=0; s.cont.forEach(c=>{ if(!LIVE) CONT.push(c) }) } if(s.guests){ GUESTS.length=0; s.guests.forEach(g=>{ if(LIVE&&isSample(g)) return; if(g.phone==='0500000000') g.phone=''; GUESTS.push(g) }) } Object.assign(INV,s.inv||{}); Object.assign(FINAL,s.fin||{}); Object.assign(PAY,s.pay||{}); if(s.bot&&!LIVE) Object.assign(BOT,s.bot) }catch(e){} }
+readState((()=>{ try{ return JSON.parse(localStorage.getItem(LSK)||'null') }catch(e){ return null } })());
 Start.init();
-function saveState(){ planRefresh(); vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); Start.sync(); syncUp(); try{ localStorage.setItem(LSK,JSON.stringify({t:Object.fromEntries(TASKS.map(t=>[t.id,{done:t.done?1:0,owner:t.owner,urgent:t.urgent?1:0}])),custom:TASKS.filter(t=>t.id>=100).map(t=>({id:t.id,n:t.n,c:t.c,due:+t.due,d:t.d,owner:t.owner,done:t.done?1:0})),spent:vendorSpent,rem:remOn,bud:BUDGET,alloc:ALLOC,gift:GIFT,vcat:vcat,vclosed:vclosed,vinfo:VINFO,own:OWNV,cont:CONT,guests:GUESTS,inv:INV,fin:FINAL,bot:BOT,pay:PAY,prof:Start.raw()})) }catch(e){} }
+function saveState(){ planRefresh(); vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); Start.sync(); syncUp(); writeState(); Keep.dirty() }
+function writeState(){ try{ localStorage.setItem(LSK,JSON.stringify(packState())) }catch(e){} }
+function packState(){ return {t:Object.fromEntries(TASKS.map(t=>[t.id,{done:t.done?1:0,owner:t.owner,urgent:t.urgent?1:0}])),custom:TASKS.filter(t=>t.id>=100).map(t=>({id:t.id,n:t.n,c:t.c,due:+t.due,d:t.d,owner:t.owner,done:t.done?1:0})),spent:vendorSpent,rem:remOn,bud:BUDGET,alloc:ALLOC,gift:GIFT,vcat:vcat,vclosed:vclosed,vinfo:VINFO,own:OWNV,cont:CONT,guests:GUESTS,inv:INV,fin:FINAL,bot:BOT,pay:PAY,prof:Start.raw()} }
+function settle(){
 Object.keys(vclosed).forEach(c=>{ if(vcat[c]&&!PAY[c]) mkPay(c,vclosed[c],vcat[c]) });
 Object.keys(PAY).forEach(syncCommit);
-vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0); setTimeout(()=>syncUp(true),2500);
+vendorSpent=Object.keys(vcat).reduce((s,k)=>s+(vcat[k]||0),0);
 TASKS.forEach(t=>{ if(t.ai&&(vclosed[t.ai]||(PAY[t.ai]&&PAY[t.ai].items.length))&&!t.done){ t.done=1; delete t.urgent } });
-Start.ready(); planRefresh();
+Start.ready(); planRefresh() }
+settle(); setTimeout(()=>syncUp(true),2500);
 const leftNow = () => BUDGET - SPENT - vendorSpent, spentNow = () => SPENT + vendorSpent;
 const tDone = () => TASKS.filter(t=>t.done).length;
 const dshort = d => d.toLocaleDateString('he-IL',{day:'numeric',month:'short'});
@@ -1666,7 +1673,7 @@ function remCard(){ const u=TASKS.filter(x=>!x.done).sort((a,b)=>(b.urgent?1:0)-
   return `<div class="rem"><div class="remh"><div><b>תזכורות ביומן של הטלפון</b><small>כל תאריכי היעד, עם התראה 3 ימים לפני. עובד גם כשהאפליקציה סגורה</small></div><button class="pill" data-ics>הוספה ליומן</button></div>
     ${LIVE?'':`<div class="remh" style="margin-top:12px"><div><b>תזכורות בוואטסאפ</b><small>על משימות שמתקרבות, בלי הצפה</small></div><button class="sw ${remOn?'on':''}" data-rem aria-label="תזכורות"><i></i></button></div>`}
     ${!LIVE&&remOn&&u?`<div class="remb"><div class="rb">היי ${esc(nameA)} ו${esc(nameB)}, כדאי ${esc(u.n)} השבוע.${u.ai&&isHall(u.ai)?' רוצים שאציג לכם את הספקים של '+esc(VN)+'?':''}</div><small>דוגמה בלבד: בדמו אין שליחה אמיתית. בגרסה אמיתית ההודעה נשלחת רק אחרי שאישרתם תזכורות.</small></div>`:''}
-    <div class="shr"><div><b>פתיחה גם אצל ${esc(nameB)}</b><small>אותו קישור, מחובר לאותו אולם. כל טלפון מסמן משימות אצלו</small></div><button class="pill" data-share>העתקת קישור</button></div></div>` }
+    <div class="shr"><div><b>פתיחה גם אצל ${esc(nameB)}</b><small>${Keep.on()?'אותו קישור, אותם נתונים בשני הטלפונים. מי שיש לו את הקישור רואה גם את התקציב':'אותו קישור, מחובר לאותו אולם. כל טלפון מסמן משימות אצלו'}</small></div><button class="pill" data-share>העתקת קישור</button></div></div>` }
 function tasksView(){
   const list=TASKS.filter(t=>tfilter==='all'||t.c===tfilter).sort((a,b)=>a.due-b.due);
   const now=list.filter(t=>{ const l=lvl(t); return l==='late'||l==='now' }), soon=list.filter(t=>lvl(t)==='soon'), later=list.filter(t=>lvl(t)==='later'), done=list.filter(t=>t.done);
@@ -1744,7 +1751,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-rem]')){ remOn=!remOn; saveState(); refreshTasks(); return }
   if(e.target.closest('[data-share]')){ let u=location.href,c=''; try{ u=parent.location.href; c=parent.CoupleSync.cid()||'' }catch(_){} u=u.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')+'couple.html'; const no=()=>toast('ההעתקה לא הצליחה. נסו שוב'); try{ navigator.clipboard.writeText('האפליקציה שלנו להכנת האירוע: '+u+(c?'#c='+c:'')).then(()=>toast('הקישור הועתק'),no) }catch(_){ no() } return }
   const rq=e.target.closest('[data-reopen]'); if(rq){ const t=TASKS.find(x=>x.id===+rq.dataset.reopen); reopenVendor(t.ai); t.done=0; saveState(); closeSheet(); refreshTasks(); toast('נפתח מחדש. התקציב והתשלומים עודכנו'); return }
-  if(e.target.closest('#nsave')){ const n=$('nn').value.trim(); if(!n){ $('nn').focus(); return } const dv=$('nd').value; TASKS.push({id:nextTid++,n,c:$('nc').value,due:dv?new Date(dv):dueAt(.6),d:'משימה שהוספתם בעצמכם.',owner:'both'}); saveState(); closeSheet(); tfilter='all'; refreshTasks(); return }
+  if(e.target.closest('#nsave')){ const n=$('nn').value.trim(); if(!n){ $('nn').focus(); return } const dv=$('nd').value; TASKS.push({id:LIVE?Date.now()%1e10+1000:nextTid++,n,c:$('nc').value,due:dv?new Date(dv):dueAt(.6),d:'משימה שהוספתם בעצמכם.',owner:'both'}); saveState(); closeSheet(); tfilter='all'; refreshTasks(); return }
 });
 
 function render(){
@@ -1779,7 +1786,7 @@ function chatDraw(){ const b=$('hbl'); if(!b) return; const h=hallBubs(); if(h&&
 let lastAck=''; const ackSig=()=>(lsGet('hallOff')||'')+'|'+(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_final')||'')+'|'+(lsGet('ack_seating')||'')+'|'+(lsGet('venueInfo')||'')+'|'+myMsgs().map(m=>lsGet('ack_msg_'+m.id)?1:0).join('');
 /* האולם שינה תאריך או כמות: מעדכנים את האפליקציה כולה */
 function venueDateSync(){ const vi=VI(); if(!vi||!vi.date) return false; try{ const st=Offer.state(); if(st.date!==vi.date){ const k='dsync_'+vi.date; if(sessionStorage.getItem(k)) return false; sessionStorage.setItem(k,'1'); Offer.set(s=>{ s.date=vi.date; if(vi.guests) s.guests=vi.guests }); location.reload(); return true } }catch(e){} return false }
-lastAck=ackSig(); if(!venueDateSync()) Start.auto();
+lastAck=ackSig(); if(!venueDateSync()){ Keep.start(); /* קודם בודקים אם יש כבר נתונים שמורים, ורק אז מציעים את השאלון */ if(Keep.on()) Keep.first.then(()=>Start.auto()); else Start.auto() }
 let lastNews=hallNews().map(x=>x.join(' ')); setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; const nw=hallNews(), fr=nw.filter(x=>!lastNews.includes(x.join(' '))); lastNews=nw.map(x=>x.join(' ')); if(fr.length&&tab!=='home'&&tab!=='hall') toast('האולם עדכן. '+fr[0][0]); if(hallSync()&&tab==='budget'&&!/INPUT/.test((document.activeElement||{}).tagName)) refreshBudget(); chatDraw(); const ae=document.activeElement; if(tab==='rsvp'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshTool(); return } if(tab==='seating'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshSeating(); return } if((tab==='home'||tab==='hall')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))&&!(($('msgT')||{}).value)){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
 
 function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel); let ind=box.querySelector(':scope > .tind'); if(!ind){ ind=document.createElement('i'); ind.className='tind'; ind.setAttribute('aria-hidden','true'); box.prepend(ind) }
@@ -1790,7 +1797,7 @@ function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel);
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.h-hero,.night'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%') },{passive:true});
 </script>
 <script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
-<script src="ai.js?v=202612272054"></script>
-<script src="pro-couple.js?v=202612272054"></script>
+<script src="ai.js?v=202612272122"></script>
+<script src="pro-couple.js?v=202612272122"></script>
 </body>
 </html>

@@ -132,12 +132,12 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 #ov{background:linear-gradient(180deg,rgba(11,22,38,.45),rgba(11,22,38,.85)),var(--ph2) center/cover}
 #ov h1{font-weight:500;font-size:3rem;text-shadow:0 2px 24px rgba(0,0,0,.4)}#ov p{color:#EDE5D6}
 </style>
-<script>window.APPV="202612272054"</script>
-<script src="venue.config.js?v=202612272054"></script>
-<script src="offer.js?v=202612272054"></script>
-<script src="firebase.config.js?v=202612272054"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
-<script src="sync.js?v=202612272054"></script><script src="cloud.js?v=202612272054"></script>
-<link rel="stylesheet" href="entry-couple.css?v=202612272054">
+<script>window.APPV="202612272122"</script>
+<script src="venue.config.js?v=202612272122"></script>
+<script src="offer.js?v=202612272122"></script>
+<script src="firebase.config.js?v=202612272122"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
+<script src="sync.js?v=202612272122"></script><script src="cloud.js?v=202612272122"></script>
+<link rel="stylesheet" href="entry-couple.css?v=202612272122">
 </head>
 <body>
 
@@ -218,10 +218,10 @@ function keepLink(){ const c=CoupleSync.cid(); if(!c) return; let h='#c='+c; if(
 function needLink(){ $('paste').classList.add('on'); $('sT').textContent='לא מחוברים לאולם'; $('sL').textContent='פתחו שוב את הקישור האישי שקיבלתם מהאולם, או הדביקו אותו למטה. אין לכם אותו? האולם יכול לשלוח שוב.'; say('') }
 window.openLink=()=>{ mode='scan'; conn=''; show('scan'); $('paste').classList.add('on'); say('הדביקו למטה את הקישור מהאולם.') };
 /* מעבר לזוג אחר באותו מכשיר: מה שהזוג הקודם מילא נשמר בצד וחוזר כשחוזרים אליו, ולא מתערבב. אצל אותו זוג עם קישור חדש הכול נשאר */
-const OWN=['compApp1','venueInfo','hallSeen','hallOff','chatSeen','afSeen','coupleFinalN','coupleMenuOk','myMsgs','planStart','rateDirty','rateDraft','rateV','seatSent','startSeen','tasteDirty','tasteV','upP','upV','coupleApproved','coupleStatus','coupleWelcomeSeen'];
+const OWN=['compApp1','venueInfo','hallSeen','hallOff','chatSeen','afSeen','coupleFinalN','coupleMenuOk','myMsgs','planStart','rateDirty','rateDraft','rateV','seatSent','startSeen','tasteDirty','tasteV','upP','upV','coupleApproved','coupleStatus','coupleWelcomeSeen','keepB'];
 function swap(cid,to){ const was=CoupleSync.cid(), me=Offer.state().couple||{}, tel=x=>CoupleSync.normPhone(x), same=was&&((tel(me.phone)&&tel(me.phone)===tel(to.phone))||(!!me.names&&me.names===to.names));
   const f=$('frame'), n=f.cloneNode(); n.src='about:blank'; f.replaceWith(n); mode='';
-  if(same){ ['upP','upV','hallOff'].forEach(ldel); return }
+  if(same){ ['upP','upV','hallOff'].forEach(ldel); lset('mvFrom',was); return }
   const K=Object.keys(localStorage).filter(k=>OWN.includes(k)||/^ack_/.test(k)), o={}; K.forEach(k=>o[k]=localStorage.getItem(k));
   if(was&&K.length) localStorage.setItem('couple:'+was,JSON.stringify(o));
   K.forEach(ldel); CoupleSync.setLocal('none'); let b=null; try{ b=JSON.parse(localStorage.getItem('couple:'+cid)||'null') }catch(e){} if(b){ Object.keys(b).forEach(k=>lset(k,b[k])); ldel('couple:'+cid); CoupleSync.setLocal(b.coupleStatus||'none') } }

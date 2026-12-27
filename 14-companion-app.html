@@ -784,17 +784,17 @@ body::before{content:"";position:fixed;inset:-8%;z-index:-1;background:var(--ph1
 @keyframes kbv{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.vhero .vi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612271945"></script>
-<script src="offer.js?v=202612271945"></script>
-<script src="tasting.js?v=202612271945"></script>
-<script src="after.js?v=202612271945"></script>
-<script src="start.js?v=202612271945"></script>
-<link rel="stylesheet" href="skin-couple.css?v=202612271945">
-<link rel="stylesheet" href="skin-lux.css?v=202612271945">
+<script src="venue.config.js?v=202612272001"></script>
+<script src="offer.js?v=202612272001"></script>
+<script src="tasting.js?v=202612272001"></script>
+<script src="after.js?v=202612272001"></script>
+<script src="start.js?v=202612272001"></script>
+<link rel="stylesheet" href="skin-couple.css?v=202612272001">
+<link rel="stylesheet" href="skin-lux.css?v=202612272001">
 <script>document.documentElement.dataset.c=new URLSearchParams(location.search).get('c')||'petrol'</script>
-<link rel="stylesheet" href="pro.css?v=202612271945">
-<link rel="stylesheet" href="cine-intro.css?v=202612271945">
-<link rel="stylesheet" href="couple-color.css?v=202612271945">
+<link rel="stylesheet" href="pro.css?v=202612272001">
+<link rel="stylesheet" href="cine-intro.css?v=202612272001">
+<link rel="stylesheet" href="couple-color.css?v=202612272001">
 <script>document.documentElement.dataset.k='mint'</script>
 </head>
 <body>
@@ -1605,7 +1605,14 @@ const TASKS = [
   {id:12,n:'לאשר כמות סופית',        c:'org',   lead:10,  hard:10, owner:'par', d:'מספר האורחים הסופי נמסר לאולם עד 10 ימים לפני.', why:'זה התנאי בחוזה עם האולם.'},
   {id:18,n:'לסיים הושבה',            c:'inv',   lead:7,   d:'שולחנות לפי מי שאישר הגעה.', why:'האולם צריך את סידור השולחנות שבוע לפני.'}
 ];
-TASKS.forEach(x=>{ if(x.lead!=null) x.due=BEF(x.lead) });
+/* זוג שהצטרף כשתאריך מומלץ כבר עבר לא מתחיל באיחור: מה שהיה צריך לקרות קודם נפרש מיום ההצטרפות, לפי אותו סדר.
+   "באיחור" מוצג רק כשעבר תאריך שהזוג באמת קיבל. יום ההצטרפות נשמר לכל זוג ותאריך אירוע */
+const PLAN0=(()=>{ const now=Date.now(); if(!LIVE) return now; let k=''; try{ k=CS.cid()+'|'+Offer.dateKey(EVENT) }catch(e){} try{ const o=JSON.parse(lsGet('planStart')||'null'); if(o&&o.k===k&&o.at>0&&o.at<=now) return o.at }catch(e){} lsSet('planStart',JSON.stringify({k,at:now})); return now })();
+function planDates(){ const s=new Date(PLAN0); s.setHours(10,0,0,0); const D=864e5, left=Math.round((BEF(0)-s)/D), L=TASKS.filter(x=>x.lead!=null);
+  L.forEach(x=>x.due=BEF(x.lead));
+  const old=L.filter(x=>x.id!==1&&x.lead>left-7).sort((a,b)=>b.lead-a.lead), span=Math.min(left*.4,old.length*5);
+  old.forEach((x,i)=>{ const n=Math.max(0,Math.min(left-1,Math.round(Math.min(7,left*.1)+span*i/old.length))); x.due=new Date(s); x.due.setDate(x.due.getDate()+n) }) }
+planDates();
 TASKS.forEach(t=>{ if(!t.owner||LIVE) t.owner='both'; if(LIVE) delete t.cost; if(LIVE&&t.id===2) t.done=0 });
 const T0D=(()=>{ const d=new Date(); d.setHours(0,0,0,0); return d })();
 const dLeft = x => Math.ceil((new Date(x.due).setHours(0,0,0,0)-T0D)/864e5);
@@ -1765,7 +1772,7 @@ function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel);
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.h-hero,.night'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%') },{passive:true});
 </script>
 <script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
-<script src="ai.js?v=202612271945"></script>
-<script src="pro-couple.js?v=202612271945"></script>
+<script src="ai.js?v=202612272001"></script>
+<script src="pro-couple.js?v=202612272001"></script>
 </body>
 </html>

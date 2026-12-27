@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-ai.ulam-app.workers.dev https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-push.ulam-app.workers.dev https://ulam-ai.ulam-app.workers.dev https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#14263d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="האולם">
 <title>המלווה שלכם</title>
@@ -784,18 +784,19 @@ body::before{content:"";position:fixed;inset:-8%;z-index:-1;background:var(--ph1
 @keyframes kbv{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.vhero .vi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612272153"></script>
-<script src="offer.js?v=202612272153"></script>
-<script src="tasting.js?v=202612272153"></script>
-<script src="after.js?v=202612272153"></script>
-<script src="start.js?v=202612272153"></script>
-<script src="keep.js?v=202612272153"></script>
-<link rel="stylesheet" href="skin-couple.css?v=202612272153">
-<link rel="stylesheet" href="skin-lux.css?v=202612272153">
+<script src="venue.config.js?v=202612272211"></script>
+<script src="offer.js?v=202612272211"></script>
+<script src="tasting.js?v=202612272211"></script>
+<script src="after.js?v=202612272211"></script>
+<script src="start.js?v=202612272211"></script>
+<script src="keep.js?v=202612272211"></script>
+<script src="push.js?v=202612272211"></script>
+<link rel="stylesheet" href="skin-couple.css?v=202612272211">
+<link rel="stylesheet" href="skin-lux.css?v=202612272211">
 <script>document.documentElement.dataset.c=new URLSearchParams(location.search).get('c')||'petrol'</script>
-<link rel="stylesheet" href="pro.css?v=202612272153">
-<link rel="stylesheet" href="cine-intro.css?v=202612272153">
-<link rel="stylesheet" href="couple-color.css?v=202612272153">
+<link rel="stylesheet" href="pro.css?v=202612272211">
+<link rel="stylesheet" href="cine-intro.css?v=202612272211">
+<link rel="stylesheet" href="couple-color.css?v=202612272211">
 <script>document.documentElement.dataset.k='mint'</script>
 </head>
 <body>
@@ -935,7 +936,7 @@ const syncBad=()=>{ try{ const H=(CS&&CS.health)||{}; return H.n>=2&&H.fail>H.ok
 const syncNote=()=>syncBad()?'<div class="snote"><svg class="ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>אין כרגע חיבור לאולם. מה שתשלחו נשמר, וייצא לבד כשהחיבור יחזור.</div>':'';
 function hallView(){ return `<div class="pg">${BACK}${syncNote()}${offNote()}${newsCard()}
   <div class="vhero"><div class="vi"></div><div class="vt"><p class="eyebrow">האולם שלכם</p><h1 class="hh1">${esc(VN)}</h1></div></div>
-  ${ctrCard()}${hallPending()&&!After.open()?hallAsks():''}${msgBox()}${dealCard()}${contactCard()}</div>` }
+  ${ctrCard()}${hallPending()&&!After.open()?hallAsks():''}${msgBox()}${dealCard()}${contactCard()}${Push.card(1)}</div>` }
 const demoPill=()=>'<div class="demopill">תצוגה לדוגמה. בגרסה המלאה זה מחובר לשירות אמיתי.</div>';
 function home(){ if(After.open()) return After.view();
   const wk=Math.floor(days/7), mo=Math.floor(days/30.44);
@@ -950,7 +951,7 @@ function home(){ if(After.open()) return After.view();
         <div class="cdt"><span>עד החתונה</span><b>${fd(EVENT)}</b><div class="pills"><em>${wk} שבועות</em><em>${mo} חודשים</em></div></div></div>
       <div class="prog"><div class="row"><span>הושלמו ${tDone()} מתוך ${TASKS.length} משימות</span><em>${TASKS.length-tDone()} נשארו</em></div><div class="bb"><b style="--w:${Math.round(tDone()/TASKS.length*100)}%"></b></div></div>
     </div>
-    <div id="hallTop">${newsCard()}${Tasting.home(1)}${Tasting.home()}${priceCard()}</div>
+    <div id="hallTop">${newsCard()}${Tasting.home(1)}${Tasting.home()}${priceCard()}${Push.card()}</div>
     ${syncNote()}${newMsgCard()}${ctrCard()&&!((VI()||{}).ctr||{}).done?ctrCard():''}${coachCard()}${hallPending()?hallAsks():''}
     <div class="sec"><div class="sec-h"><h2>קיצורים</h2></div><div class="tools">
       <button class="tl2" data-go="hall"><span class="ti2"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span><span class="tx"><b>האולם שלכם</b><small>${esc(hallSub())}</small></span>${CHEV}</button>
@@ -1792,7 +1793,7 @@ function chatDraw(){ const b=$('hbl'); if(!b) return; const h=hallBubs(); if(h&&
 let lastAck=''; const ackSig=()=>(lsGet('hallOff')||'')+'|'+(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_final')||'')+'|'+(lsGet('ack_seating')||'')+'|'+(lsGet('venueInfo')||'')+'|'+myMsgs().map(m=>lsGet('ack_msg_'+m.id)?1:0).join('');
 /* האולם שינה תאריך או כמות: מעדכנים את האפליקציה כולה */
 function venueDateSync(){ const vi=VI(); if(!vi||!vi.date) return false; try{ const st=Offer.state(); if(st.date!==vi.date){ const k='dsync_'+vi.date; if(sessionStorage.getItem(k)) return false; sessionStorage.setItem(k,'1'); Offer.set(s=>{ s.date=vi.date; if(vi.guests) s.guests=vi.guests }); location.reload(); return true } }catch(e){} return false }
-lastAck=ackSig(); if(!venueDateSync()){ Keep.start(); /* קודם בודקים אם יש כבר נתונים שמורים, ורק אז מציעים את השאלון */ if(Keep.on()) Keep.first.then(()=>Start.auto()); else Start.auto() }
+lastAck=ackSig(); if(!venueDateSync()){ Keep.start(); Push.start(); /* קודם בודקים אם יש כבר נתונים שמורים, ורק אז מציעים את השאלון */ if(Keep.on()) Keep.first.then(()=>Start.auto()); else Start.auto() }
 let lastNews=hallNews().map(x=>x.join(' ')); setInterval(()=>{ const a=ackSig(); if(a===lastAck) return; lastAck=a; if(venueDateSync()) return; const nw=hallNews(), fr=nw.filter(x=>!lastNews.includes(x.join(' '))); lastNews=nw.map(x=>x.join(' ')); if(fr.length&&tab!=='home'&&tab!=='hall') toast('האולם עדכן. '+fr[0][0]); if((hallSync()||1)&&tab==='budget'&&!/INPUT/.test((document.activeElement||{}).tagName)) refreshBudget(); chatDraw(); const ae=document.activeElement; if(tab==='rsvp'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshTool(); return } if(tab==='seating'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){ refreshSeating(); return } if((tab==='home'||tab==='hall')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))&&!(($('msgT')||{}).value)){ const y=$('view').scrollTop; render(); $('view').scrollTop=y } },3000);
 
 function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel); let ind=box.querySelector(':scope > .tind'); if(!ind){ ind=document.createElement('i'); ind.className='tind'; ind.setAttribute('aria-hidden','true'); box.prepend(ind) }
@@ -1803,7 +1804,7 @@ function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel);
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.h-hero,.night'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%') },{passive:true});
 </script>
 <script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
-<script src="ai.js?v=202612272153"></script>
-<script src="pro-couple.js?v=202612272153"></script>
+<script src="ai.js?v=202612272211"></script>
+<script src="pro-couple.js?v=202612272211"></script>
 </body>
 </html>

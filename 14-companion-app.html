@@ -784,14 +784,14 @@ body::before{content:"";position:fixed;inset:-8%;z-index:-1;background:var(--ph1
 @keyframes kbv{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.vhero .vi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612241800"></script>
-<script src="offer.js?v=202612241800"></script>
-<link rel="stylesheet" href="skin-couple.css?v=202612241800">
-<link rel="stylesheet" href="skin-lux.css?v=202612241800">
+<script src="venue.config.js?v=202612271224"></script>
+<script src="offer.js?v=202612271224"></script>
+<link rel="stylesheet" href="skin-couple.css?v=202612271224">
+<link rel="stylesheet" href="skin-lux.css?v=202612271224">
 <script>document.documentElement.dataset.c=new URLSearchParams(location.search).get('c')||'petrol'</script>
-<link rel="stylesheet" href="pro.css?v=202612241800">
-<link rel="stylesheet" href="cine-intro.css?v=202612241800">
-<link rel="stylesheet" href="couple-color.css?v=202612241800">
+<link rel="stylesheet" href="pro.css?v=202612271224">
+<link rel="stylesheet" href="cine-intro.css?v=202612271224">
+<link rel="stylesheet" href="couple-color.css?v=202612271224">
 <script>document.documentElement.dataset.k='mint'</script>
 </head>
 <body>
@@ -856,12 +856,14 @@ function hallAsks(){ const vi=VI()||{}, menu=lsGet('coupleMenuOk')||(vi.menuOk?'
    <div class="todo"><div><b>אישור התפריט</b><small>${menu?(aM?'נקלט אצל האולם ✓':'נשלח. ממתינים שהאולם יקלוט'):'האולם מחכה לאישור הסופי שלכם'}</small></div>${menu?'<span class="okc">✓</span>':'<button class="btn" data-menuok>אישור</button>'}</div>
    <div class="todo"><div><b>כמות מוזמנים סופית</b><small${ask?' style="color:#a2503d;font-weight:500"':''}>${fin?'כמות סופית: '+fin+' אורחים'+(aF?' · נקלט אצל האולם ✓':''):ask?'האולם מבקש את הכמות הסופית'+(vi.finalDue?' עד '+fd(pdk(vi.finalDue)):''):'צריך למסור עד 10 ימים לפני האירוע'}</small></div>${fin?'<span class="okc">✓</span>':'<span class="fz"><input id="finN" type="number" inputmode="numeric" min="1" placeholder="כמה?" aria-label="כמות סופית"><button class="btn" data-finsend>שליחה</button></span>'}</div>
   </div></div>` }
+/* מה נוסף לאירוע אחרי ההצעה, עם המחיר של כל דבר */
+function extRows(vi){ const X=(Array.isArray(vi.ext)?vi.ext:[]).filter(Array.isArray); return X.length?`<div class="extb" style="margin-top:14px"><b style="font-weight:500">נוסף אחרי ההצעה</b>${X.map(x=>{ const a=+x[1]||0, q=+x[2]||0; return `<div class="todo"><div><b>${esc(String(x[0]))}${q?' × '+q:''}</b></div><span style="white-space:nowrap">${a<0?'זיכוי '+fmt(-a):a?fmt(a):'ללא תשלום'}</span></div>` }).join('')}</div>`:'' }
 function dealCard(){ try{ const vi=VI();
   if(!vi) return `<div class="sec"><div class="sec-h"><h2>מה סגרנו</h2></div><div class="bud"><div class="kvx"><div><span>תאריך האירוע</span><b>${fd(EVENT)}</b></div><div><span>מוזמנים</span><b>${C.billable}</b></div><div><span>מחיר שהוסכם</span><b>${fmt(C.total)}</b></div></div></div></div>`;
   const L=vi.lines||[], sch=vi.sched||[];
   return `<div class="sec"><div class="sec-h"><h2>מה סגרנו עם האולם</h2><small>מתעדכן מהאולם</small></div><div class="bud"><div class="kvx"><div><span>תאריך האירוע</span><b>${fd(pdk(vi.date))}</b></div><div><span>מוזמנים (התחייבות)</span><b>${vi.guests}</b></div><div><span>סכום מוסכם</span><b>${fmt(vi.agreed)}</b></div><div><span>שולם עד עכשיו</span><b>${fmt(vi.paid)}</b></div><div><span>יתרה</span><b>${vi.bal>0?fmt(vi.bal):'הכול שולם ✓'}</b></div></div>
    ${vi.nxt?`<div class="todo" style="margin-top:10px"><div><b>התשלום הבא: ${fmt(vi.nxt.amt)}</b><small>${esc(vi.nxt.n)}${vi.nxt.due?' · עד '+fd(pdk(vi.nxt.due)):''}</small></div></div>`:''}
-   ${L.length>1?`<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--muted);font-size:.85rem">כל התשלומים לאולם</summary>${L.map(x=>`<div class="todo"><div><b>${esc(x[0])}</b><small>${fmt(x[1])}${x[3]?' · עד '+fd(pdk(x[3])):''}</small></div><span class="okc" style="${x[2]>=x[1]?'':'opacity:.25'}">${x[2]>=x[1]?'✓':'·'}</span></div>`).join('')}</details>`:''}</div></div>
+   ${extRows(vi)}${L.length>1?`<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--muted);font-size:.85rem">כל התשלומים לאולם</summary>${L.map(x=>`<div class="todo"><div><b>${esc(x[0])}</b><small>${fmt(x[1])}${x[3]?' · עד '+fd(pdk(x[3])):''}</small></div><span class="okc" style="${x[2]>=x[1]?'':'opacity:.25'}">${x[2]>=x[1]?'✓':'·'}</span></div>`).join('')}</details>`:''}</div></div>
    ${sch.length?`<div class="sec"><div class="sec-h"><h2>הלו״ז של הערב</h2><small>מהאולם</small></div><div class="bud">${sch.map(s=>`<div class="todo"><div><b>${esc(s[0])}</b><small>${esc(s[1])}</small></div></div>`).join('')}</div></div>`:''}` }catch(e){ return '' } }
 /* השיחה עם האולם: מה שהאולם אישר שקיבל (venueInfo.chat), ועוד מה שנשלח מכאן ועדיין בדרך */
 function convo(){ const vi=VI()||{}, B=(Array.isArray(vi.chat)?vi.chat:[]).filter(Array.isArray).map(r=>({id:String(r[0]),t:String(r[1]||''),at:+r[2]||0,v:r[3]?1:0})), has=new Set(B.map(m=>m.id)), old=B.length>=15?B[0].at:0;
@@ -1748,6 +1750,6 @@ function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel);
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.h-hero,.night'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%') },{passive:true});
 </script>
 <script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
-<script src="pro-couple.js?v=202612241800"></script>
+<script src="pro-couple.js?v=202612271224"></script>
 </body>
 </html>

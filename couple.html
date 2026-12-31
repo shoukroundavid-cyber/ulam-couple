@@ -1,10 +1,20 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-push.ulam-app.workers.dev https://ulam-ai.ulam-app.workers.dev https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-push.ulam-app.workers.dev https://ulam-push.ulam-app.workers.dev:8443 https://ulam-ai.ulam-app.workers.dev https://ulam-ai.ulam-app.workers.dev:8443 https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* באייפון אייקון במסך הבית נשמר עם הכתובת שפתוחה עכשיו, כולל הקישור האישי. לכן שם יש קובץ בלי start_url, שלא מחליף את הכתובת. בלי קובץ בכלל אין התראות באייפון */
 document.write('<link rel="manifest" href="'+('standalone' in navigator?'manifest-ios':'manifest')+'.webmanifest">')</script><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#FAF7F2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="האולם">
+<script>/* קובץ של האתר שלא נטען (רשת חלשה): מביאים אותו שוב, וכשהגיע מרעננים. לא באמצע כתיבה, ולא יותר מ-3 פעמים ברצף */
+(function(){ var F=[], K='heal:'+location.pathname;
+var S=function(v){ try{ if(v===undefined) return +sessionStorage.getItem(K)||0; if(v) sessionStorage.setItem(K,v); else sessionStorage.removeItem(K) }catch(e){} return 9 };
+addEventListener('error',function(e){ var t=e.target, u=t&&(t.tagName==='SCRIPT'?t.src:t.tagName==='LINK'&&/stylesheet/.test(t.rel)?t.href:'')||''; if(u.indexOf(location.origin+'/')===0) F.push(u) },true);
+var used=function(d){ var a=d.activeElement; return !!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)||!!d.querySelector('#sheet.on,#stq,.vf.on')||[].some.call(d.querySelectorAll('textarea,input'),function(i){ return !/checkbox|radio|hidden/.test(i.type)&&i.value!==i.defaultValue }) };
+var busy=function(){ try{ var f=document.getElementById('frame'), c=window.Cloud&&Cloud.st; return used(document)||!!(f&&f.contentDocument&&used(f.contentDocument))||!!(c&&(c.busy||/^(save|wait)$/.test(c.state))) }catch(e){ return false } };
+var bar=function(){ if(document.querySelector('#healb,#gate[data-nl]')) return; var b=document.createElement('button'); b.id='healb'; b.type='button'; b.textContent='חלק מהדף לא נטען. לחצו לטעינה מחדש'; b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:13px;border:0;border-radius:12px;background:#14263d;color:#fff;font:500 1rem/1.4 system-ui,sans-serif;cursor:pointer'; b.onclick=function(){ location.reload() }; document.body.appendChild(b) };
+var go=function(){ if(S()>=3) return bar(); if(busy()) return void setTimeout(go,3000); S(S()+1); location.reload() };
+var get=function(w){ Promise.all(F.map(function(u){ return fetch(u,{cache:'reload'}).then(function(r){ if(!r.ok) throw r; return r.arrayBuffer() }) })).then(function(){ setTimeout(go,S()*4000) },function(r){ bar(); if(!r||r.status!==404) setTimeout(function(){ get(Math.min(60000,w*2)) },w) }) };
+addEventListener('load',function(){ if(F.length) get(1500); else S(0) }) })()</script>
 <title>האולם</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Suez+One&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,12 +142,12 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 #ov{background:linear-gradient(180deg,rgba(11,22,38,.45),rgba(11,22,38,.85)),var(--ph2) center/cover}
 #ov h1{font-weight:500;font-size:3rem;text-shadow:0 2px 24px rgba(0,0,0,.4)}#ov p{color:#EDE5D6}
 </style>
-<script>window.APPV="202612272211"</script>
-<script src="venue.config.js?v=202612272211"></script>
-<script src="offer.js?v=202612272211"></script>
-<script src="firebase.config.js?v=202612272211"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
-<script src="sync.js?v=202612272211"></script><script src="cloud.js?v=202612272211"></script>
-<link rel="stylesheet" href="entry-couple.css?v=202612272211">
+<script>window.APPV="202612311506"</script>
+<script src="venue.config.js?v=202612311506"></script>
+<script src="offer.js?v=202612311506"></script>
+<script src="firebase.config.js?v=202612311506"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
+<script src="sync.js?v=202612311506"></script><script src="cloud.js?v=202612311506"></script>
+<link rel="stylesheet" href="entry-couple.css?v=202612311506">
 </head>
 <body>
 
@@ -218,7 +228,7 @@ function keepLink(){ const c=CoupleSync.cid(); if(!c) return; let h='#c='+c; if(
 function needLink(){ $('paste').classList.add('on'); $('sT').textContent='לא מחוברים לאולם'; $('sL').textContent='פתחו שוב את הקישור האישי שקיבלתם מהאולם, או הדביקו אותו למטה. אין לכם אותו? האולם יכול לשלוח שוב.'; say('') }
 window.openLink=()=>{ mode='scan'; conn=''; show('scan'); $('paste').classList.add('on'); say('הדביקו למטה את הקישור מהאולם.') };
 /* מעבר לזוג אחר באותו מכשיר: מה שהזוג הקודם מילא נשמר בצד וחוזר כשחוזרים אליו, ולא מתערבב. אצל אותו זוג עם קישור חדש הכול נשאר */
-const OWN=['compApp1','venueInfo','hallSeen','hallOff','chatSeen','afSeen','coupleFinalN','coupleMenuOk','myMsgs','planStart','rateDirty','rateDraft','rateV','seatSent','startSeen','tasteDirty','tasteV','upP','upV','coupleApproved','coupleStatus','coupleWelcomeSeen','keepB'];
+const OWN=['compApp1','venueInfo','hallSeen','hallOff','chatSeen','afSeen','coupleFinalN','coupleMenuOk','myMsgs','planStart','rateDirty','rateDraft','rateV','seatSent','startSeen','tasteDirty','tasteV','upP','upV','coupleApproved','coupleStatus','coupleWelcomeSeen','keepB','outbox'];
 function swap(cid,to){ const was=CoupleSync.cid(), me=Offer.state().couple||{}, tel=x=>CoupleSync.normPhone(x), same=was&&((tel(me.phone)&&tel(me.phone)===tel(to.phone))||(!!me.names&&me.names===to.names));
   const f=$('frame'), n=f.cloneNode(); n.src='about:blank'; f.replaceWith(n); mode='';
   if(same){ ['upP','upV','hallOff','coupleApproved','venueInfo'].forEach(ldel); lset('mvFrom',was); CoupleSync.setLocal('none'); return }
@@ -313,6 +323,8 @@ bootLink(); addEventListener('hashchange',bootLink);
 /* גרסה חדשה באתר: הדף מתרענן לבד ברגע שלא כותבים בו. דף ישן שנשאר פתוח לא מעדכן את הזוג */
 let vAt=0, vGo=0; async function vCheck(){ if(!+window.APPV) return; if(!vGo){ if(Date.now()-vAt<60000) return; vAt=Date.now(); try{ const m=/window\.APPV="(\d{12})"/.exec(await (await fetch('couple.html?n='+Date.now(),{cache:'no-store'})).text()); if(m&&+m[1]>+window.APPV&&sessionStorage.getItem('vSeen')!==m[1]) vGo=m[1] }catch(e){} }
   if(vGo&&!(conn||scanning||(()=>{ try{ const d=$('frame').contentDocument, a=d.activeElement; return !/14-/.test(d.location.pathname)||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||!!d.querySelector('#sheet.on,#stq') }catch(e){ return false } })())){ sessionStorage.setItem('vSeen',vGo); location.reload() } }
+/* עותק שמור בטלפון, כדי שהאפליקציה תיפתח גם בלי קליטה (offline.js). רק באתר הבנוי */
+if(+window.APPV&&'serviceWorker' in navigator) addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),4000));
 setTimeout(vCheck,3000); setInterval(vCheck,20000); addEventListener('focus',vCheck); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') vCheck() });
 CoupleSync.role('couple'); if(CoupleSync.cid()) CoupleSync.start();
 CoupleSync.on(route);

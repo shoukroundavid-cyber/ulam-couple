@@ -4,14 +4,16 @@
    באייפון זה עובד רק מאייקון במסך הבית (iOS 16.4 ומעלה), ולכן שם מוצג קודם הסבר איך מוסיפים. */
 window.Push=(function(){
   const cfg=()=>{ try{ return parent.FBCFG }catch(e){ return null } }, base=()=>(cfg()||{}).push||'https://ulam-push.ulam-app.workers.dev';
+  /* יש רשתות שחוסמות את הכתובת הרגילה. כשהחיבור עצמו נכשל, פונים לאותו שרת בפורט 8443 */
+  const call=(p,o)=>fetch(base()+p,o).catch(e=>{ if((cfg()||{}).push) throw e; return fetch('https://ulam-push.ulam-app.workers.dev:8443'+p,o) });
   const top=()=>{ try{ return parent }catch(e){ return window } }, ua=navigator.userAgent, ios=/iP(hone|ad|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
   const installed=()=>!!(navigator.standalone||top().navigator.standalone)||matchMedia('(display-mode: standalone)').matches;
   const can=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window, cid=()=>{ try{ return LIVE&&CS.cid()||'' }catch(e){ return '' } };
   let key='', busy=false, ep='', lastV='';
   const on=()=>can()&&Notification.permission==='granted'&&lsGet('pushOn')==='1';
-  const post=(p,b)=>fetch(base()+p,{method:'POST',body:JSON.stringify(b)});
+  const post=(p,b)=>call(p,{method:'POST',body:JSON.stringify(b)});
   const un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)), same=(a,b)=>{ a=new Uint8Array(a||0); return a.length===b.length&&a.every((x,i)=>x===b[i]) };
-  async function getKey(){ if(!key){ const r=await fetch(base()+'/key'); if(!r.ok) throw new Error('key '+r.status); const t=await r.text(); if(!/^[\w-]{80,100}$/.test(t)) throw new Error('key'); key=t } return key }
+  async function getKey(){ if(!key){ const r=await call('/key'); if(!r.ok) throw new Error('key '+r.status); const t=await r.text(); if(!/^[\w-]{80,100}$/.test(t)) throw new Error('key'); key=t } return key }
 
   /* רישום הטלפון. נקרא בהפעלה, ובכל פתיחה, כי הדפדפן מחליף לפעמים את הכתובת של הטלפון */
   async function join(){ const c=cid(); if(!c) return false; const k=un(await getKey()), reg=await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;

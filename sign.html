@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-push.ulam-app.workers.dev https://ulam-ai.ulam-app.workers.dev https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-push.ulam-app.workers.dev https://ulam-push.ulam-app.workers.dev:8443 https://ulam-ai.ulam-app.workers.dev https://ulam-ai.ulam-app.workers.dev:8443 https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>חתימה על החוזה</title>
@@ -63,9 +63,9 @@ body{background:#fff}.noprint{display:none!important}.doc-box{max-height:none;ov
 </head>
 <body>
 <main class="wrap" id="app"><div class="card msg"><b>טוען את החוזה…</b></div></main>
-<script>window.APPV="202612272211"</script>
-<script src="firebase.config.js?v=202612272211"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
-<script src="sync.js?v=202612272211"></script><script src="cloud.js?v=202612272211"></script>
+<script>window.APPV="202612311506"</script>
+<script src="firebase.config.js?v=202612311506"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
+<script src="sync.js?v=202612311506"></script><script src="cloud.js?v=202612311506"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id), app=$('app');
@@ -137,10 +137,13 @@ async function submit(){
   if(bad){ $(bad).focus(); return }
   busy=true; const b=$('go'); b.disabled=true; b.textContent='שומרים את החתימה…';
   const p={name:nm,tz:tz.padStart(9,'0'),agree:'קראתי את כל החוזה ואני מסכים/ה לתנאים שלו.',ua:String(navigator.userAgent).slice(0,200),local:new Date().toString().slice(0,60)};
-  try{ await Cloud.sig.sign(id,C.h,p,pad.png(),C.n); S=(await Cloud.sig.signs(id)).filter(x=>x.h===C.h); busy=false; render();
+  const slow=setTimeout(()=>{ if(busy&&$('padE')) $('padE').textContent='אין אינטרנט כרגע. השאירו את הדף פתוח, והחתימה תישמר כשהרשת תחזור.' },12000);
+  try{ const img=pad.png(), had=S.map(x=>x.n), at=await Cloud.sig.sign(id,C.h,p,img,C.n); clearTimeout(slow); /* מכאן החתימה שמורה בשרת, גם אם הקריאה הבאה נכשלת */
+    if(had.includes(at)){ busy=false; render(); $('nmE').textContent='כבר חתמתם על החוזה הזה. עכשיו חותמים בן או בת הזוג, עם השם ומספר תעודת הזהות שלהם.'; $('nm').focus(); return }
+    S=await Cloud.sig.signs(id).then(L=>L.filter(x=>x.h===C.h),()=>S.filter(x=>x.n!==at).concat({n:at,at:Date.now(),h:C.h,img,p}).sort((a,b)=>a.n-b.n)); busy=false; render();
     const left=C.n-S.length, m=document.createElement('div'); m.className='card msg noprint'; m.innerHTML='<div class="ok-ic">✓</div><b>החתימה נשמרה</b><p class="sub" style="margin:0">'+(left>0?'עכשיו בן או בת הזוג חותמים באותו קישור, בטלפון הזה או בטלפון שלהם.':'החוזה חתום. האולם רואה את זה עכשיו.')+'</p>';
     app.insertBefore(m,app.children[2]); scrollTo({top:0,behavior:'smooth'}) }
-  catch(e){ busy=false; b.disabled=false; b.textContent='חתימה על החוזה';
+  catch(e){ clearTimeout(slow); busy=false; b.disabled=false; b.textContent='חתימה על החוזה';
     if(e&&e.code==='full'){ await load(); return }
     try{ const c=await Cloud.sig.get(id); if(c&&c.void){ C=c; render(); return } }catch(x){}
     $('padE').textContent='החתימה לא נשמרה. בדקו את האינטרנט ונסו שוב.' } }

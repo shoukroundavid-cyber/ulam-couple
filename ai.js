@@ -3,8 +3,25 @@
    לא נשלחים: רשימת המוזמנים, מספרי טלפון, חתימות והחוזה עצמו. התקציב לא עובר דרך ההודעות של האולם.
    שום דבר לא נשמר ולא נשלח לאולם בלי לחיצה של הזוג. */
 (function(){
-  const URL_=window.AI_URL||'https://ulam-ai.ulam-app.workers.dev/', HIST=[], P=()=>{ try{ return window.Start&&Start.profile()||null }catch(e){ return null } };
+  const HOSTS=window.AI_URL?[].concat(window.AI_URL):['https://ulam-ai.ulam-app.workers.dev/','https://ulam-ai.ulam-app.workers.dev:8443/'];
+  const HIST=[], P=()=>{ try{ return window.Start&&Start.profile()||null }catch(e){ return null } };
   const iso=d=>Offer.dateKey(new Date(d)), cid=()=>{ try{ return LIVE&&CS&&CS.cid()||'' }catch(e){ return '' } };
+
+  /* ---------- החיבור לשרת ----------
+     יש רשתות שחוסמות את הכתובת הרגילה, ולכן יש גם שנייה. אם הראשונה נכשלת או שותקת, מנסים גם את השנייה, ומי שענתה נשארת ראשונה.
+     on = ה-AI מוכן. כל עוד הוא לא מוכן בודקים שוב, לכל היותר פעם בדקה, כך שדף פתוח עובר לבד ל-AI ובחזרה. */
+  const hit=(u,o,ms)=>{ const c=new AbortController(), t=setTimeout(()=>c.abort(),ms), end=()=>clearTimeout(t); return fetch(u,{...o,signal:c.signal}).then(x=>x.json()).then(j=>{ end(); return j },e=>{ end(); throw e }) };
+  const first=u=>{ if(HOSTS[0]!==u) HOSTS.reverse() };
+  const look=()=>new Promise((res,rej)=>{ const L=HOSTS.slice(); let i=0, left=L.length, t, done=false; const go=()=>{ clearTimeout(t); if(done||i>=L.length) return; const u=L[i++]; t=setTimeout(go,1200); hit(u,{},6000).then(j=>{ if(!j||!j.ok) throw new Error('bad'); if(!done){ done=true; clearTimeout(t); first(u); res(j) } }).catch(e=>{ if(!--left) rej(e); else go() }) }; go() });
+  /* קישור לבדיקה: ‎?ai=1 מפעיל את ה-AI בדפדפן הזה גם לפני שהוא נפתח לכולם */
+  const TRY=(()=>{ let q=location.search; try{ q+=parent.location.search }catch(e){} return /[?&]ai=1(?!\d)/.test(q) })();
+  let on=false, sim=true, at=0, run=null;
+  const probe=()=>{ if(!cid()||on) return Promise.resolve(); if(run) return run; if(Date.now()-at<60000) return Promise.resolve();
+    return run=look().then(j=>{ on=!!(j.ready||(TRY&&j.key)); sim=!j.live },()=>{ on=false; sim=false }).then(()=>{ at=Date.now(); run=null }) };
+  const post=async o=>{ let err; for(const u of HOSTS.slice()) try{ const j=await hit(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)},50000); first(u); if(j&&j.e==='off'){ on=false; at=Date.now() } return j }catch(e){ err=e; if(e.name!=='TypeError') break } on=false; at=Date.now(); throw err };
+  /* מספרי טלפון, תעודות זהות וכרטיסי אשראי לא יוצאים מהמכשיר, גם אם הזוג כתב אותם. במקום טלפון נשלח סימן כמו TEL1, וכאן הוא מוחלף חזרה */
+  let TELS=[]; const telOf=p=>{ const x=p.replace(/\D/g,'').replace(/^972/,'0'); let i=TELS.indexOf(x); if(i<0) i=TELS.push(x)-1; return 'TEL'+(i+1) }, back=s=>String(s==null?'':s).replace(/TEL[ -]?(\d{1,3})(?!\d)/gi,(x,i)=>TELS[i-1]||'(המספר לא רשום)');
+  const hide=v=>typeof v==='string'?v.replace(/(^|\D)(?:\d{13,19}|\d{4}[ -]\d{4}[ -]\d{4}[ -]\d{4})(?!\d)/g,'$1[מספר מוסתר]').replace(/(^-?|[^\d-]|\D-)((?:\+?972[ -]?|0)\d(?:[ -]?\d){7,8})(?!\d)/g,(x,a,p)=>a+telOf(p)).replace(/(^|\D)\d{9}(?!\d)/g,'$1[מספר מוסתר]'):Array.isArray(v)?v.map(hide):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,hide(x)])):v;
 
   /* ---------- מה המלווה יודע ---------- */
   function hall(){ const vi=VI(), V=Offer.V, o={name:VN};
@@ -33,7 +50,7 @@
     const open=Object.keys(now).filter(k=>k!=='hall'&&closed[k]==null&&fix[k]==null), sum=Object.values(closed).concat(Object.values(fix)).reduce((s,v)=>s+(+v||0),0), L=k=>Start.label(k);
     return {total:p.total,hall:p.hall,left:Math.max(0,p.total-p.hall-sum),guests:p.guests,top:(p.top||[]).map(L),save:(p.save||[]).map(L),note:p.note||'',
       closed:Object.keys(closed).map(k=>({what:L(k),amount:closed[k]})),fixed:Object.keys(fix).map(k=>({what:L(k),amount:fix[k]})),open:open.map(k=>({k,name:L(k),now:now[k]}))} }
-  function facts(){ const o=openByUrgency(), b=budget(), f={couple:NAMES,wedding_date:iso(EVENT),days_left:days,hall:hall(),
+  function facts(){ const o=openByUrgency(), b=budget(), f={couple:NAMES,wedding_date:iso(EVENT),wedding_day:new Date(EVENT).toLocaleDateString('he-IL',{weekday:'long'}),days_left:days,hall:hall(),
       open_tasks:o.slice(0,25).map(x=>({task:x.n,due:iso(x.due),status:{late:'באיחור',now:'דחוף'}[lvl(x)]||'בהמשך',why:x.why||undefined})),done_tasks:TASKS.filter(x=>x.done).map(x=>x.n),
       closed_vendors:Object.keys(vclosed).filter(k=>vclosed[k]).map(k=>({field:vLabel(k),name:vclosed[k],price:vcat[k]||null})),
       rsvp:{invited:GUESTS.reduce((a,g)=>a+(g.n||1),0),coming:yesPeople()}};
@@ -82,8 +99,7 @@
     for(const [re,fn] of RULE.slice(1)) if(re.test(q)){ const a=fn(q,f); if(a) return a } return null }
 
   /* ---------- השיחה ---------- */
-  /* האם ה-AI מחובר. בלי שרת ומפתח המלווה עונה מתשובות מוכנות, ומסומן כהדמיה */
-  let on=false; const probe=cid()?fetch(URL_,{signal:AbortSignal.timeout(6000)}).then(x=>x.json()).then(x=>{ on=!!x.ready },()=>{}):Promise.resolve();
+  /* בלי ה-AI המלווה עונה מתשובות מוכנות, שנבנות מהנתונים של הזוג */
   const E={off:'המלווה עוד לא מחובר. בינתיים הכפתורים שלמטה עובדים, ואת האולם אפשר לשאול במסך "האולם שלכם".',month:'הגעתם למספר השאלות של החודש. הכפתורים שלמטה ממשיכים לעבוד, ואת האולם אפשר לשאול במסך "האולם שלכם".',
     slow:'רגע אחד, יותר מדי שאלות ברצף. נסו שוב בעוד חצי דקה.',who:'לא הצלחתי לזהות את הקוד שלכם. בקשו מהאולם קוד חדש.',net:'אין כרגע חיבור לאינטרנט. נסו שוב כשהחיבור יחזור.',
     busy:'לא הצלחתי לענות עכשיו. נסו שוב בעוד רגע.'};
@@ -103,9 +119,9 @@
   const ready=(q,f)=>local(q,f)||toHall('על זה אין לי תשובה בנתונים שלכם. אפשר לשלוח את השאלה לאולם.',q);
   async function ask(t){ if(chatState.busy) return; const q=String(t).trim().slice(0,600); me(esc(q)); const c=cid();
     chatState.busy=true; const w=put('<span class="dots" role="status" aria-label="המלווה כותב"><i></i><i></i><i></i></span>'); let r=null, b=null;
-    try{ const f=facts(); b=f.budget||null; await probe; if(!on){ await new Promise(z=>setTimeout(z,900)); r=ready(q,f) } else { const x=await fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c,q,h:HIST.slice(-8),f}),signal:AbortSignal.timeout(90000)}); r=await x.json(); if(r&&r.e&&r.e!=='who'&&r.e!=='slow') r=local(q,f)||(r.e==='off'?ready(q,f):r) } }
+    try{ const f=facts(); b=f.budget||null; await probe(); if(!on){ await new Promise(z=>setTimeout(z,900)); r=ready(q,f) } else { TELS=[]; const F=hide(f), H=HIST.slice(-8).map(hide); r=await post({c,q:hide(q),h:H,f:F}); if(r&&r.answer){ r.answer=back(r.answer); r.hall_msg=back(r.hall_msg) } if(r&&r.e&&r.e!=='who'&&r.e!=='slow') r=local(q,f)||(r.e==='off'?ready(q,f):r) } }
     catch(e){ try{ r=local(q,facts()) }catch(x){} r=r||{e:navigator.onLine===false?'net':'busy'} }
-    drop(w); chatState.busy=false;
+    drop(w); chatState.busy=false; mark();
     if(!r||r.e||!r.answer){ put(E[r&&r.e]||E.busy); return }
     HIST.push([0,q],[1,r.answer]); show(r,b) }
 
@@ -117,8 +133,8 @@
 
   S.free=ask; S.aiBar=()=>ask('מה כולל הבר שלנו?'); S.aiCount=()=>ask('עד מתי אפשר לשנות את מספר האורחים?'); S.aiSplit=()=>ask('חלקו לנו את התקציב לפי מה שחשוב לנו');
   { QUICK.splice(1,0,['מה כולל הבר?','aiBar'],['עד מתי אפשר לשנות כמות?','aiCount']); if(window.Start) QUICK.splice(1,0,['חלוקת התקציב','aiSplit']) }
-  const TAG='<span id="aiTag" style="display:inline-block;background:var(--sand);color:var(--muted);border-radius:999px;padding:2px 9px;margin-inline-start:6px;font:500 .78rem var(--sans)">הדמיה</span>';
-  let told=false; async function mark(){ await probe; if(!$('msgs')) return; const t=document.querySelector('.chead b'); if(!on&&t&&!$('aiTag')) t.insertAdjacentHTML('beforeend',TAG);
+  const TAG='<span id="aiTag" style="display:inline-block;background:var(--sand);color:var(--muted);border-radius:999px;padding:2px 9px;margin-inline-start:6px;font:500 .78rem var(--sans)"></span>';
+  let told=false; async function mark(){ await probe(); if(!$('msgs')) return; const t=document.querySelector('.chead b'); if(on){ if($('aiTag')) $('aiTag').remove() } else { if(t&&!$('aiTag')) t.insertAdjacentHTML('beforeend',TAG); if($('aiTag')) $('aiTag').textContent=sim?'הדמיה':'בלי AI כרגע' }
     if(on&&!told){ told=true; bot('אפשר לשאול אותי כל דבר על החתונה. אני עונה בעזרת AI ויכול לטעות, אז דברים חשובים בודקים מול האולם. לא כותבים כאן מספר זהות או פרטי אשראי.') } }
   const init=window.initChat; window.initChat=function(){ init(); mark() };
   window.AI={ask,facts,fit,local,real:()=>on,split(){ tab='ai'; render(); setTimeout(S.aiSplit,250) }};

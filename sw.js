@@ -1,4 +1,5 @@
-/* מציג התראות בטלפון של הזוג גם כשהאפליקציה סגורה (ראו push.js). לא שומר קבצים ולא נוגע בטעינת האפליקציה */
+/* מציג התראות בטלפון של הזוג גם כשהאפליקציה סגורה (ראו push.js). הפתיחה בלי קליטה נמצאת ב-offline.js */
+importScripts('offline.js?v=202612311506');
 addEventListener('install',()=>skipWaiting());
 addEventListener('activate',e=>e.waitUntil(clients.claim()));
 addEventListener('push',e=>{ let m={}; try{ m=e.data.json()||{} }catch(x){}

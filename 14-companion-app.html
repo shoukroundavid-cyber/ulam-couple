@@ -1,9 +1,19 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-push.ulam-app.workers.dev https://ulam-ai.ulam-app.workers.dev https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ulam-push.ulam-app.workers.dev https://ulam-push.ulam-app.workers.dev:8443 https://ulam-ai.ulam-app.workers.dev https://ulam-ai.ulam-app.workers.dev:8443 https://ulam-sync.ulam-app.workers.dev wss://ulam-sync.ulam-app.workers.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#14263d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="האולם">
+<script>/* קובץ של האתר שלא נטען (רשת חלשה): מביאים אותו שוב, וכשהגיע מרעננים. לא באמצע כתיבה, ולא יותר מ-3 פעמים ברצף */
+(function(){ var F=[], K='heal:'+location.pathname;
+var S=function(v){ try{ if(v===undefined) return +sessionStorage.getItem(K)||0; if(v) sessionStorage.setItem(K,v); else sessionStorage.removeItem(K) }catch(e){} return 9 };
+addEventListener('error',function(e){ var t=e.target, u=t&&(t.tagName==='SCRIPT'?t.src:t.tagName==='LINK'&&/stylesheet/.test(t.rel)?t.href:'')||''; if(u.indexOf(location.origin+'/')===0) F.push(u) },true);
+var used=function(d){ var a=d.activeElement; return !!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)||!!d.querySelector('#sheet.on,#stq,.vf.on')||[].some.call(d.querySelectorAll('textarea,input'),function(i){ return !/checkbox|radio|hidden/.test(i.type)&&i.value!==i.defaultValue }) };
+var busy=function(){ try{ var f=document.getElementById('frame'), c=window.Cloud&&Cloud.st; return used(document)||!!(f&&f.contentDocument&&used(f.contentDocument))||!!(c&&(c.busy||/^(save|wait)$/.test(c.state))) }catch(e){ return false } };
+var bar=function(){ if(document.querySelector('#healb,#gate[data-nl]')) return; var b=document.createElement('button'); b.id='healb'; b.type='button'; b.textContent='חלק מהדף לא נטען. לחצו לטעינה מחדש'; b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:13px;border:0;border-radius:12px;background:#14263d;color:#fff;font:500 1rem/1.4 system-ui,sans-serif;cursor:pointer'; b.onclick=function(){ location.reload() }; document.body.appendChild(b) };
+var go=function(){ if(S()>=3) return bar(); if(busy()) return void setTimeout(go,3000); S(S()+1); location.reload() };
+var get=function(w){ Promise.all(F.map(function(u){ return fetch(u,{cache:'reload'}).then(function(r){ if(!r.ok) throw r; return r.arrayBuffer() }) })).then(function(){ setTimeout(go,S()*4000) },function(r){ bar(); if(!r||r.status!==404) setTimeout(function(){ get(Math.min(60000,w*2)) },w) }) };
+addEventListener('load',function(){ if(F.length) get(1500); else S(0) }) })()</script>
 <title>המלווה שלכם</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Suez+One&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,7 +212,7 @@ main.chatmode{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .tk .cb svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .05s}
 .tk.done .cb{background:var(--accent-deep);border-color:var(--accent-deep)}
 .tk.done .cb svg{stroke-dashoffset:0}
-.tk .tt{flex:1;min-width:0}
+.tk .tt{flex:1;min-width:0;overflow-wrap:anywhere}
 .tk .tt b{display:block;font:500 .98rem/1.3 var(--sans)}
 .tk.done .tt b{color:var(--muted);text-decoration:line-through}
 .tk .tt small{color:var(--muted);font-size:.82rem}
@@ -227,7 +237,7 @@ main.chatmode{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .sheet.on{display:flex}
 .sheet .bg{position:absolute;inset:0;background:rgba(35,38,43,.45);backdrop-filter:blur(3px);animation:fade .25s both}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.sheet .box{position:relative;width:100%;background:var(--cream);border-radius:30px 30px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom,0px));animation:up .25s cubic-bezier(.2,.9,.3,1) both;max-height:86%;overflow-y:auto}
+.sheet .box{position:relative;width:100%;overflow-wrap:break-word;background:var(--cream);border-radius:30px 30px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom,0px));animation:up .25s cubic-bezier(.2,.9,.3,1) both;max-height:86%;overflow-y:auto}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
 .box h3{font:500 1.5rem/1.2 var(--serif);margin:0 0 6px}
 .box .lead{margin:0 0 16px;color:var(--muted);font-size:.92rem}
@@ -784,19 +794,19 @@ body::before{content:"";position:fixed;inset:-8%;z-index:-1;background:var(--ph1
 @keyframes kbv{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.vhero .vi{animation:none}}
 </style>
-<script src="venue.config.js?v=202612272211"></script>
-<script src="offer.js?v=202612272211"></script>
-<script src="tasting.js?v=202612272211"></script>
-<script src="after.js?v=202612272211"></script>
-<script src="start.js?v=202612272211"></script>
-<script src="keep.js?v=202612272211"></script>
-<script src="push.js?v=202612272211"></script>
-<link rel="stylesheet" href="skin-couple.css?v=202612272211">
-<link rel="stylesheet" href="skin-lux.css?v=202612272211">
+<script src="venue.config.js?v=202612311506"></script>
+<script src="offer.js?v=202612311506"></script>
+<script src="tasting.js?v=202612311506"></script>
+<script src="after.js?v=202612311506"></script>
+<script src="start.js?v=202612311506"></script>
+<script src="keep.js?v=202612311506"></script>
+<script src="push.js?v=202612311506"></script>
+<link rel="stylesheet" href="skin-couple.css?v=202612311506">
+<link rel="stylesheet" href="skin-lux.css?v=202612311506">
 <script>document.documentElement.dataset.c=new URLSearchParams(location.search).get('c')||'petrol'</script>
-<link rel="stylesheet" href="pro.css?v=202612272211">
-<link rel="stylesheet" href="cine-intro.css?v=202612272211">
-<link rel="stylesheet" href="couple-color.css?v=202612272211">
+<link rel="stylesheet" href="pro.css?v=202612311506">
+<link rel="stylesheet" href="cine-intro.css?v=202612311506">
+<link rel="stylesheet" href="couple-color.css?v=202612311506">
 <script>document.documentElement.dataset.k='mint'</script>
 </head>
 <body>
@@ -860,6 +870,8 @@ SPENT=hallNow();
 const pdk=s=>{ const a=String(s||'').split('-'); return new Date(+a[0],(+a[1]||1)-1,+a[2]||1) };
 const myMsgs=()=>{ try{ return JSON.parse(lsGet('myMsgs')||'[]') }catch(e){ return [] } };
 const sendEvt=o=>{ try{ if(CS&&CS.cid()) return CS.pub(CS.cid(),Object.assign({from:'couple'},o)) }catch(e){} return Promise.resolve(false) };
+/* מה שהזוג שולח פעם אחת: נשמר בטלפון עד שהענן אישר שהגיע (sync.js) */
+const sureEvt=(k,o)=>{ try{ if(CS&&CS.cid()&&CS.sure) return CS.sure(k,o) }catch(e){} return sendEvt(o) }, sentTo=t=>navigator.onLine===false?'אין חיבור כרגע. זה נשמר ויישלח לאולם לבד':t;
 function hallAsks(){ const vi=VI()||{}, menu=lsGet('coupleMenuOk')||(vi.menuOk?'v':''), fin=lsGet('coupleFinalN')||(vi.final?String(vi.final):''), aM=lsGet('ack_menu_ok')||vi.menuOk, aF=lsGet('ack_final')||vi.final, ask=!fin&&vi.askFinal;
   return `<div class="sec"><div class="sec-h"><h2>מה האולם צריך מכם עכשיו</h2></div><div class="bud">
    ${Tasting.ask()||`<div class="todo"><div><b>אישור התפריט</b><small>${menu?(aM?'נקלט אצל האולם ✓':'נשלח. ממתינים שהאולם יקלוט'):'האולם מחכה לאישור הסופי שלכם'}</small></div>${menu?'<span class="okc">✓</span>':'<button class="btn" data-menuok>אישור</button>'}</div>`}
@@ -876,11 +888,11 @@ function dealCard(){ try{ const vi=VI();
    ${sch.length?`<div class="sec"><div class="sec-h"><h2>הלו״ז של הערב</h2><small>מהאולם</small></div><div class="bud">${sch.map(s=>`<div class="todo"><div><b>${esc(s[0])}</b><small>${esc(s[1])}</small></div></div>`).join('')}</div></div>`:''}` }catch(e){ return '' } }
 /* השיחה עם האולם: מה שהאולם אישר שקיבל (venueInfo.chat), ועוד מה שנשלח מכאן ועדיין בדרך */
 function convo(){ const vi=VI()||{}, B=(Array.isArray(vi.chat)?vi.chat:[]).filter(Array.isArray).map(r=>({id:String(r[0]),t:String(r[1]||''),at:+r[2]||0,v:r[3]?1:0})), has=new Set(B.map(m=>m.id)), old=B.length>=15?B[0].at:0;
-  return B.concat(myMsgs().filter(m=>!has.has(String(m.id))&&m.at>=old).map(m=>({id:String(m.id),t:m.t,at:m.at,v:0,wait:lsGet('ack_msg_'+m.id)?0:1}))).sort((a,b)=>a.at-b.at) }
+  return B.concat(myMsgs().filter(m=>!has.has(String(m.id))&&m.at>=old).map(m=>({id:String(m.id),t:m.t,at:m.at,v:0,f:m.f?1:0,wait:lsGet('ack_msg_'+m.id)?0:1}))).sort((a,b)=>a.at-b.at) }
 const chatNew=()=>{ const s=+lsGet('chatSeen')||0; return convo().filter(m=>m.v&&m.at>s) };
 const chatSeen=()=>{ const n=chatNew(); if(n.length) lsSet('chatSeen',String(Math.max(...n.map(m=>m.at)))) };
 const cTime=t=>{ const d=new Date(t); return (d.toDateString()===new Date().toDateString()?'':d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' ')+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}) };
-const hallBubs=()=>convo().map(m=>`<div class="hb ${m.v?'them':'me'}"><p>${esc(m.t)}</p><small>${m.v?esc(VN)+' · ':''}${cTime(m.at)}${m.v?'':m.wait?' · נשלח':' · התקבל ✓'}</small></div>`).join('');
+const hallBubs=()=>convo().map(m=>`<div class="hb ${m.v?'them':'me'}"><p>${esc(m.t)}</p><small>${m.v?esc(VN)+' · ':''}${cTime(m.at)}${m.v?'':!m.wait?' · התקבל ✓':m.f?(navigator.onLine===false?' · ממתין לחיבור':' · בשליחה'):' · נשלח'}</small></div>`).join('');
 function msgBox(){ const b=hallBubs();
   return `<div class="sec" id="hallChat"><div class="sec-h"><h2>שיחה עם האולם</h2></div><div class="bud">
    <div class="hbl" id="hbl" aria-live="polite">${b||'<p class="hbe">יש שאלה או בקשה? כותבים כאן, והאולם עונה כאן.</p>'}</div>
@@ -921,7 +933,7 @@ function icsFile(){ const z=n=>String(n).padStart(2,'0'), dt=d=>d.getFullYear()+
   const clean=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,' ');
   const ev=(uid,d,sum,desc,alarms)=>['BEGIN:VEVENT','UID:'+uid+'@ulam-app','DTSTAMP:'+st,'DTSTART:'+dt(d)+'T090000','DTEND:'+dt(d)+'T093000','SUMMARY:'+clean(sum),'DESCRIPTION:'+clean(desc)].concat(alarms.map(a=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+clean(sum),'TRIGGER:'+a,'END:VALARM'].join('\r\n'))).concat(['END:VEVENT']).join('\r\n');
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ulam//companion//HE','CALSCALE:GREGORIAN','X-WR-CALNAME:החתונה שלנו'];
-  openByUrgency().forEach(x=>{ const d=dLeft(x)<0?new Date(T0D.getTime()+864e5):new Date(x.due); L.push(ev('task'+x.id+'-'+dt(EVENT),d,'חתונה: '+x.n,(x.why||x.d||'')+' · מהמלווה של '+VN,['-P3D','PT0S'])) });
+  openByUrgency().forEach(x=>{ const d=dLeft(x)<0?new Date(T0D.getFullYear(),T0D.getMonth(),T0D.getDate()+1):new Date(x.due); L.push(ev('task'+x.id+'-'+dt(EVENT),d,'חתונה: '+x.n,(x.why||x.d||'')+' · מהמלווה של '+VN,['-P3D','PT0S'])) });
   L.push(ev('wedding-'+dt(EVENT),new Date(EVENT),'החתונה שלנו 💍',VN,['-P7D','-P1D'])); L.push('END:VCALENDAR'); return L.join('\r\n') }
 function downloadIcs(){ try{ const b=new Blob([icsFile()],{type:'text/calendar;charset=utf-8'}), u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download='wedding-reminders.ics'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(u); a.remove() },2000);
   openSheet(`<h3>התזכורות מוכנות</h3><p class="lead">נפתח קובץ יומן עם ${openByUrgency().length} תאריכי יעד ותאריך החתונה. אשרו "הוספה ליומן", והטלפון יזכיר לכם 3 ימים לפני כל תאריך ובבוקר של היום, גם כשהאפליקציה סגורה.</p><p class="lead" style="font-size:.85rem">באייפון: "הוסף הכול". באנדרואיד: בחרו את יומן Google.</p><button class="sbtn" data-close>הבנתי</button>`) }catch(e){ toast('לא הצלחנו ליצור את קובץ היומן') } }
@@ -1263,7 +1275,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-isend]')){ sendSheet(); return }
   const ish=e.target.closest('[data-ishare]'); if(ish){ const g=GUESTS.find(x=>x.id===+ish.dataset.ishare); const t=`היי ${g.name}, אנחנו ${nameA} ו${nameB} ומתחתנים ב-${fd(EVENT)} ב${VN}! נשמח אם תענו כאן אם אתם מגיעים, וכמה תהיו.`; try{ navigator.share({files:[invFile],text:t}).catch(()=>{}) }catch(_){ } return }
   if(e.target.closest('[data-gfinal]')){ finalSheet(); return }
-  if(e.target.closest('[data-fdo]')){ if(!yesPeople()){ toast('עוד אין ברשימה מוזמנים שמגיעים'); return } FINAL.sent=1; FINAL.when=Date.now(); FINAL.people=yesPeople(); lsSet('coupleFinalN',String(FINAL.people)); try{ localStorage.removeItem('ack_final') }catch(_){} sendEvt({evt:'final',n:FINAL.people,meals:mealsBy()}); saveState(); closeSheet(); refreshTool(); toast('✓ נשלח ל'+VN+': '+FINAL.people+' אנשים'); return }
+  if(e.target.closest('[data-fdo]')){ if(!yesPeople()){ toast('עוד אין ברשימה מוזמנים שמגיעים'); return } FINAL.sent=1; FINAL.when=Date.now(); FINAL.people=yesPeople(); lsSet('coupleFinalN',String(FINAL.people)); try{ localStorage.removeItem('ack_final') }catch(_){} sureEvt('final',{evt:'final',n:FINAL.people,meals:mealsBy()}); saveState(); closeSheet(); refreshTool(); toast(sentTo('✓ נשלח ל'+VN+': '+FINAL.people+' אנשים')); return }
   if(e.target.closest('[data-gauto]')){ autoSeat(); return }
   if(e.target.closest('[data-gclear]')){ openSheet(`<h3>לנקות את כל ההושבה?</h3><p class="lead">כל האורחים יחזרו לרשימת הממתינים. אפשר להושיב שוב בלחיצה על "הושבה אוטומטית".</p><button class="sbtn" data-gclear2>כן, לנקות</button><button class="sbtn s" data-close>ביטול</button>`); return }
   if(e.target.closest('[data-gclear2]')){ GUESTS.forEach(g=>g.table=null); selG=null; saveState(); closeSheet(); refreshSeating(); toast('ההושבה נוקתה'); return }
@@ -1272,7 +1284,7 @@ document.addEventListener('click',e=>{
   const ss=e.target.closest('[data-sside]'); if(ss){ seatSide=ss.dataset.sside; refreshSeating(); return }
   if(e.target.closest('[data-gsend]')){ const un=GUESTS.filter(g=>g.status==='yes'&&g.table==null).reduce((a,g)=>a+g.n,0);
     openSheet(`<h3>לשלוח את ההושבה ל${esc(VN)}?</h3><p class="lead">האולם יקבל את מספר האורחים בכל שולחן, כדי להכין את הסידור. ${un?'<b>שימו לב:</b> '+un+' אורחים עוד לא הושבו.':'כל האורחים הושבו ✓'}</p><div class="kv"><div><span>שולחנות בשימוש</span><b>${seatPack().length}</b></div><div><span>אורחים שהושבו</span><b>${seated()}</b></div></div><button class="sbtn" data-gsend2>שליחה לאולם</button><button class="sbtn s" data-close>ביטול</button>`); return }
-  if(e.target.closest('[data-gsend2]')){ try{ localStorage.removeItem('ack_seating') }catch(_){} lsSet('seatSent',String(Date.now())); sendEvt({evt:'seating',t:seatPack(),seated:seated(),yes:yesPeople()}); closeSheet(); refreshSeating(); toast('ההושבה נשלחה לאולם'); return }
+  if(e.target.closest('[data-gsend2]')){ try{ localStorage.removeItem('ack_seating') }catch(_){} lsSet('seatSent',String(Date.now())); sureEvt('seating',{evt:'seating',t:seatPack(),seated:seated(),yes:yesPeople()}); closeSheet(); refreshSeating(); toast(sentTo('ההושבה נשלחה לאולם')); return }
   const go2=e.target.closest('[data-gout]'); if(go2){ const g=GUESTS.find(x=>x.id===+go2.dataset.gout); g.table=null; saveState(); closeSheet(); refreshSeating(); return }
   const gc=e.target.closest('[data-gc]'); if(gc){ const id=+gc.dataset.gc; selG=selG===id?null:id; refreshSeating(); return }
   const tb=e.target.closest('[data-tbl]'); if(tb){ if(selG) assign(selG,+tb.dataset.tbl); else if(!(pan&&pan.moved)) tableSheet(+tb.dataset.tbl); return }
@@ -1642,7 +1654,7 @@ function planDates(){ const s=new Date(PLAN0); s.setHours(10,0,0,0); const D=864
 planDates();
 TASKS.forEach(t=>{ if(!t.owner||LIVE) t.owner='both'; if(LIVE) delete t.cost; if(LIVE&&t.id===2) t.done=0 });
 const T0D=(()=>{ const d=new Date(); d.setHours(0,0,0,0); return d })();
-const dLeft = x => Math.ceil((new Date(x.due).setHours(0,0,0,0)-T0D)/864e5);
+const dLeft = x => Math.round((new Date(x.due).setHours(0,0,0,0)-T0D)/864e5);
 /* late = עבר תאריך היעד · now = עד שבועיים · soon = עד 45 יום · later = בהמשך */
 const lvl = x => { if(x.done) return 'done'; const d=dLeft(x); return d<0?'late':d<=14?'now':d<=45?'soon':'later' };
 const dueTxt = x => { const d=dLeft(x); return d<0?'באיחור של '+(-d)+' ימים · היה עד '+dshort(x.due):d===0?'היום!':d===1?'עד מחר':d<=14?'עוד '+d+' ימים · עד '+dshort(x.due):'עד '+dshort(x.due) };
@@ -1782,12 +1794,12 @@ const q=new URLSearchParams(location.search).get('tab'); if(q&&TITLE[q]) tab=q;
 render();
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-msgsend]')){ const tx=(($('msgT')||{}).value||'').trim(); if(!tx){ $('msgT').focus(); return } const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5); const L=myMsgs(); L.push({id,t:tx,at:Date.now(),f:1}); lsSet('myMsgs',JSON.stringify(L.slice(-60))); $('msgT').value=''; chatDraw(); msgPush(); return }
-  if(e.target.closest('[data-menuok]')){ lsSet('coupleMenuOk',String(Date.now())); sendEvt({evt:'menu_ok'}); render(); toast('האישור נשלח לאולם'); return }
-  if(e.target.closest('[data-finsend]')){ const n=Math.round(+($('finN')||{}).value); if(!(n>0)){ toast('כתבו כמה אורחים יגיעו'); return } lsSet('coupleFinalN',String(n)); sendEvt({evt:'final',n}); render(); toast('הכמות נשלחה לאולם'); return }
+  if(e.target.closest('[data-menuok]')){ lsSet('coupleMenuOk',String(Date.now())); sureEvt('menu_ok',{evt:'menu_ok'}); render(); toast(sentTo('האישור נשלח לאולם')); return }
+  if(e.target.closest('[data-finsend]')){ const n=Math.round(+($('finN')||{}).value); if(!(n>0)){ toast('כתבו כמה אורחים יגיעו'); return } lsSet('coupleFinalN',String(n)); sureEvt('final',{evt:'final',n}); render(); toast(sentTo('הכמות נשלחה לאולם')); return }
 });
 /* הודעה שלא יצאה (אין רשת) מסומנת f, ונשלחת שוב לבד. האולם מזהה הודעה לפי ה-id, ולכן אין כפילויות */
 let msgBusy=false;
-async function msgPush(){ if(msgBusy) return; msgBusy=true; try{ for(const m of myMsgs().filter(x=>x.f)){ if(!await sendEvt({evt:'msg',id:m.id,t:m.t})) break; lsSet('myMsgs',JSON.stringify(myMsgs().map(x=>x.id===m.id?{id:x.id,t:x.t,at:x.at}:x))) } }catch(e){} msgBusy=false }
+async function msgPush(){ if(msgBusy) return; msgBusy=true; try{ for(const m of myMsgs().filter(x=>x.f)){ if(!await sendEvt({evt:'msg',id:m.id,t:m.t})) break; lsSet('myMsgs',JSON.stringify(myMsgs().map(x=>x.id===m.id?{id:x.id,t:x.t,at:x.at}:x))); chatDraw() } }catch(e){} msgBusy=false }
 setInterval(()=>{ if(myMsgs().some(x=>x.f)) msgPush() },20000);
 function chatDraw(){ const b=$('hbl'); if(!b) return; const h=hallBubs(); if(h&&b._h!==h){ b.innerHTML=h; b._h=h; b.scrollTop=b.scrollHeight } chatSeen() }
 let lastAck=''; const ackSig=()=>(lsGet('hallOff')||'')+'|'+(lsGet('ack_menu_ok')||'')+'|'+(lsGet('ack_final')||'')+'|'+(lsGet('ack_seating')||'')+'|'+(lsGet('venueInfo')||'')+'|'+myMsgs().map(m=>lsGet('ack_msg_'+m.id)?1:0).join('');
@@ -1804,7 +1816,7 @@ function moveInd(box,sel,key){ if(!box) return; const on=box.querySelector(sel);
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.h-hero,.night'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%'); c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%') },{passive:true});
 </script>
 <script>/* תמונות האולם (venue.config.js: photos) */(function(){try{var V=window.VENUE||(window.Offer&&Offer.V)||{},P=V.photos||[];P.slice(0,4).forEach(function(p,i){document.documentElement.style.setProperty('--ph'+i,'url("'+p+'")')})}catch(e){}})();</script>
-<script src="ai.js?v=202612272211"></script>
-<script src="pro-couple.js?v=202612272211"></script>
+<script src="ai.js?v=202612311506"></script>
+<script src="pro-couple.js?v=202612311506"></script>
 </body>
 </html>
